@@ -1,0 +1,16 @@
+{
+  "_comment": "Narration manifest: line-id -> TTS text. Spell Sanskrit PHONETICALLY here (on-screen text keeps diacritics in build.py). Add a line here, run gen_voice.py, reference VO['<id>'] in build.py. ids must match the vo field wiring in build.py.",
+  "i0": "They called him the son of a slave.",
+  "i1": "Kuhvasha Eye-loosha. No Brahmin, they said. A gambler. Unclean.",
+  "i2": "On the banks of the Saraswathi, the seers turned their backs,",
+  "i3": "and drove him from the fire they would not share.",
+  "i4": "Into the desert they sent him, to die of thirst.",
+  "i5": "Behind him, the river, forbidden. Ahead, only sand.",
+  "q":  "The sand burns. His throat is dry. What rises in him now?",
+  "e0": "The fire in him rose to meet the fire they lit.",
+  "e1": "He would answer. He would be heard.",
+  "v0": "He took their robes. He learned their words.",
+  "v1": "And hid his own face in their crowd.",
+  "r0": "He did not argue. He sang, to the Waters.",
+  "r1": "And the Saraswathi, they say, followed him into the desert."
+}
