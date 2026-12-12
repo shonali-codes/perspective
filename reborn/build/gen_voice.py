@@ -7,7 +7,7 @@ Reads lines.json (id -> TTS text), writes vo/<id>.mp3 with the project's
 standard length_scale + post-processing so every clip matches.
 
 Usage:
-  python3 gen_voice.py            # generate only missing clips
+  python3 gen_voice.py            # generate missing clips + clips whose text changed
   python3 gen_voice.py --all      # regenerate every clip
   python3 gen_voice.py i7 e2      # generate only these ids
 
@@ -63,6 +63,7 @@ def gen_one(line_id, text):
                     "-codec:a", "libmp3lame", "-b:a", "64k", "-ar", "32000", "-ac", "1", out],
                    check=True)
     os.remove(raw)
+    open(os.path.join(VO_DIR, line_id + ".txt"), "w", encoding="utf-8").write(text)
     print("  wrote", os.path.relpath(out, HERE), f"({os.path.getsize(out)//1024} KB)")
     return True
 
@@ -78,8 +79,10 @@ def main():
     for lid in ids:
         if lid not in lines:
             print(lid, "- not in lines.json, skipping"); continue
-        if not regen_all and not only and os.path.exists(os.path.join(VO_DIR, lid + ".mp3")):
-            continue
+        mp3 = os.path.join(VO_DIR, lid + ".mp3"); txt = os.path.join(VO_DIR, lid + ".txt")
+        same_text = (not os.path.exists(txt)) or open(txt, encoding="utf-8").read() == lines[lid]
+        if not regen_all and not only and os.path.exists(mp3) and same_text:
+            continue   # clip exists and its line text has not changed
         print(lid, ":", lines[lid])
         gen_one(lid, lines[lid])
     print("Done. Now run: python3 build.py")
