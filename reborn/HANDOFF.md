@@ -101,37 +101,38 @@ python3 build.py              # reads imgs.json + audio/ + vo/  ->  ../kavasha_r
 ```
 
 
-## Status — 22 paths ported (branch `kavasha-reborn`)
-The vertical slice is now the full game. **`kavasha.html` is the single source of truth and is untouched.**
+## Status — Reborn is a skin on v1 (branch `kavasha-reborn`)
+**`kavasha.html` (v1) is the single source of truth for content and rules, and is untouched.**
+Reborn embeds v1's *entire* engine verbatim (`engine.js` + `engine.css`, extracted by `port_story.py`):
+the title, verdict/result screen (ladder, cost, why, trail, challenge, share), the web of paths, stage faces,
+crowns, "send me my web", checkout, life clock + veil + reincarnation are all v1's own functions and text.
+Reborn changes only the presentation:
+- **Fork screens** (`renderFork`) are replaced by the cinematic scene: painting + narration synced to typing +
+  scene music + choices rising as thought-bubbles (v1's shuffle, trail and routing are kept).
+- **Verdicts**: the ending is narrated over its painting, then v1's own `renderLeaf` shows the result and records
+  the path in `kavasha_v4` — so progress is shared with kavasha.html.
+- **v1's other screens** are shown as panels over the paintings, re-skinned (Cinzel / Cormorant, no pixel font,
+  calm letter-spacing, rounded panels). "The web" / "Send me my web" stay inside Reborn.
+- A one-time cinematic prologue (slice lines i0–i4) opens the first run of a visit.
+- The embedded shloka is dropped from the engine copy; Reborn's score replaces it (one sound switch drives
+  score, narration and v1's ghanti/conch).
 
 Pipeline (from `reborn/build/`):
 ```
-python3 port_story.py   # reads STORY/KAVASHAS/STAGE_*/CROWN_META from ../../kavasha.html
-                        #   -> story.json, script.json (sentences per node), engine.js (engine code, verbatim)
-                        #   -> lines.json: one TTS line per sentence, ids "s.<node>.<n>" / "s.<node>.q" / "s.<leaf>.e<n>"
-python3 gen_voice.py    # narrates new lines AND lines whose text changed (vo/<id>.txt remembers the text)
+python3 port_story.py   # kavasha.html -> engine.js, engine.css, story.json, script.json, lines.json (s.* ids)
+python3 gen_voice.py    # Kokoro TTS, Indian-English narrator (hm_omega, en-gb); re-makes changed lines only
+python3 gen_music.py    # scene score: tanpura (Karplus-Strong) + raga phrases on sampled instruments
+                        #   (FluidR3 GM soundfont: bansuri/flute, sitar, shehnai, strings, choir, harp, taiko)
+                        #   needs: apt-get install fluidsynth fluid-soundfont-gm ; pip install pretty_midi
 python3 encode_art.py   # only when you add art to ../assets/source-art/ (key = file name)
-python3 build.py        # -> ../../kavasha-reborn.html  (media served as files: reborn/media/img, build/vo, build/audio)
-python3 build.py --inline   # -> build/kavasha-reborn.inline.html, one self-contained file (≈13.5 MB) for previews
+python3 build.py        # -> ../../kavasha-reborn.html (media as files)   |  --inline : one self-contained file
 ```
-Edit the story in `kavasha.html` → rerun the four steps → Reborn follows. Hand-written lines in `lines.json`
-(ids not starting with `s.`) are never overwritten.
+Voice: change `VOICE` in gen_voice.py (`hm_omega`, `hm_psi` = Indian male; `hf_alpha`, `hf_beta` = Indian female)
+and run `gen_voice.py --all`. Models come from GitHub releases (HuggingFace is blocked in the sandbox).
 
-How the engine stays intact:
-- `engine.js` is the engine's own data + state code copied verbatim (`STATE`, `loadState/saveState`, `computeCrowns`,
-  `stageComplete`, `KAVASHAS`, `STORY`, `CROWN_META`, `LIFE_MAX` …). Nothing is re-implemented.
-- A verdict in Reborn records itself with the same lines as `renderLeaf` (attempts, found, crowns) into the same
-  localStorage key `kavasha_v4`, so Reborn runs light up `kavasha.html`'s web, crowns, stage faces and checkout.
-- Same branch rules: choices shuffled, silent choices = continue, trail of spoken choices, life clock of `LIFE_MAX`
-  fork-seconds with the veil + reincarnation (`STATE.lives`).
-- Verified headless (Playwright): all 22 verdicts reachable and recorded; Ascending / Discerning / King and every
-  stage-complete fire where the engine fires them; `kavasha.html` reads WEB 22/22 afterwards; veil → reincarnate → LIFE 2.
-
-Presentation map (art + music mood per node) is `PRESENT` in `build.py`. Art keys: cast, exile, wrath, veiled, river
-(original) + begged, rage, throne, hidden, free, circle, resigned, fallen, split, cosmos (`assets/source-art/`).
-The prologue keeps the slice's narration i0–i4; i5, q, e0/e1, v0/v1, r0/r1 stay in `lines.json` but are not used
-(the engine's own fork-1 text and branch narration now carry those beats).
-Fix carried in: with "reduce motion" on, the slice never revealed the choice bubbles; they now appear.
+Verified headless (Playwright): tap → v1 title → full path → narrated ending → v1 result; "The web" and
+"Send me my web" open in-page; all 22 verdicts recorded by v1's renderLeaf; Ascending / Discerning / King fire
+as in v1; kavasha.html reads the same progress; veil → reincarnate → LIFE 2; no console errors.
 
 ## What was done in the slice
 - Opening sequence (rejection at the Sarasvatī → exile into the desert).

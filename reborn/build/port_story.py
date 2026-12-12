@@ -5,7 +5,7 @@ Port the 22-path STORY graph from ../../kavasha.html into the Reborn build.
 kavasha.html stays the single source of truth: this script reads its data
 section (STAGE_META .. OWN_RUNGS, CROWN_META, LIFE_MAX, KEY) with node, and
   * writes story.json   - the graph, verbatim (on-screen text keeps diacritics)
-  * writes engine.js    - the engine's own state/scoring code, copied verbatim
+  * writes engine.js + engine.css - the WHOLE v1 engine (every screen and rule), verbatim
                           (loadState/saveState/computeCrowns/...), so Reborn
                           scores runs with the exact same rules and the same
                           localStorage key as kavasha.html
@@ -36,18 +36,28 @@ out = subprocess.run(["node", "-e", data_js], capture_output=True, text=True, ch
 story = json.loads(out)
 json.dump(story, open(os.path.join(HERE, "story.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-# ---- engine code, verbatim: data + state + scoring helpers ----
-engine_js = ("/* AUTO-COPIED from kavasha.html by port_story.py - do not edit here */\n"
-             + span("const STAGE_META", "/* ---------------- state")
-             + span("/* ---------------- state", "/* ---------------- audio")
-             + "const LIFE_MAX=" + str(story["LIFE_MAX"]) + ";\n")
-open(os.path.join(HERE, "engine.js"), "w", encoding="utf-8").write(engine_js)
+# ---- the whole v1 engine, verbatim: every screen, rule, the web, crowns, checkout ----
+# Reborn re-skins it and replaces only the title + fork screens with its cinematic scenes.
+# Two mechanical edits: the embedded shloka (1.8 MB) is dropped - Reborn has its own
+# score - and the final boot() call is left for Reborn to make.
+a = src.index("<script>") + len("<script>"); b = src.index("</script>", a)
+engine_js = src[a:b]
+engine_js = re.sub(r'const AUDIO = \{ shloka:"data:[^"]*" \};', 'const AUDIO = { shloka:"" };', engine_js, count=1)
+assert 'shloka:""' in engine_js, "could not strip the shloka"
+tail = engine_js.rstrip()
+assert tail.endswith("boot();"), "engine no longer ends with boot();"
+engine_js = tail[:-len("boot();")] + "/* boot() is called by Reborn */\n"
+open(os.path.join(HERE, "engine.js"), "w", encoding="utf-8").write(
+    "/* AUTO-COPIED from kavasha.html by port_story.py - do not edit here */\n" + engine_js)
+a = src.index("<style>") + len("<style>"); b = src.index("</style>", a)
+open(os.path.join(HERE, "engine.css"), "w", encoding="utf-8").write(
+    "/* AUTO-COPIED from kavasha.html by port_story.py - do not edit here */\n" + src[a:b])
 
 # ---- narration lines ----
 PHONETIC = [
     (r"Apām Napāt", "Ah-paam Nuh-paat"),
-    (r"Kavaṣa Ailūṣa", "Kuhvasha Eye-loosha"),
-    (r"Kavashas", "Kuhvashas"), (r"Kavasha", "Kuhvasha"), (r"Kavaṣa", "Kuhvasha"),
+    (r"Kavaṣa Ailūṣa", "Kavasha Eye-loosha"),
+    (r"Kavaṣa", "Kavasha"),   # Kokoro (en-gb) already says "Kavasha" the way the VO does
     (r"Sarasvatī|Saraswati|Sarasvati", "Saraswathi"),
     (r"Brāhmaṇa", "Brahmana"),
 ]
