@@ -75,8 +75,8 @@ SCREENS = {"title": ("cast", "lament"), "web": ("cosmos", "veil"), "stage": ("co
 DEFAULT_FORK, DEFAULT_LEAF = ("exile","suspense"), ("cosmos","river")
 GLOW = {"fury":"b-em", "veil":"b-veil", "river":"b-ri", "lament":"b-la", "suspense":"b-la"}
 
-# the run's cinematic prologue (third person, the slice's hand-written lines); then fork1 takes over
-INTRO = [
+# the home page, narrated: the legend over the paintings, then the invitation to find every path
+HOME = [
   {"art":img("cast"), "mood":"lament", "lines":[
     {"t":"They called him the son of a slave.", "vo":vo("i0")},
     {"t":"Kavaṣa Ailūṣa — no Brahmin, they said. A gambler. Unclean.", "vo":vo("i1")},
@@ -84,6 +84,13 @@ INTRO = [
     {"t":"and drove him from the fire they would not share.", "vo":vo("i3")}]},
   {"art":img("exile"), "mood":"lament", "lines":[
     {"t":"Into the desert they sent him, to die of thirst.", "vo":vo("i4")}]},
+  {"art":img("river"), "mood":"river", "lines":[
+    {"t":"In the old telling, dying of thirst, he turned inward — and saw the hymn to the Waters.", "vo":vo("h0")},
+    {"t":"And the Sarasvatī changed her course to answer him.", "vo":vo("h1")}]},
+  {"art":img("cosmos"), "mood":"veil", "lines":[
+    {"t":"But every other path he could have taken from that moment still waits in the sand.", "vo":vo("h2")},
+    {"t":"You are Kavasha. Walk one life — then come back, and ask: what if I had chosen otherwise?", "vo":vo("h3")},
+    {"t":"Twenty-two Kavashas live in this web. Find them all — and discover which of them is you.", "vo":vo("h4")}]},
 ]
 
 def display(s):
@@ -101,6 +108,7 @@ def beats(items, max_lines=3, max_chars=250):
 SCENES = {}
 for nid, n in STORY.items():
     art, mood = PRESENT.get(nid, DEFAULT_FORK if n["type"] == "fork" else DEFAULT_LEAF)
+    if nid in imgs: art = nid          # a painting named after the node (assets/source-art/<node>.jpg) wins automatically
     sc = script[nid]
     if n["type"] == "fork":
         lines = [dict(zip(("t", "cls"), display(s)), vo=vo(lid)) for lid, s in sc["narr"]]
@@ -254,6 +262,27 @@ body.cine #panel{display:none}
 #veil .veil-reinc .r-line{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px}
 #veil .cta{font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:13px 20px}
 
+/* skip (home narration) */
+#skip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:32;display:none;
+  font-family:"Cinzel",serif;font-size:13px;letter-spacing:.1em;color:var(--ink);background:rgba(11,7,5,.55);border:1px solid rgba(232,184,99,.4);
+  border-radius:999px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(3px)}
+body.cine #skip.on{display:block}
+/* golden thread (hint) */
+.bub.thread{--glow:rgba(243,207,114,.95);border-color:rgba(243,207,114,.9);animation:rise .9s cubic-bezier(.2,.8,.25,1) forwards, threadglow 2.4s ease-in-out infinite}
+.bub.thread::before{content:"✦ the thread";position:absolute;top:-1.15em;left:50%;transform:translateX(-50%);font-family:"Cinzel",serif;font-style:normal;
+  font-size:11px;letter-spacing:.14em;color:#f3cf72;text-shadow:0 1px 8px #000;white-space:nowrap}
+@keyframes threadglow{0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,.3) inset,0 0 26px -4px rgba(243,207,114,.7)}50%{box-shadow:0 0 0 1px rgba(0,0,0,.3) inset,0 0 60px 2px rgba(243,207,114,.95)}}
+.hud .thr{display:block;font-size:11px;color:#f3cf72;letter-spacing:.08em}
+#panel .hint{border:1px solid rgba(243,207,114,.7);background:linear-gradient(180deg,rgba(60,40,12,.55),rgba(20,10,6,.7))}
+#panel .hint .reveal{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.5;margin:10px 0 4px}
+#panel .hint .reveal b{font-family:"Cinzel",serif;font-size:14px;letter-spacing:.06em;color:var(--gold-bright)}
+#panel .reading{border:1px solid rgba(110,210,222,.6);background:linear-gradient(180deg,rgba(14,40,44,.55),rgba(10,8,8,.75))}
+#panel .reading h4{color:var(--teal-bright)}
+#panel .reading p{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.55;margin:0 0 12px}
+#panel .reading .k{font-family:"Cinzel",serif;font-size:12.5px;letter-spacing:.08em;color:var(--teal-bright);display:block;margin-bottom:2px}
+#panel .reading .seq{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 14px}
+#panel .reading .seq i{width:14px;height:14px;border-radius:50%;display:inline-block}
+@media (prefers-reduced-motion:reduce){.bub.thread{animation:none;opacity:1;transform:none}}
 /* start gate */
 #start{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;
   background:radial-gradient(120% 90% at 50% 30%, #241528 0%, #140d0b 55%, #0b0705 100%);cursor:pointer;text-align:center;padding:0 24px}
@@ -271,12 +300,13 @@ body.cine #panel{display:none}
   <canvas id="embers"></canvas>
   <div id="grade"></div>
 </div>
-<div class="hud" id="hud"><span>KAVASHA</span><span class="meta" id="meta"></span></div>
+<div class="hud" id="hud"><span>KAVASHA</span><span class="meta" id="meta"></span><span class="thr" id="thr"></span></div>
 <button class="sound" id="sound" aria-label="sound">&#9834;</button>
 <div id="scenelabel"></div>
 <div id="caption"><div id="lines"></div></div>
 <div id="fork"><div id="qwrap"><div class="role">YOU ARE KAVASHA</div><div id="qtext"></div></div><div id="bubbles"></div></div>
 <div id="panel"><div class="wrap" id="app"></div></div>
+<button id="skip">SKIP &#8250;</button>
 <audio id="aud-shloka" loop></audio>
 <div id="start">
   <h1>KAVASHA</h1>
@@ -291,7 +321,7 @@ __ENGINE__
 </script>
 <script>
 /* ===== Reborn: presentation layer over the v1 engine ===== */
-const IMG = __IMG__, INTRO = __INTRO__, SCENES = __SCENES__, SCREENS = __SCREENS__, MUS = __MUS__, VO = __VO__;
+const IMG = __IMG__, HOME = __HOME__, SCENES = __SCENES__, SCREENS = __SCREENS__, MUS = __MUS__, VO = __VO__;
 
 /* ---------- art ---------- */
 const imgCache={};
@@ -374,23 +404,125 @@ document.getElementById("hud").addEventListener("click",ev=>{ ev.stopPropagation
 
 /* ---------- v1's own screens: same functions, same text, shown as panels over the painting ---------- */
 const V1 = { renderTitle, renderLeaf, renderWeb, renderStageCompare, renderCrown, renderMeet };
-renderTitle        = function(){ panel(...SCREENS.title); V1.renderTitle(); };
-renderWeb          = function(){ panel(...SCREENS.web);   V1.renderWeb(); };
+let homeTold=false, skipHome=false;
+const skipBtn=document.getElementById("skip");
+skipBtn.addEventListener("click",ev=>{ ev.stopPropagation(); skipHome=true; runToken++; stopVO(); typing=false; });
+async function tellHome(){                       // the legend, narrated over the paintings, then the invitation
+  cinema(); onFork=false; hideVeil(); phase="home"; skipHome=false; skipBtn.classList.add("on");
+  const tok=runToken;
+  for(const b of HOME){ showArt(b.art); MUSIC.scene(b.mood);
+    if(!await playBeats([b.lines])) break; await pause(500); if(tok!==runToken) break; }
+  skipBtn.classList.remove("on");
+  seenIntro=true;
+  return tok===runToken || skipHome;             // false: the player went somewhere else meanwhile
+}
+renderTitle = async function(){
+  if(!homeTold){ homeTold=true; if(!await tellHome()) return; }
+  panel(...SCREENS.title); V1.renderTitle();
+  const row=[...document.querySelectorAll("#app .center")].find(e=>e.textContent.includes("Step into the sand"));
+  if(row){ const b=document.createElement("span"); b.className="cta ghost"; b.textContent="▶ Hear the story";
+    b.onclick=()=>{ homeTold=false; renderTitle(); }; row.appendChild(b); }
+};
 renderStageCompare = function(s){ panel(...SCREENS.stage); V1.renderStageCompare(s); };
-renderCrown        = function(t){ panel(...SCREENS.crown); V1.renderCrown(t); };
 renderMeet         = function(c){ panel(...SCREENS.meet);  V1.renderMeet(c); };
+
+/* ---------- hints: unlocked with the second crown; a golden thread leads to a hidden Kavasha ---------- */
+const REACH={};                                   // node -> set of verdicts reachable from it
+(function reach(){ const memo=id=>{ if(REACH[id]) return REACH[id]; const n=STORY[id], r=new Set();
+  REACH[id]=r; if(n.type==="leaf") r.add(id); else n.choices.forEach(c=>memo(c.to).forEach(x=>r.add(x))); return r; };
+  Object.keys(STORY).forEach(memo); })();
+let HINT=null, lastHint=null;
+try{ HINT=sessionStorage.getItem("reborn_hint")||null; }catch(e){}
+function setHint(t){ HINT=t; try{ t?sessionStorage.setItem("reborn_hint",t):sessionStorage.removeItem("reborn_hint"); }catch(e){}
+  document.getElementById("thr").textContent = t ? "✦ following the thread" : ""; }
+setHint(HINT);
+function crownsHeld(){ const c=STATE.crowns||{}; return ["ascending","discerning","king"].filter(k=>c[k]).length; }
+function hintUnlocked(){ return crownsHeld()>=2 && foundCount()<TOTAL; }
+function threadChoice(nodeId){ if(!HINT) return -1; const n=STORY[nodeId];
+  return n.choices.findIndex(c=>c.to===HINT || (REACH[c.to] && REACH[c.to].has(HINT))); }
+function hintBlock(){
+  if(!hintUnlocked()) return null;
+  const left=TOTAL-foundCount();
+  const d=document.createElement("div"); d.className="block hint";
+  d.innerHTML=`<h4>✦ A HINT FROM THE WEB</h4>
+    <p class="note">Two crowns are yours. ${left===1?"One Kavasha still hides":left+" Kavashas still hide"} in the web — let the web show you where one waits.</p>
+    <div class="out"></div>
+    <div style="margin-top:10px"><span class="cta" data-a="show">✦ Show me a hidden Kavasha</span></div>`;
+  const out=d.querySelector(".out");
+  d.querySelector('[data-a="show"]').onclick=function(){
+    const hidden=KAVASHAS.filter(k=>!STATE.found[k.id]);
+    let pick=hidden[Math.floor(Math.random()*hidden.length)];
+    if(hidden.length>1 && lastHint) while(pick.id===lastHint) pick=hidden[Math.floor(Math.random()*hidden.length)];
+    lastHint=pick.id; const sm=STAGE_META[pick.stage];
+    const fc=STORY.fork1.choices.find(c=>c.to===pick.id || (REACH[c.to] && REACH[c.to].has(pick.id)));
+    out.innerHTML=`<p class="reveal">In <b style="color:${sm.color}">${sm.name}</b> waits the one who <em>${pick.ess}</em>.</p>
+      <p class="note">The road to him begins: “${fc?fc.t:""}”</p>
+      <div><span class="cta teal" data-a="walk">Walk with the golden thread →</span></div>`;
+    out.querySelector('[data-a="walk"]').onclick=()=>{ setHint(pick.id); startRun(); };
+    this.textContent="✦ Another hint";
+  };
+  return d;
+}
+function placeAfter(el, node){ if(el && node) el.parentNode.insertBefore(node, el.nextSibling); }
+
+/* ---------- the King's reading: what this player's own web says about ownership and discernment ---------- */
+function webReading(){
+  const order=KAVASHAS.filter(k=>STATE.found[k.id]).sort((a,b)=>STATE.found[a.id].attempt-STATE.found[b.id].attempt);
+  if(order.length<TOTAL) return null;
+  const st=k=>k.stage, first=order[0], attempts=STATE.attempts||order.length, repeats=Math.max(0,attempts-TOTAL), lives=STATE.lives||1;
+  const firstOwnedPos=order.findIndex(k=>k.stage>=4)+1;
+  const doneAt=s=>Math.max(...stageNodes(s).map(k=>STATE.found[k.id].attempt));
+  const firstStage=[1,2,3,4,5].sort((a,b)=>doneAt(a)-doneAt(b))[0];
+  const half=Math.floor(order.length/2), avg=a=>a.reduce((x,k)=>x+st(k),0)/a.length;
+  const climb=avg(order.slice(half))-avg(order.slice(0,half));
+  const FIRST={
+    1:`Your first life handed its worth away — to agreement, or to a vengeance that kept them at the centre. Many begin here: the first instinct under insult is to accept the verdict or to answer it with the same weapon. Your web began on the floor, which means every height after it was climbed, not given.`,
+    2:`Your first life reacted — a curse flung, or a peace performed. Your instinct meets a wound with a stance. Seeing the stance as a stance, and not as strength, is where your discernment began.`,
+    3:`Your first life borrowed its worth — a seat, a crowd, a mercy that needed to be seen. Your instinct reaches for belonging. Leased worth feels like safety until it is called back; your web shows you learned to tell the difference.`,
+    4:`Your first life turned inward and found the Waters. Your instinct, when cast out, already knows the way to the river. The practice for you is to keep choosing it when the stakes are higher than a game.`,
+    5:`Your first life tried to carry the water to others. Your instinct is to free more than yourself. Your web's quiet lesson: you cannot conquer the water for another — you can only reach it, and leave the door open.`};
+  const OWN = firstOwnedPos<=3
+    ? `Ownership came early — by your ${["","first","second","third"][firstOwnedPos]} life you had turned inward. You find the source quickly; the rest of your web was learning why the other roads exist.`
+    : firstOwnedPos<=10
+    ? `Ownership arrived in your ${firstOwnedPos}th life. You looked at several of the borrowed and handed-away roads first — enough to know what you were turning away from.`
+    : `You walked ${firstOwnedPos-1} lives before you first turned inward. You know the floors and the leases from inside — which is exactly what lets you recognise them in a real day, when they arrive dressed as reason.`;
+  const DISC={1:`the floor — the roads where worth is handed away`,2:`the false heights — reactions that look like strength`,3:`the borrowed heights — worth on loan`,
+    4:`owned worth, walked alone`,5:`owned worth, turned outward for others`}[firstStage];
+  const REP = repeats===0 ? `You never walked the same life twice — every walk found someone new. That is rare: you sought difference on purpose.`
+    : repeats<=10 ? `You re-walked a known road ${repeats} time${repeats>1?"s":""} across ${attempts} walks. You mostly moved toward what you had not yet seen — a deliberate eye.`
+    : repeats<=30 ? `You re-walked known roads ${repeats} times across ${attempts} walks. Habit pulled you back to familiar answers — as it does for all of us — and you kept stepping out of it.`
+    : `You re-walked known roads ${repeats} times across ${attempts} walks. Your favourite answers kept calling you back — that is honest, it is how a life is lived — and still you found every one. Discernment, for you, is patience.`;
+  const TIME = lives<=1 ? `Time never ran out on you — you chose before the web could close.`
+    : `Time ran out on you ${lives-1} time${lives>2?"s":""}, and each time you came back. The web rewards the one who returns.`;
+  const CLIMB = climb>0.6 ? `Your web climbs: your early lives sat lower, your later ones higher. You practised your way upward.`
+    : climb<-0.6 ? `Your web descends: you found the heights first, then went down to understand the floors. You studied the shadow after seeing the light.`
+    : `Your web is level: you moved between the heights and the floors throughout, testing one against the other.`;
+  const dots=order.map(k=>`<i title="${k.nm}" style="background:${STAGE_META[k.stage].color}"></i>`).join("");
+  const d=document.createElement("div"); d.className="block reading";
+  d.innerHTML=`<h4>✦ WHAT YOUR WEB SAYS</h4>
+    <p class="note">Twenty-two lives, in the order you found them:</p><div class="seq">${dots}</div>
+    <p><span class="k">YOUR FIRST INSTINCT</span>${FIRST[first.stage]}</p>
+    <p><span class="k">OWNERSHIP</span>${OWN}</p>
+    <p><span class="k">DISCERNMENT</span>The first height you could see whole was ${DISC}. ${REP}</p>
+    <p><span class="k">HOW YOU CLIMBED</span>${CLIMB} ${TIME}</p>
+    <p class="note">A mirror, not a verdict. Walk again with this in mind — choose the way you would in a real day, and watch which Kavasha you become. Discernment and ownership are practised, not owned once.</p>
+    <div class="center"><span class="cta teal" onclick="startRun()">Walk again, awake →</span></div>`;
+  return d;
+}
+renderWeb = function(){ panel(...SCREENS.web); V1.renderWeb();
+  const crownRow=[...document.querySelectorAll("#app .center")].find(e=>e.querySelector("span[onclick]") || e.textContent.includes("KAVASHA"));
+  const anchor=crownRow||document.querySelector("#app .legend");
+  const r=webReading(); if(r) placeAfter(anchor, r);
+  const h=hintBlock(); if(h) placeAfter(r||anchor, h);
+};
+renderCrown = function(t){ panel(...SCREENS.crown); V1.renderCrown(t);
+  if(t==="king"){ const r=webReading(); const narr=document.querySelector("#app p.narr"); if(r) placeAfter(narr, r); } };
 
 /* ---------- the fork: v1's screen state, Reborn's cinematic scene ---------- */
 renderFork = async function(id){
   const n=STORY[id], sc=SCENES[id];
   lastKind="story"; lastView=id; onFork=true; currentFork=id; audioForScreen(); updateVeil();   // as v1's renderFork
   cinema(); const tok=runToken;
-  if(id==="fork1" && !seenIntro){                       // the run's prologue, once per visit
-    onFork=false; updateVeil(); phase="intro";
-    for(const b of INTRO){ showArt(b.art); MUSIC.scene(b.mood); preload(sc.art);
-      if(!await playBeats([b.lines])) return; await pause(400); if(tok!==runToken) return; }
-    seenIntro=true; onFork=true; updateVeil();
-  }
   phase="story"; preloadNext(id); showArt(sc.art); MUSIC.scene(sc.mood); setLabel(n.scene);
   if(!await playBeats(sc.beats,false)) return;
   await pause(500); if(tok!==runToken) return;
@@ -398,8 +530,9 @@ renderFork = async function(id){
   if(sc.q){ qEl.textContent=sc.q.t; qwrap.style.display=""; setTimeout(()=>qwrap.classList.add("in"),120); playVO(sc.q.vo); }
   else qwrap.style.display="none";
   const order = n.choices.map((c,i)=>i); const shown = n.choices.length>1 ? shuffle(order) : order;   // v1 shuffles too
+  const thread = n.choices.length>1 ? threadChoice(id) : -1;
   shown.forEach((ci,idx)=>{ const c=n.choices[ci];
-    const b=document.createElement("div"); b.className="bub "+sc.glow[ci];
+    const b=document.createElement("div"); b.className="bub "+sc.glow[ci]+(ci===thread?" thread":"");
     b.textContent = c.silent ? c.t : "“"+c.t+"”";
     bubWrap.appendChild(b);
     setTimeout(()=>{ if(tok===runToken) b.classList.add("rise"); }, (sc.q?1400:500) + idx*560);
@@ -422,7 +555,13 @@ renderLeaf = async function(id){
   const ok = await playBeats(sc.beats,true);
   if(tok!==runToken && !ok) return;
   await pause(700); if(tok!==runToken) return;
+  const wasThread = HINT===id, threadMissed = HINT && HINT!==id;
   panel(sc.art, sc.mood); V1.renderLeaf(id); refreshMeta();
+  const strand=[...document.querySelectorAll("#app > .fadein > p.center")][0];
+  if(wasThread){ setHint(null); const p=document.createElement("p"); p.className="center"; p.style.color="#f3cf72";
+    p.textContent="✦ The golden thread led you here ✦"; placeAfter(strand, p); }
+  else if(threadMissed && STATE.found[HINT]){ setHint(null); }
+  const h=hintBlock(); if(h) placeAfter(strand, h);
 };
 
 /* ---------- embers ---------- */
@@ -479,7 +618,7 @@ if "function renderFork(" not in engine_js or "function boot(" not in engine_js:
 HTML = (TMPL.replace("__ENGINECSS__", engine_css)
             .replace("__ENGINE__", engine_js)
             .replace("__IMG__", json.dumps(IMG))
-            .replace("__INTRO__", json.dumps(INTRO, ensure_ascii=False))
+            .replace("__HOME__", json.dumps(HOME, ensure_ascii=False))
             .replace("__SCENES__", json.dumps(SCENES, ensure_ascii=False))
             .replace("__SCREENS__", json.dumps(SCREENS))
             .replace("__MUS__", json.dumps(MUS))

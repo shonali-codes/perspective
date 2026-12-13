@@ -117,6 +117,21 @@ Reborn changes only the presentation:
 - The embedded shloka is dropped from the engine copy; Reborn's score replaces it (one sound switch drives
   score, narration and v1's ghanti/conch).
 
+
+### Added on top of v1 (Reborn-only features)
+- **Narrated home page**: the legend is told over the paintings when Kavasha opens (cast out → desert → the
+  river answers), ending with the invitation to walk one life and then ask "what if I had chosen otherwise?" —
+  find all 22. Skip button; "▶ Hear the story" replays it. Lines i0–i4 + h0–h4 in lines.json.
+- **Hints** (unlocked by the second crown, retired at 22/22): on the web and result screens, "Show me a hidden
+  Kavasha" names an unfound one's height and essence and the first step of its road; "Walk with the golden
+  thread" makes the right choice glow at every fork until the player reaches it (`threadChoice`, `REACH`).
+- **The King's reading** ("What your web says"): on the web and the King crown screen once all 22 are found —
+  first instinct, how early ownership came, the first height seen whole, how often known roads were re-walked,
+  how the web climbed, how often time ran out. Built only from v1's saved state (found order, attempts, lives).
+- **Paintings per moment**: a painting named after a node (`assets/source-art/<node>.jpg`) replaces the shared one
+  automatically. Prompts for every fork are in `assets/ART_PROMPTS.md`.
+- PERSPECTIVE's home page (`index.html`) now links "Play Kavasha" to `kavasha-reborn.html`.
+
 Pipeline (from `reborn/build/`):
 ```
 python3 port_story.py   # kavasha.html -> engine.js, engine.css, story.json, script.json, lines.json (s.* ids)
