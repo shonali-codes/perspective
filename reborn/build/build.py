@@ -42,8 +42,10 @@ def vo(lid):
     used_vo.add(lid); return lid
 def durl(path, mime):
     return "data:%s;base64,%s" % (mime, base64.b64encode(open(path, "rb").read()).decode())
-def rel(path):  # URL relative to the page at the repo root
-    return os.path.relpath(path, ROOT).replace(os.sep, "/")
+import hashlib
+def rel(path):  # URL relative to the page at the repo root, fingerprinted so phones/CDNs never mix old and new files
+    h = hashlib.sha1(open(path, "rb").read()).hexdigest()[:10]
+    return os.path.relpath(path, ROOT).replace(os.sep, "/") + "?v=" + h
 
 # ------------------------------------------------------------------ presentation layer
 # per node: (painting, music mood). Moods: lament, suspense, fury, veil, river.  (story + rules live in v1)
@@ -258,6 +260,7 @@ body.cine #panel{display:none}
 #start h1{font-family:"Cinzel",serif;font-weight:600;letter-spacing:.16em;font-size:clamp(40px,12vw,78px);margin:0;color:var(--bone);text-shadow:0 2px 30px #000}
 #start .sb{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--ink);opacity:.85;font-size:clamp(17px,4.4vw,22px);margin-top:.2em}
 #start .go{margin-top:2.2em;font-family:"Cinzel",serif;font-size:13px;letter-spacing:.22em;color:var(--mute);animation:pulse 2.2s ease-in-out infinite}
+#start .build{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.12em;color:var(--mute);opacity:.45}
 #start.hide{opacity:0;pointer-events:none;transition:opacity 1s ease}
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:.75}}
 @media (prefers-reduced-motion:reduce){.art.live{animation:none}.bub.rise{animation:none;opacity:1;transform:none}#embers{display:none}.ln.cursor::after{animation:none}#start .go{animation:none}}
@@ -279,6 +282,7 @@ body.cine #panel{display:none}
   <h1>KAVASHA</h1>
   <div class="sb">The thirst that would not die</div>
   <div class="go">&#9654;&ensp;TAP TO BEGIN</div>
+  <div class="build">build __BUILD__</div>
 </div>
 
 <script>
@@ -479,7 +483,8 @@ HTML = (TMPL.replace("__ENGINECSS__", engine_css)
             .replace("__SCENES__", json.dumps(SCENES, ensure_ascii=False))
             .replace("__SCREENS__", json.dumps(SCREENS))
             .replace("__MUS__", json.dumps(MUS))
-            .replace("__VO__", json.dumps(VO)))
+            .replace("__VO__", json.dumps(VO))
+            .replace("__BUILD__", __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%d %H:%M UTC")))
 
 # Force ASCII output (diacritics can never mojibake, whatever charset a host assumes):
 # HTML entities in markup, CSS escapes in <style>, JS \u escapes (surrogate pairs for emoji) in <script>.
