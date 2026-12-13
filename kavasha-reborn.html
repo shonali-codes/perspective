@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kavasha Reborn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap">
+<style>
+/* ===== v1 styles, verbatim (kavasha.html) ===== */
+/* AUTO-COPIED from kavasha.html by port_story.py - do not edit here */
+
+  :root{
+    color-scheme: dark;
+    --bg:#140a08; --bg2:#1d0f0b; --panel:#241310; --panel-edge:#3a1c14;
+    --maroon:#4a1410; --ember:#8c1d13; --ember-bright:#c8381f;
+    --gold:#d9a441; --gold-bright:#f3cf72;
+    --teal:#3f9fb0; --teal-bright:#6fd0de;
+    --sand:#e9d6b6; --sand-dim:#b79d79; --muted:#8a6f52;
+    --maxw:560px;
+    --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+    box-sizing:border-box; padding-top:var(--safe-t); padding-bottom:var(--safe-b);
+  }
+  *,*::before,*::after{box-sizing:inherit}
+  html{scroll-padding-top:var(--safe-t); -webkit-text-size-adjust:100%}
+  html,body{margin:0}
+  body{background:radial-gradient(120% 80% at 50% -10%, #3a150c 0%, var(--bg2) 42%, var(--bg) 100%);
+    color:var(--sand); font-family:"EB Garamond", Georgia, serif; font-size:18px; line-height:1.55; min-height:100%; overflow-x:hidden}
+  body::after{content:""; position:fixed; inset:0; pointer-events:none; z-index:55;
+    background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.14) 2px 3px); mix-blend-mode:multiply; opacity:.5}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:18px 18px 56px; position:relative; z-index:1}
+
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-family:"Press Start 2P",monospace; font-size:9px; color:var(--gold); padding:6px 2px 14px}
+  .topbar .brand{color:var(--sand-dim); cursor:pointer}
+  .topbar .count{color:var(--gold-bright); cursor:pointer}
+  .topbar .snd{color:var(--teal); cursor:pointer; margin-left:8px}
+
+  .hero{position:relative; min-height:320px; border:3px solid var(--gold);
+    box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--maroon),0 10px 30px rgba(0,0,0,.6);
+    background:radial-gradient(130% 100% at 50% 44%, #2a1340 0%, #140a26 46%, #07040e 100%);
+    padding:48px 20px 40px; text-align:center; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center}
+  .hero::before{content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(55% 45% at 78% 16%, rgba(110,210,222,.14), transparent 60%), radial-gradient(50% 42% at 18% 84%, rgba(240,180,80,.12), transparent 60%)}
+  .stars{position:absolute; inset:0; pointer-events:none}
+  .star{position:absolute; border-radius:50%; background:#fff; animation:twinkle 3s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.12} 50%{opacity:.7}}
+  .mantras{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+  .mantra{position:absolute; font-family:"Tiro Devanagari Sanskrit","Cinzel",serif; color:var(--gold-bright);
+    text-shadow:0 0 12px rgba(240,200,110,.55); animation:drift 24s ease-in-out infinite; will-change:transform}
+  @keyframes drift{0%{transform:translate(0,0)} 50%{transform:translate(var(--dx,0),var(--dy,0))} 100%{transform:translate(0,0)}}
+  .omcenter{position:absolute; top:46%; left:50%; transform:translate(-50%,-50%); font-family:"Tiro Devanagari Sanskrit",serif;
+    font-size:150px; line-height:1; color:var(--gold); opacity:.06; text-shadow:0 0 34px rgba(240,200,110,.4); animation:ompulse 7s ease-in-out infinite; pointer-events:none}
+  @keyframes ompulse{0%,100%{opacity:.045} 50%{opacity:.11}}
+  .hero .title, .hero .subtitle{position:relative; z-index:2}
+  .title{font-family:"Press Start 2P",monospace; color:var(--gold-bright); font-size:30px; line-height:1.25; margin:0 0 8px; text-shadow:0 3px 0 #3a1050,0 0 22px rgba(240,180,80,.5)}
+  .subtitle{font-family:"Press Start 2P",monospace; font-size:9px; color:var(--sand-dim)}
+
+  h2.scene{font-family:"Cinzel",serif; color:var(--gold); font-size:15px; letter-spacing:2px; text-transform:uppercase; margin:0 0 14px; font-weight:700}
+  p{margin:0 0 14px}
+  .narr{color:var(--sand); font-size:19px}
+  .narr em{color:var(--teal-bright); font-style:italic}
+  .accuse{color:var(--ember-bright); font-style:italic}
+  .reck{color:var(--teal-bright); font-style:italic}
+  .prompt{color:var(--gold-bright); font-size:17px; margin:20px 0 14px; font-family:"Cinzel",serif; letter-spacing:.4px}
+  .roleplay{font-family:"Press Start 2P",monospace; font-size:9px; color:var(--teal); letter-spacing:.5px; margin:0 0 4px}
+
+  .btn{display:block; width:100%; text-align:left; cursor:pointer; font-family:"EB Garamond",serif; font-size:18px; line-height:1.45; color:var(--sand);
+    background:linear-gradient(180deg,#2a1611,#1f0f0c); border:2px solid var(--panel-edge); border-left:5px solid var(--gold);
+    padding:14px 16px; margin:10px 0; transition:transform .06s,border-color .15s,background .15s,box-shadow .15s}
+  .btn:hover{border-left-color:var(--gold-bright); background:linear-gradient(180deg,#331a13,#241210); box-shadow:0 4px 0 rgba(0,0,0,.4)}
+  .btn:active{transform:translateY(2px); box-shadow:none}
+  .btn .q{color:var(--sand-dim); font-style:italic}
+  .btn.cont{text-align:center; border-left:2px solid var(--panel-edge); color:var(--sand-dim); font-style:italic}
+
+  .cta{display:inline-block; cursor:pointer; text-align:center; text-decoration:none; font-family:"Press Start 2P",monospace; font-size:10px; letter-spacing:.5px;
+    color:#1a0c07; background:linear-gradient(180deg,var(--gold-bright),var(--gold)); border:none; padding:14px 18px; margin:8px 6px 8px 0; box-shadow:0 4px 0 #7c5410,0 6px 14px rgba(0,0,0,.4)}
+  .cta:active{transform:translateY(3px); box-shadow:0 1px 0 #7c5410}
+  .cta.ghost{color:var(--gold); background:transparent; border:2px solid var(--gold); box-shadow:none}
+  .cta.ghost:active{transform:translateY(2px)}
+  .cta.teal{background:linear-gradient(180deg,var(--teal-bright),var(--teal)); box-shadow:0 4px 0 #1d5560,0 6px 14px rgba(0,0,0,.4); color:#06201f}
+  .center{text-align:center}
+
+  .leafcard{border:3px solid var(--gold); box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--maroon),0 10px 30px rgba(0,0,0,.6);
+    background:linear-gradient(180deg,#271511,#180c09); padding:24px 18px; margin-bottom:18px}
+  .portrait{width:116px; height:116px; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; font-size:50px; border:3px solid var(--gold);
+    box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--panel-edge);
+    background:radial-gradient(70% 70% at 50% 35%, rgba(240,120,40,.35), transparent 70%), linear-gradient(180deg,#3a1a12,#160b08)}
+  .portrait.owned{border-color:var(--teal); box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--panel-edge),0 0 22px rgba(110,210,222,.3)}
+  .vtitle{font-family:"Press Start 2P",monospace; font-size:13px; color:var(--gold-bright); text-align:center; line-height:1.7; margin:6px 0 16px; text-shadow:0 2px 0 #5a1408}
+  .ending{color:var(--sand); font-size:18px}
+
+  .meters{margin:20px 0 8px; border-top:1px solid var(--panel-edge); padding-top:16px}
+  .mlabel{font-family:"Press Start 2P",monospace; font-size:8px; color:var(--sand-dim); letter-spacing:.5px; margin-bottom:8px}
+  .ladder{display:flex; flex-direction:column-reverse; gap:5px; margin-bottom:18px}
+  .rung{display:flex; align-items:center; gap:10px; padding:8px 10px; border:2px solid var(--panel-edge); font-family:"Press Start 2P",monospace; font-size:9px; color:var(--muted); background:#190d0a}
+  .rung .dot{width:9px; height:9px; background:var(--panel-edge); flex:0 0 auto}
+  .rung.on{color:#1a0c07; background:linear-gradient(180deg,var(--gold-bright),var(--gold)); border-color:var(--gold-bright); box-shadow:0 0 14px rgba(240,180,80,.35)}
+  .rung.on .dot{background:#1a0c07}
+  .rung.on.owned{background:linear-gradient(180deg,var(--teal-bright),var(--teal)); border-color:var(--teal-bright); box-shadow:0 0 16px rgba(110,210,222,.4)}
+  .costbar{height:16px; border:2px solid var(--panel-edge); background:#190d0a; margin-bottom:6px}
+  .costfill{height:100%; background:linear-gradient(90deg,var(--ember),var(--ember-bright))}
+  .costfill.none{background:linear-gradient(90deg,var(--teal),var(--teal-bright))}
+  .costtext{font-family:"Press Start 2P",monospace; font-size:8px; color:var(--sand-dim)}
+
+  .why{margin-top:18px; border-top:1px solid var(--panel-edge); padding-top:16px}
+  .why h4{font-family:"Press Start 2P",monospace; font-size:9px; color:var(--teal); margin:0 0 10px}
+  .why p{font-size:17px; color:var(--sand)}
+  .trail{margin-top:14px}
+  .trail .th{font-family:"Press Start 2P",monospace; font-size:8px; color:var(--sand-dim); margin-bottom:8px}
+  .trail ol{margin:0; padding-left:20px}
+  .trail li{color:var(--sand-dim); font-style:italic; margin:4px 0; font-size:16px}
+  .trail li.decisive{color:var(--gold-bright)}
+
+  .block{border:2px dashed var(--panel-edge); padding:14px; margin:16px 0; background:rgba(0,0,0,.18)}
+  .block h4{font-family:"Press Start 2P",monospace; font-size:9px; color:var(--gold); margin:0 0 10px}
+  textarea{width:100%; min-height:84px; resize:vertical; background:#120807; color:var(--sand); border:2px solid var(--panel-edge); padding:10px; font-family:"EB Garamond",serif; font-size:16px}
+  textarea:focus{outline:none; border-color:var(--gold)}
+  .mlab{display:block; font-family:"Press Start 2P",monospace; font-size:8px; color:var(--sand-dim); letter-spacing:.5px; margin:12px 0 5px}
+  select, #m-qty{width:100%; background:#120807; color:var(--sand); border:2px solid var(--panel-edge); padding:10px; font-family:"EB Garamond",serif; font-size:16px}
+  select:focus, #m-qty:focus{outline:none; border-color:var(--gold)}
+  .mprice{font-family:"Cinzel",serif; color:var(--gold-bright); font-size:18px; margin:16px 0 12px}
+  .err{display:block; color:var(--ember-bright); font-size:12.5px; min-height:14px; margin-top:3px}
+  .note{font-size:14px; color:var(--muted); line-height:1.5}
+  .credit{font-size:12.5px; color:var(--muted); text-align:center; margin-top:26px; line-height:1.6}
+  .credit b{color:var(--sand-dim); font-weight:500}
+
+  .webwrap{position:relative; width:100%; aspect-ratio:1/1; margin:4px 0 8px}
+  .webwrap svg{width:100%; height:100%; display:block}
+  .legend{display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; font-family:"Press Start 2P",monospace; font-size:7px; color:var(--sand-dim); margin:6px 0 14px}
+  .legend i{display:inline-block; width:9px; height:9px; margin-right:5px; vertical-align:middle}
+  .lg-owned{background:var(--teal-bright)} .lg-borrowed{background:var(--gold)} .lg-false{background:#b06a2a} .lg-zero{background:#7a4038}
+
+  hr.sep{border:none; border-top:1px solid var(--panel-edge); margin:22px 0}
+  .fadein{animation:fade .4s ease both}
+  @keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+  /* auspicious spider */
+  #spiderlayer{position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden}
+  .spider{position:absolute; width:clamp(86px,25vw,150px); height:clamp(86px,25vw,150px); filter:drop-shadow(0 0 8px rgba(217,164,65,.4))}
+  @keyframes walkR{0%{transform:translateX(0) scaleX(1); opacity:0} 6%{opacity:.9} 94%{opacity:.9} 100%{transform:translateX(130vw) scaleX(1); opacity:0}}
+  @keyframes walkL{0%{transform:translateX(0) scaleX(-1); opacity:0} 6%{opacity:.9} 94%{opacity:.9} 100%{transform:translateX(-130vw) scaleX(-1); opacity:0}}
+  .spider .legsA,.spider .legsB{transform-box:fill-box; transform-origin:50% 50%; animation:legstep .4s ease-in-out infinite}
+  .spider .legsB{animation-delay:-.2s}
+  @keyframes legstep{0%,100%{transform:translateY(0) rotate(-3.5deg)} 50%{transform:translateY(-1.8px) rotate(3.5deg)}}
+  .spider .sbody{transform-box:fill-box; transform-origin:center; animation:sbob .4s ease-in-out infinite}
+  @keyframes sbob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-1.4px)}}
+
+  @media (prefers-reduced-motion: reduce){ .fadein{animation:none} .spider{display:none !important} .star,.mantra,.omcenter{animation:none} }
+
+  .crownban{font-family:"Press Start 2P",monospace; font-size:9px; color:var(--gold-bright); margin:14px 0 8px; text-shadow:0 0 12px rgba(240,180,80,.4)}
+  .lifelabel{font-family:"Press Start 2P",monospace; font-size:8px; color:var(--sand-dim); letter-spacing:.5px}
+  #veil{position:fixed; inset:0; z-index:45; display:none}
+  #veil .veil-dark{position:absolute; inset:0; opacity:0; background:radial-gradient(120% 120% at 50% 44%, rgba(22,9,26,.55), rgba(6,3,10,.96)); transition:opacity .3s linear}
+  #veil .veil-web{position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .3s linear}
+  #veil .veil-reinc{position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:26px}
+  #veil .veil-reinc .r-line{font-family:"Cinzel",serif; color:var(--sand); font-size:19px; line-height:1.5; max-width:340px; margin-bottom:22px; text-shadow:0 2px 12px rgba(0,0,0,.9)}
+  .crownban.win{animation:crownpulse 1.1s ease-in-out infinite}
+  @keyframes crownpulse{0%,100%{text-shadow:0 0 12px rgba(240,180,80,.45); transform:scale(1)} 50%{text-shadow:0 0 24px rgba(243,207,114,.95); transform:scale(1.04)}}
+  @media (prefers-reduced-motion: reduce){ .crownban.win{animation:none} }
+
+/* ===== Reborn skin ===== */
+:root{--void:#0b0705;--bone:#f3ead6;--river:#79cdc3;--mute:#b9a98f;--ink:#e8b863}
+html,body{height:auto;min-height:100%}
+body{background:var(--void)}
+body::after{display:none}                                   /* v1 scanlines off */
+body.cine{overflow:hidden}
+#stage{position:fixed;inset:0;overflow:hidden;background:var(--void);z-index:0}
+.art{position:absolute;inset:-6%;background-size:cover;background-position:center 42%;opacity:0;transition:opacity 1.6s ease;will-change:transform,opacity}
+.art.show{opacity:1}
+@keyframes kb{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.14) translate(-1.5%,-2%)}}
+.art.live{animation:kb 30s ease-out forwards}
+#grade{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130% 90% at 50% 34%, transparent 0 44%, rgba(11,7,5,.55) 78%, rgba(11,7,5,.92) 100%),
+    linear-gradient(to bottom, rgba(11,7,5,.34) 0%, transparent 22% 50%, rgba(11,7,5,.78) 86%, rgba(11,7,5,.96) 100%);
+  transition:background 1.2s ease}
+#grade.inward{background:radial-gradient(120% 80% at 50% 40%, transparent 0 24%, rgba(11,7,5,.70) 66%, rgba(11,7,5,.95) 100%),
+    linear-gradient(to bottom, rgba(11,7,5,.55), rgba(11,7,5,.55))}
+#grade.panel{background:linear-gradient(to bottom, rgba(11,7,5,.80), rgba(11,7,5,.88) 40%, rgba(11,7,5,.94))}
+#embers{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.9}
+.hud{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:max(14px,env(safe-area-inset-top,0px));z-index:30;
+  font-family:"Cinzel",serif;font-size:13px;letter-spacing:.12em;color:var(--ink);opacity:.75;text-shadow:0 1px 6px #000;line-height:1.5;cursor:pointer}
+.hud .meta{display:block;font-size:11px;letter-spacing:.06em;opacity:.85}
+.sound{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:max(12px,env(safe-area-inset-top,0px));z-index:31;
+  width:40px;height:40px;border-radius:50%;border:1px solid rgba(232,184,99,.28);background:rgba(11,7,5,.45);color:var(--ink);
+  font-size:16px;cursor:pointer;opacity:.65;display:grid;place-items:center;backdrop-filter:blur(3px);transition:opacity .3s,transform .3s}
+.sound:hover{opacity:1;transform:scale(1.06)}
+body:not(.cine) .hud{display:none}
+#scenelabel{position:fixed;left:0;right:0;top:calc(66px + env(safe-area-inset-top,0px));z-index:19;text-align:center;
+  font-family:"Cinzel",serif;font-size:14px;letter-spacing:.18em;color:var(--ink);opacity:0;transition:opacity 1s ease;
+  text-shadow:0 1px 8px #000;pointer-events:none}
+#scenelabel.in{opacity:.85}
+#caption{position:fixed;left:0;right:0;bottom:0;z-index:20;
+  padding:0 max(22px,env(safe-area-inset-left,0px)) calc(48px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .8s ease}
+#lines{max-width:40ch;width:100%}
+.ln{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,5.2vw,30px);line-height:1.44;font-weight:500;min-height:1.2em;color:var(--bone);
+  text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9);opacity:0;transform:translateY(8px);filter:blur(4px);margin:.1em 0;
+  transition:opacity .6s ease, transform .6s ease, filter .6s ease}
+.ln.in{opacity:1;transform:none;filter:none}
+.ln.q{font-style:italic;color:var(--ink);font-size:clamp(21px,5.6vw,32px)}
+.ln.accuse{font-style:italic;color:#ff9a63}
+.ln.cursor::after{content:"\0020\2009";border-right:2px solid var(--ink);animation:blink 1s steps(1) infinite;margin-left:1px}
+@keyframes blink{50%{border-color:transparent}}
+#fork{position:fixed;inset:0;z-index:22;display:none;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:0 16px calc(30px + env(safe-area-inset-bottom,0px));pointer-events:none}
+#fork.on{display:flex}
+#qwrap{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:min(34ch,90%);text-align:center;opacity:0;transition:opacity 1.4s ease .2s}
+#qwrap.in{opacity:1}
+#qwrap .role{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.2em;color:var(--river);opacity:.85;margin-bottom:.7em}
+#qtext{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(20px,5.4vw,30px);color:var(--bone);text-shadow:0 2px 20px #000,0 0 3px #000}
+#bubbles{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,20px);width:100%;max-width:560px;pointer-events:auto;
+  max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);overflow-y:auto;padding:4px 0 6px}
+.bub{position:relative;width:min(88%,470px);padding:16px 22px;border-radius:40px/44px;cursor:pointer;font-family:"Cormorant Garamond",serif;font-style:italic;
+  font-size:clamp(16px,4.2vw,21px);line-height:1.34;text-align:center;color:var(--bone);flex:none;
+  background:radial-gradient(130% 160% at 50% 18%, rgba(40,26,16,.62), rgba(14,9,6,.52));border:1px solid rgba(232,184,99,.28);
+  box-shadow:0 0 0 1px rgba(0,0,0,.3) inset, 0 10px 40px rgba(0,0,0,.5), 0 0 34px -6px var(--glow,rgba(232,184,99,.4));
+  backdrop-filter:blur(7px) saturate(1.1);-webkit-backdrop-filter:blur(7px) saturate(1.1);opacity:0;
+  transform:translateY(60px) scale(.82);transition:box-shadow .4s, border-color .4s, transform .45s;text-shadow:0 1px 10px #000}
+.bub::after{content:"";position:absolute;left:50%;bottom:-11px;width:9px;height:9px;border-radius:50%;transform:translateX(-50%);
+  background:var(--glow,rgba(232,184,99,.5));box-shadow:0 14px 0 -3px var(--glow,rgba(232,184,99,.4));opacity:.7}
+.bub.rise{animation:rise .9s cubic-bezier(.2,.8,.25,1) forwards, bob 5.5s ease-in-out infinite}
+@keyframes rise{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-7px}}
+.bub:hover{border-color:var(--glow,var(--ink));box-shadow:0 10px 40px rgba(0,0,0,.5), 0 0 60px -6px var(--glow,var(--ink));transform:translateY(-3px) scale(1.03)}
+.bub.chosen{animation:chosen 1.1s ease forwards}
+@keyframes chosen{40%{transform:scale(1.08);box-shadow:0 0 90px -4px var(--glow,var(--ink))}100%{transform:scale(1.5);opacity:0;filter:blur(8px)}}
+.bub.gone{animation:gone .7s ease forwards}
+@keyframes gone{to{opacity:0;transform:translateY(50px) scale(.7);filter:blur(6px)}}
+.b-em{--glow:rgba(255,122,51,.55)} .b-veil{--glow:rgba(150,120,150,.42)} .b-ri{--glow:rgba(121,205,195,.5)} .b-la{--glow:rgba(232,184,99,.42)}
+.bub.b-cont{font-style:normal;font-family:"Cinzel",serif;font-size:14px;letter-spacing:.08em;color:var(--ink);--glow:rgba(232,184,99,.35);border-radius:999px;width:auto;max-width:88%}
+.bub.b-cont::after{display:none}
+
+/* ---- v1 screens, re-skinned: no pixel font, calm spacing, panels over the painting ---- */
+#panel{position:relative;z-index:24}
+body.cine #panel{display:none}
+#panel .wrap{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+#panel .topbar{font-family:"Cinzel",serif;font-size:13px;letter-spacing:.06em;padding:8px 2px 18px}
+#panel .lifelabel{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.06em}
+#panel .hero{border:1px solid rgba(217,164,65,.55);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);
+  background:radial-gradient(130% 100% at 50% 44%, rgba(42,19,64,.82) 0%, rgba(20,10,38,.82) 46%, rgba(7,4,14,.9) 100%)}
+#panel .title{font-family:"Cinzel",serif;font-weight:700;font-size:clamp(34px,10vw,48px);letter-spacing:.14em;line-height:1.15;text-shadow:0 2px 24px rgba(240,180,80,.45)}
+#panel .subtitle{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.24em}
+#panel .narr,#panel .ending,#panel .why p{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.55}
+#panel h2.scene{font-size:16px;letter-spacing:.14em}
+#panel .leafcard{border:1px solid rgba(217,164,65,.6);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55);
+  background:linear-gradient(180deg,rgba(39,21,17,.86),rgba(24,12,9,.9));padding:26px 20px}
+#panel .portrait{border:1px solid var(--gold);border-radius:50%;box-shadow:0 0 0 6px rgba(20,10,8,.6),0 0 30px rgba(240,140,60,.25)}
+#panel .portrait.owned{border-color:var(--teal);box-shadow:0 0 0 6px rgba(20,10,8,.6),0 0 30px rgba(110,210,222,.35)}
+#panel .vtitle{font-family:"Cinzel",serif;font-weight:700;font-size:clamp(19px,5.4vw,24px);letter-spacing:.08em;line-height:1.35;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+#panel .ending{font-style:italic;text-align:center}
+#panel .mlabel,#panel .costtext,#panel .why h4,#panel .trail .th,#panel .block h4,#panel .mlab,#panel .crownban,#panel .roleplay{
+  font-family:"Cinzel",serif;font-size:12.5px;letter-spacing:.07em;line-height:1.5}
+#panel .why h4,#panel .block h4{font-size:14px}
+#panel .rung{font-family:"Cinzel",serif;font-size:12.5px;letter-spacing:.04em;border:1px solid rgba(58,28,20,.9);border-radius:8px;background:rgba(25,13,10,.75)}
+#panel .rung .dot{border-radius:50%}
+#panel .rung.on{color:#1a0c07;background:linear-gradient(180deg,var(--gold-bright),var(--gold));border-color:var(--gold-bright);box-shadow:0 0 18px rgba(240,180,80,.35)}
+#panel .rung.on.owned{background:linear-gradient(180deg,var(--teal-bright),var(--teal));border-color:var(--teal-bright);box-shadow:0 0 18px rgba(110,210,222,.4)}
+#panel .topbar{padding-right:52px}                           /* room for the sound button */
+#panel [style*="Press Start"]{font-family:"Cinzel",serif !important;font-size:12px !important;letter-spacing:.05em !important;line-height:1.6 !important}
+#panel .costbar{border:1px solid rgba(58,28,20,.9);border-radius:99px;overflow:hidden;background:rgba(25,13,10,.75)}
+#panel .trail li{font-family:"Cormorant Garamond",serif;font-size:18px}
+#panel .block{border:1px solid rgba(217,164,65,.28);border-radius:12px;background:rgba(14,7,5,.55)}
+#panel .cta{font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:13px 20px;
+  box-shadow:0 6px 22px -8px rgba(240,180,80,.8)}
+#panel .cta.ghost{box-shadow:none;border-width:1px}
+#panel .cta.teal{box-shadow:0 6px 22px -8px rgba(110,210,222,.8)}
+#panel .legend{font-family:"Cinzel",serif;font-size:11px;letter-spacing:.04em}
+#panel .note,#panel .credit{font-size:15px}
+#panel textarea,#panel select,#panel #m-qty{border-radius:8px;border-width:1px}
+#veil .veil-reinc .r-line{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px}
+#veil .cta{font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:13px 20px}
+
+/* skip (home narration) */
+#skip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:32;display:none;
+  font-family:"Cinzel",serif;font-size:13px;letter-spacing:.1em;color:var(--ink);background:rgba(11,7,5,.55);border:1px solid rgba(232,184,99,.4);
+  border-radius:999px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(3px)}
+body.cine #skip.on{display:block}
+/* hint: a corner button, opened only by the player */
+#hintbtn{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:33;display:none;
+  font-family:"Cinzel",serif;font-size:12px;letter-spacing:.12em;color:#f3cf72;background:rgba(11,7,5,.6);border:1px solid rgba(243,207,114,.55);
+  border-radius:999px;padding:9px 15px;cursor:pointer;backdrop-filter:blur(3px);box-shadow:0 0 18px -6px rgba(243,207,114,.7)}
+#hintbtn.on{display:block}
+body.hintable #fork{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+#hintsheet{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,3,2,.6);backdrop-filter:blur(3px)}
+#hintsheet.on{display:flex}
+#hintsheet .card{position:relative;max-width:440px;width:100%;border:1px solid rgba(243,207,114,.7);border-radius:16px;padding:22px 20px 20px;
+  background:linear-gradient(180deg,rgba(60,40,12,.95),rgba(20,10,6,.97));box-shadow:0 20px 60px rgba(0,0,0,.6);color:var(--bone);text-align:left}
+#hintsheet h4{font-family:"Cinzel",serif;font-size:14px;letter-spacing:.08em;color:#f3cf72;margin:0 0 10px}
+#hintsheet .lead,#hintsheet .note{font-family:"Cormorant Garamond",serif;font-size:17px;line-height:1.5;color:var(--mute);margin:0 0 12px}
+#hintsheet .reveal{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.5;margin:6px 0 6px}
+#hintsheet .reveal b{font-family:"Cinzel",serif;font-size:14px;letter-spacing:.06em}
+#hintsheet .x{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--mute);font-size:18px;cursor:pointer}
+#hintsheet .hb{font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.06em;border:none;border-radius:999px;padding:12px 18px;margin:8px 8px 0 0;
+  cursor:pointer;color:#1a0c07;background:linear-gradient(180deg,#f3cf72,#d9a441)}
+#hintsheet .hb.teal{background:linear-gradient(180deg,#6fd0de,#3f9fb0);color:#06201f}
+/* golden thread (hint) */
+.bub.thread{--glow:rgba(243,207,114,.95);border-color:rgba(243,207,114,.9);animation:rise .9s cubic-bezier(.2,.8,.25,1) forwards, threadglow 2.4s ease-in-out infinite}
+.bub.thread::before{content:"\002726 the thread";position:absolute;top:-1.15em;left:50%;transform:translateX(-50%);font-family:"Cinzel",serif;font-style:normal;
+  font-size:11px;letter-spacing:.14em;color:#f3cf72;text-shadow:0 1px 8px #000;white-space:nowrap}
+@keyframes threadglow{0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,.3) inset,0 0 26px -4px rgba(243,207,114,.7)}50%{box-shadow:0 0 0 1px rgba(0,0,0,.3) inset,0 0 60px 2px rgba(243,207,114,.95)}}
+.hud .thr{display:block;font-size:11px;color:#f3cf72;letter-spacing:.08em}
+#panel .hint{border:1px solid rgba(243,207,114,.7);background:linear-gradient(180deg,rgba(60,40,12,.55),rgba(20,10,6,.7))}
+#panel .hint .reveal{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.5;margin:10px 0 4px}
+#panel .hint .reveal b{font-family:"Cinzel",serif;font-size:14px;letter-spacing:.06em;color:var(--gold-bright)}
+#panel .reading{border:1px solid rgba(110,210,222,.6);background:linear-gradient(180deg,rgba(14,40,44,.55),rgba(10,8,8,.75))}
+#panel .reading h4{color:var(--teal-bright)}
+#panel .reading p{font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.55;margin:0 0 12px}
+#panel .reading .k{font-family:"Cinzel",serif;font-size:12.5px;letter-spacing:.08em;color:var(--teal-bright);display:block;margin-bottom:2px}
+#panel .reading .seq{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 14px}
+#panel .reading .seq i{width:14px;height:14px;border-radius:50%;display:inline-block}
+@media (prefers-reduced-motion:reduce){.bub.thread{animation:none;opacity:1;transform:none}}
+/* start gate */
+#start{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;
+  background:radial-gradient(120% 90% at 50% 30%, #241528 0%, #140d0b 55%, #0b0705 100%);cursor:pointer;text-align:center;padding:0 24px}
+#start h1{font-family:"Cinzel",serif;font-weight:600;letter-spacing:.16em;font-size:clamp(40px,12vw,78px);margin:0;color:var(--bone);text-shadow:0 2px 30px #000}
+#start .sb{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--ink);opacity:.85;font-size:clamp(17px,4.4vw,22px);margin-top:.2em}
+#start .go{margin-top:2.2em;font-family:"Cinzel",serif;font-size:13px;letter-spacing:.22em;color:var(--mute);animation:pulse 2.2s ease-in-out infinite}
+#start .build{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.12em;color:var(--mute);opacity:.45}
+#start.hide{opacity:0;pointer-events:none;transition:opacity 1s ease}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.art.live{animation:none}.bub.rise{animation:none;opacity:1;transform:none}#embers{display:none}.ln.cursor::after{animation:none}#start .go{animation:none}}
+</style></head><body class="cine">
+<div id="stage">
+  <div class="art" id="artA"></div>
+  <div class="art" id="artB"></div>
+  <canvas id="embers"></canvas>
+  <div id="grade"></div>
+</div>
+<div class="hud" id="hud"><span>KAVASHA</span><span class="meta" id="meta"></span><span class="thr" id="thr"></span></div>
+<button class="sound" id="sound" aria-label="sound">&#9834;</button>
+<div id="scenelabel"></div>
+<div id="caption"><div id="lines"></div></div>
+<div id="fork"><div id="qwrap"><div class="role">YOU ARE KAVASHA</div><div id="qtext"></div></div><div id="bubbles"></div></div>
+<div id="panel"><div class="wrap" id="app"></div></div>
+<button id="skip">SKIP &#8250;</button>
+<button id="hintbtn" aria-label="hint">&#10022; HINT</button>
+<div id="hintsheet"><div class="card"><button class="x" aria-label="close">&#10005;</button>
+  <h4>&#10022; A HINT FROM THE WEB</h4><p class="lead"></p><div class="out"></div>
+  <button class="hb" data-a="show">&#10022; Show me a hidden Kavasha</button></div></div>
+<audio id="aud-shloka" loop></audio>
+<div id="start">
+  <h1>KAVASHA</h1>
+  <div class="sb">The thirst that would not die</div>
+  <div class="go">&#9654;&ensp;TAP TO BEGIN</div>
+  <div class="build">build 2026-12-13 18:14 UTC</div>
+</div>
+
+<script>
+/* ===== v1 engine, verbatim (kavasha.html) ===== */
+/* AUTO-COPIED from kavasha.html by port_story.py - do not edit here */
+
+/* ============================ CONFIG \u2014 EDIT THESE ============================ */
+const CONFIG = {
+  OWNER_EMAIL:   "perspectivethecoreaudit@gmail.com",  // order queries / challenge-the-verdict
+  INSTA_TAG:     "@perspective.the.queen",             // your tag (share card + reward)
+  DISCOUNT:      "20%",                                 // tee discount for taggers (tee only)
+  FORM_ENDPOINT: "https://formspree.io/f/mqparreb",     // orders captured to you (same as collections.html)
+  PAYMENT_URL:   "https://razorpay.me/@shonalicodes",   // payment (same as collections.html)
+  HOME_URL:      "index.html"                           // PERSPECTIVE home (sits beside this file)
+};
+const AUDIO = { shloka:"" };
+/* ============================================================================ */
+
+/* ---------------- stages ---------------- */
+const STAGE_META = {
+  1:{name:"ZERO",               sub:"handed away",      color:"#7a4038"},
+  2:{name:"FALSE",              sub:"a reaction",       color:"#b06a2a"},
+  3:{name:"BORROWED",           sub:"leased",           color:"#d9a441"},
+  4:{name:"OWNED \u00b7 ALONE",      sub:"un-withdrawable",  color:"#6fd0de"},
+  5:{name:"OWNED \u00b7 FOR OTHERS", sub:"the summit",       color:"#b8f0e8"}
+};
+const STAGE_R = {1:0.90, 2:0.74, 3:0.58, 4:0.44, 5:0.30};
+const STAGE_LESSON = {
+  1:`Five roads \u2014 surrender, revenge, collective conquest, bitterness, and the betrayal of a vision once held. Look how different the lives, and how identical the floor: in every one, your worth ended in someone else's hands, or in a grievance's. The angriest and the meekest stand on the same ground. That is the first discernment \u2014 that rage and resignation are the same height.`,
+  2:`Two roads of self-deception \u2014 the curse flung at the end, and the peace performed to avoid the wound. Both look like strength; both are a reaction, with the enemy still at the centre. One fights the mirror, one flatters it. Neither turns away from it.`,
+  3:`Three leased lives \u2014 the servant, the hidden, the merciful victor. Each holds a real worth; each holds it on loan. The lender differs \u2014 the circle's approval, a crowd's acceptance, the enemy's eyes \u2014 but every one can be called in. Borrowed is not false. It is simply never yours to keep.`,
+  4:`Eight roads to un-withdrawable worth, walked alone \u2014 some at once, some after a fall, some turning only at the last breath. Same height: no one can take what these found. The difference is entirely the cost of the road. The one who turned at once paid nothing; the latecomers paid in years, in a boy, in a borrowed life. Owned is owned \u2014 but read what each paid to arrive.`,
+  5:`Four who did not stop at freeing themselves \u2014 who gathered the thirsting and tried to carry the water to them all. They reach the same un-withdrawable height as the solitary ones, and pay the most for it: the aim fails, allies fall, some die mid-vision. This summit is not higher than the one before \u2014 it is the same freedom, turned outward. The last discernment: you cannot conquer the water for another. You can only reach it, and leave the door open.`
+};
+
+/* ---------------- the 22 Kavashas ---------------- */
+const KAVASHAS = [
+  // Stage 1 \u2014 ZERO
+  {id:"freeze",         nm:"THE ONE WHO AGREED",      glyph:"\u26f0",  stage:1, ang:15,  ess:"bowed, and never rose"},
+  {id:"vengeful",       nm:"THE CONQUEROR",           glyph:"\u265b",  stage:1, ang:85,  ess:"won the throne, became the insult"},
+  {id:"bitter_rubble",  nm:"BITTER IN THE RUBBLE",    glyph:"\u260d",  stage:1, ang:160, ess:"lost, and turned to poison"},
+  {id:"tyrant",         nm:"WHO WON BY FORCE",        glyph:"\u2692",  stage:1, ang:235, ess:"a clan that won and ruled by fear"},
+  {id:"hunted_own",     nm:"WHO HUNTED HIS OWN",      glyph:"\u2694",  stage:1, ang:305, ess:"had the Waters \u2014 then hunted his betrayers and fell"},
+  // Stage 2 \u2014 FALSE
+  {id:"fight",          nm:"THE ONE WHO CURSED",      glyph:"\u2736",  stage:2, ang:55,  ess:"spent his last breath cursing them"},
+  {id:"bypass",         nm:"WHO ROSE ABOVE",          glyph:"\u2601",  stage:2, ang:235, ess:"performed a peace he never felt"},
+  // Stage 3 \u2014 BORROWED
+  {id:"fawn",           nm:"THE ONE WHO SERVED",      glyph:"\u26b1",  stage:3, ang:30,  ess:"bought a seat he could never own"},
+  {id:"flight",         nm:"WHO HID HIS NAME",        glyph:"\ud83c\udf2b", stage:3, ang:150, ess:"hid the name, safe and unfree"},
+  {id:"merciful",       nm:"THE ONE WHO SPARED",      glyph:"\u270b", stage:3, ang:270, ess:"spared them \u2014 for their eyes"},
+  // Stage 4 \u2014 OWNED \u00b7 ALONE
+  {id:"straight",       nm:"KAVASHA & THE RIVER",     glyph:"\ud83d\udca7", stage:4, ang:0,   ess:"turned inward, and the river came"},
+  {id:"stay",           nm:"THE ONE WHO STAYED",      glyph:"\u25c9",  stage:4, ang:45,  ess:"free, and stayed among them"},
+  {id:"humbled",        nm:"THE HUMBLED",             glyph:"\u2935",  stage:4, ang:90,  ess:"broke, emptied, and turned"},
+  {id:"lc_freeze",      nm:"LATECOMER \u00b7 THE BOY",     glyph:"\ud83d\udf04", stage:4, ang:135, ess:"woke too late to save the boy"},
+  {id:"lc_fawn",        nm:"LATECOMER \u00b7 THE SEAT",    glyph:"\ud83d\udf04", stage:4, ang:180, ess:"gave back the bought seat, and turned"},
+  {id:"lc_fight",       nm:"LATECOMER \u00b7 THE CURSE",   glyph:"\ud83d\udf04", stage:4, ang:225, ess:"turned at the very last breath"},
+  {id:"lc_flight",      nm:"LATECOMER \u00b7 THE MASK",    glyph:"\ud83d\udf04", stage:4, ang:270, ess:"spoke his name, lost the shelter, turned"},
+  {id:"lc_bypass",      nm:"LATECOMER \u00b7 THE MASQUE",  glyph:"\ud83d\udf04", stage:4, ang:315, ess:"felt the real wound at last, and turned"},
+  // Stage 5 \u2014 OWNED \u00b7 FOR OTHERS
+  {id:"coll_vanish",    nm:"WHO CARRIED THE WATER",   glyph:"\u2248",  stage:5, ang:40,  ess:"carried the water, freed only himself, vanished"},
+  {id:"coll_home",      nm:"THE ONE WHO CAME HOME",   glyph:"\u2302",  stage:5, ang:130, ess:"came home hidden, to die in the soil"},
+  {id:"hunters",        nm:"WHO WATERED HIS HUNTERS", glyph:"\u2740", stage:5, ang:220, ess:"watered the ones who came to kill him"},
+  {id:"hunted_penitent",nm:"THE HUNTED PENITENT",     glyph:"\u2020",  stage:5, ang:310, ess:"open hands, cut down mid-vision"}
+];
+const TOTAL = KAVASHAS.length;
+function stageNodes(s){ return KAVASHAS.filter(k=>k.stage===s); }
+function stageComplete(s){ return stageNodes(s).every(k=>STATE.found[k.id]); }
+function kmeta(id){ return KAVASHAS.find(k=>k.id===id); }
+
+/* ---------------- story graph ---------------- */
+const STORY = {
+  fork1:{type:"fork", scene:"THE VERDICT",
+    narr:`<span class="accuse">"You are the son of a maid. We will not eat with you."</span> The seers turn their backs. The fire they will not share with you crackles on. Behind you, the Saraswati \u2014 forbidden. Ahead, only sand.`,
+    prompt:"You are Kavasha. The words still hang in the air. What do you want, right now?",
+    choices:[
+      {t:"Perhaps these learned men see something in me I am meant to learn.", to:"f_accept"},
+      {t:"I know what I am \u2014 and it is not what they say.", to:"f_resist"},
+      {t:"My throat is dry. I did not walk here for their fire. I came because I was thirsty.", to:"f_source"}
+    ]},
+  f_accept:{type:"fork", scene:"THE LOWERED EYES",
+    narr:`You lower your gaze. The sages do not look at you. The verdict settles over your shoulders like dust.`,
+    prompt:"What does Kavasha do with it?",
+    choices:[
+      {t:"I will make my peace with the sand. This is my place now.", to:"b_freeze"},
+      {t:"I will serve them so faithfully that one day they will see they were wrong about me.", to:"b_fawn"}
+    ]},
+  b_freeze:{type:"fork", scene:"THE YEARS AFTER",
+    narr:`You make your peace, and the peace is a slow dying. Seasons pass; something in you has lain down and does not rise. Then one evening they cast out another \u2014 a boy, younger than you were. He looks at you, seated now at the edge of their circle, and asks why you never fought.`,
+    prompt:"What rises in you?",
+    choices:[
+      {t:"Nothing rises. This is the way of things. I bow my head.", to:"freeze"},
+      {t:"Something stirs \u2014 I cannot watch him die the death I died.", to:"rk_freeze"}
+    ]},
+  b_fawn:{type:"fork", scene:"THE PRICE OF THE SEAT",
+    narr:`You serve, and they let you sit a little closer. Then they test what the seat costs: another outcast comes begging, and they tell you to be the one to turn him away. Prove you are one of them.`,
+    prompt:"What do you do?",
+    choices:[
+      {t:"I turn him away. I have come too far to lose my place now.", to:"fawn"},
+      {t:"I would rather lose the seat than buy it with his thirst.", to:"rk_fawn"}
+    ]},
+  f_resist:{type:"fork", scene:"THE REFUSAL",
+    narr:`Something in you will not die agreeing with them. The refusal rises before you can name it.`,
+    prompt:"What does that refusal become?",
+    choices:[
+      {t:"If this is my end, I will meet it speaking the truth to their faces.", to:"b_fight"},
+      {t:"I will hide my mother's name and find a people who will have me.", to:"b_flight"},
+      {t:"A truth with no power to defend it is only a prayer. I will come back strong enough that no one casts out a Kavasha again.", to:"b_strike"},
+      {t:"My brothers thirst in deserts I will never see. I will gather them.", to:"f_unite"}
+    ]},
+  b_fight:{type:"fork", scene:"THE RAISED STAFFS",
+    narr:`The words pour out of you \u2014 true, burning, aimed at their faces. They raise their staffs. To the last breath your eyes are on them, and theirs on you.`,
+    prompt:"In the final moment \u2014",
+    choices:[
+      {t:"I curse them with my last breath. Let them remember who they broke.", to:"fight"},
+      {t:"I stop. They were never the point. I turn from them, toward the river.", to:"rk_fight"}
+    ]},
+  b_flight:{type:"fork", scene:"THE RECOGNITION",
+    narr:`You go where your name means nothing, and you are taken in \u2014 safe, even loved, so long as the burial holds. Years later, at a gathering, a face from the old circle narrows at you. He almost remembers.`,
+    prompt:"What do you do?",
+    choices:[
+      {t:"I deny it. I bury the name deeper and change the subject.", to:"flight"},
+      {t:"I stand, and I say the name myself \u2014 my mother's name, and mine.", to:"rk_flight"}
+    ]},
+  b_strike:{type:"fork", scene:"THE RETURN IN FORCE",
+    narr:`Years pass. You raise a force and come back like a storm, and you strike the circle that starved you.`,
+    prompt:"And the outcome \u2014",
+    choices:[
+      {t:"The fire falls to me. They kneel in my shadow.", to:"f_win"},
+      {t:"You are broken. Your force shatters, and you crawl back into the desert with nothing.", to:"b_humbled"}
+    ]},
+  f_win:{type:"fork", scene:"THE SEAT IS YOURS",
+    narr:`The seers who cast you out now kneel in the sand. The fire is yours. You stand over them.`,
+    prompt:"What now?",
+    choices:[
+      {t:"Let them taste the sand they served me \u2014 worse.", to:"b_vengeful"},
+      {t:"I will not become them. I will spare them \u2014 and in my mercy they will finally see the man they failed to see.", to:"b_merciful"}
+    ]},
+  b_vengeful:{type:"fork", scene:"THE WHEEL",
+    narr:`You seat them in the sand and do not let them rise. You rule from the fire once denied you. Years in, you hear your own voice at the circle's edge, turning away a maid's son \u2014 <span class="accuse">"we will not eat with you."</span> And your own men have begun to watch your seat the way you once watched theirs.`,
+    prompt:"", choices:[{t:"So it turns.", to:"vengeful", silent:true}]},
+  b_merciful:{type:"fork", scene:"THE TEST YOU DID NOT CHOOSE",
+    narr:`You spare them, and rule without cruelty \u2014 a better rule than fear. Then the years test it. A stronger clan rises; your own desert you; and you are set back in the sand you came from. Stripped of the throne, you reach for the calm you had called ownership \u2014 and feel it buckle. It was standing on the victory all along.`,
+    prompt:"", choices:[{t:"I feel it give way.", to:"merciful", silent:true}]},
+  b_humbled:{type:"fork", scene:"THE RUBBLE",
+    narr:`Defeated, nameless again, you crawl back to the same desert they first left you in. Everything you built to prove them wrong is ash. There is nothing left to hold.`,
+    prompt:"With nothing left \u2014",
+    choices:[
+      {t:"I curse the day I was born \u2014 the gods, the sand, all of it. Let the bitterness have me.", to:"bitter_rubble"},
+      {t:"I stop trying to win. I kneel, with empty hands, and turn inward toward the thirst.", to:"humbled"}
+    ]},
+  f_unite:{type:"fork", scene:"THE GATHERING",
+    narr:`You go into the deserts and find them \u2014 cast-out Kavashas, dozens, thirsting as you thirst. They rise when they see you. For the first time, you are not alone.`,
+    prompt:"Before the first blow \u2014 what do you reach for first?",
+    choices:[
+      {t:"I have read the old scripture. I know the Waters answer the one who truly sees. I will carry the water to them; the fight is only to clear the way.", to:"b_coll"},
+      {t:"We are enough. We are many now. We will take the fire by our own strength \u2014 and they will taste what they served us.", to:"b_tyrant"}
+    ]},
+  b_tyrant:{type:"fork", scene:"WON BY FORCE",
+    narr:`You trust your numbers, not the Waters, and your numbers win. The seers are beneath you now \u2014 beneath all of you \u2014 and you make them taste it, worse than they served you. Already, among your own, the power-hungry are counting the cost of your seat.`,
+    prompt:"", choices:[{t:"We have become what we broke.", to:"tyrant", silent:true}]},
+  b_coll:{type:"fork", scene:"THE LONG ROAD",
+    narr:`You trust the Waters first, and the trust holds you. The Kavashas revolt; allied clans lend you their spears. The seers accept defeat \u2014 then hunt you alone. And some of your own, drunk on the new power, sell you to them.`,
+    prompt:"Your own have betrayed you. What do you do?",
+    choices:[
+      {t:"Hunt the traitors. They are worse than the Brahmins ever were.", to:"hunted_own"},
+      {t:"Let them go. They were thirsty too.", to:"rk_lenders"}
+    ]},
+  rk_lenders:{type:"fork", scene:"THE LENDERS",
+    narr:`You spare the ones who sold you, and turn fully toward the Waters \u2014 but the allied clans who lent you their spears did not march for mercy. They wanted the seers destroyed, and your mercy robs them of it. Enraged, your own lenders turn on you: the force you borrowed has come to collect, and the river is not yet reached.`,
+    prompt:"They are upon you. What is in you now?",
+    choices:[
+      {t:"Open hands. I will not borrow force again, not even to save my life. If this is my death, let it be clean.", to:"hunted_penitent"},
+      {t:"I turn inward and see, even as they strike \u2014 and the Waters answer, circling me, and they cannot follow onto the banks.", to:"b_hunters"}
+    ]},
+  b_hunters:{type:"fork", scene:"THE DYING HUNTERS",
+    narr:`Stripped of all you won, you walk deeper into the desert \u2014 and the Sarasvat\u012b breaks her course and follows you, the barren sand greening at your feet. The seers who come hunting find no water following <em>them</em>; they begin to die of the very thirst they meant for you. You lifted no hand.`,
+    prompt:"They are dying out there, your hunters. What do you do?",
+    choices:[
+      {t:"Let the desert take them. I turn away.", to:"f_return"},
+      {t:"I carry water to the ones who came to kill me.", to:"hunters"}
+    ]},
+  f_return:{type:"fork", scene:"THE SEARCH THAT NEVER ENDS",
+    narr:`Later, Kavashas and Brahmins sit in one room and worship the one they could neither keep nor kill. They are searching for you now \u2014 to honour you.`,
+    prompt:"What do you do?",
+    choices:[
+      {t:"Vanish into the desert. Be no one, forever.", to:"coll_vanish"},
+      {t:"Go home in disguise. I want only to die in the soil that made me.", to:"coll_home"}
+    ]},
+  f_source:{type:"fork", scene:"THE THIRST",
+    narr:`You turn from the sages toward the river you are forbidden to drink. Your mouth is dry. The water moves, indifferent to who is allowed near it.`,
+    prompt:"What rises in you as you face it?",
+    choices:[
+      {t:"I forgive them. I feel no anger \u2014 only peace. I release it all and rise above.", to:"b_bypass"},
+      {t:"I stop asking who is allowed to drink. I turn inward, into the thirst itself, and wait for what it shows me.", to:"b_straight"}
+    ]},
+  b_bypass:{type:"fork", scene:"THE CRACK",
+    narr:`You forgive at once; you feel nothing but peace, and it looks like the holiest answer of all. For years the calm holds. Then, unbidden, the old wound surfaces \u2014 the thirst you never let yourself feel, the fear you stepped over.`,
+    prompt:"The wound is here, uninvited. What do you do?",
+    choices:[
+      {t:"I rise above it again. I will not be ruled by anger.", to:"bypass"},
+      {t:"I let it finally burn. I stop performing peace and feel what I buried.", to:"rk_bypass"}
+    ]},
+  b_straight:{type:"fork", scene:"THE VISION",
+    narr:`You stop asking who is allowed. Alone, in the full agony of thirst, you turn inward \u2014 and you <em>see</em>. Not with the eyes: the hymn to the Waters, to Ap\u0101m Nap\u0101t, the Child of the Waters, rises in you as if remembered from before your birth. You chant what you did not know you knew. And the Sarasvat\u012b hears \u2014 she breaks her course, rushes into the desert, circles you, and the barren sand turns green around your knees.`,
+    prompt:"", choices:[{t:"The river has come to me.", to:"f_awe", silent:true}]},
+  f_awe:{type:"fork", scene:"THE SAGES COME",
+    narr:`The seers see the river bend to you \u2014 the dead sand gone fertile where you knelt \u2014 and they come, not to cast you out now, but in awe, to honour you.`,
+    prompt:"What do you do?",
+    choices:[
+      {t:"I withdraw. I need nothing from them \u2014 not their scorn, not their praise.", to:"straight"},
+      {t:"I stay among them, known, needing nothing. I do not leave the world; I am simply free in it.", to:"stay"}
+    ]},
+  /* reckoning beats \u2192 each its own Latecomer */
+  rk_freeze:{type:"fork", scene:"THE BOY",
+    narr:`You rise, after all these years, to stand between them and the boy. But the man who rises is the one who lay down for twenty seasons, unpracticed at defiance. By the time you reach him the circle has closed; the boy is driven out, and the desert takes him as it nearly took you. You could not save him. Yet something in you has finally woken \u2014 and you turn inward, into the thirst, and begin to see.`,
+    prompt:"", choices:[{t:"The hymn rises \u2014 too late for him.", to:"lc_freeze", silent:true}]},
+  rk_fawn:{type:"fork", scene:"THE SEAT, RENOUNCED",
+    narr:`You will not turn the outcast away. The circle sees it at once \u2014 you were never one of them, only useful \u2014 and they cast you out a second time; the seat you bought with years of service is gone in a breath. Standing again in the sand you crawled from, lighter now, stripped of the thing you sold yourself for, you turn inward into the thirst and begin to see.`,
+    prompt:"", choices:[{t:"The hymn rises in me.", to:"lc_fawn", silent:true}]},
+  rk_fight:{type:"fork", scene:"THE LAST BREATH, TURNED",
+    narr:`The staffs are above you; the curse is already in your throat. And in that final breath you stop \u2014 they were never worth your dying word. You let them fall from your mind entirely and turn, in the last instant, inward, into the thirst you forbade yourself to feel. The hymn rises where the curse would have been.`,
+    prompt:"", choices:[{t:"Not a curse \u2014 a hymn.", to:"lc_fight", silent:true}]},
+  rk_flight:{type:"fork", scene:"THE NAME, SPOKEN",
+    narr:`You stand, and you say it \u2014 your mother's name, and yours \u2014 before the people who sheltered the stranger you pretended to be. They recoil; the shelter closes; you are cast into the open again, no crowd to hold you now. And in the open, with nothing left to hide, you turn inward into the thirst and begin to see.`,
+    prompt:"", choices:[{t:"Unhidden at last, the hymn rises.", to:"lc_flight", silent:true}]},
+  rk_bypass:{type:"fork", scene:"THE WOUND, FELT",
+    narr:`You stop rising above it. You let the buried thirst and the old fear flood back, and for the first time you feel what you spent years performing past. It nearly drowns you. But felt at last \u2014 truly \u2014 the wound stops being a costume, and from inside the real pain, not above it, you turn into the thirst and begin to see.`,
+    prompt:"", choices:[{t:"From the real wound, the hymn rises.", to:"lc_bypass", silent:true}]},
+
+  /* ----------------- VERDICTS (22) ----------------- */
+  freeze:{type:"leaf", id:"freeze", title:"KAVASHA WHO AGREED", own:"zero", cost:"high", costText:"HIGH \u2014 the whole self",
+    ending:`You bow your head, and do not raise it again. The verdict becomes the ground you live on.`,
+    why:`You just watched it \u2014 you made their word your place and lay down inside it. Worth you hand to your accusers cannot be given back, because you gave it away.`},
+  vengeful:{type:"leaf", id:"vengeful", title:"THE CONQUEROR", own:"zero", cost:"high", costText:"HIGH \u2014 self-corroding",
+    ending:`You rule from the fire once denied you \u2014 and become its first cruel voice, while your own begin to count the cost of your seat.`,
+    why:`You watched the wheel turn in your own hands: you needed them crushed to feel your worth, so the day your grip slips, the verdict returns. You did not refute it \u2014 you became its new tyrant.`},
+  bitter_rubble:{type:"leaf", id:"bitter_rubble", title:"BITTER IN THE RUBBLE", own:"zero", cost:"high", costText:"HIGH \u2014 swallowed whole",
+    ending:`You curse it all \u2014 the day you were born, the gods, the sand \u2014 and the bitterness becomes your whole self. You are owned, entirely, by a grievance that has no throne left to sit on.`,
+    why:`You fought, you lost, and instead of turning you turned to poison. This is not the agreeing death of the one who bowed \u2014 it is louder, and emptier. A grievance with no power left is still a master; you handed yourself to it completely.`},
+  tyrant:{type:"leaf", id:"tyrant", title:"THE ONES WHO WON BY FORCE", own:"zero", cost:"high", costText:"HIGH \u2014 a larger tyranny",
+    ending:`You win by strength, and rule a seat held only by force, while the power-hungry among you begin to count.`,
+    why:`Numbers did not change the axis. A clan borrows worth no more truly than a lone man does \u2014 the day the strength fails, the verdict returns. And a cruelty that is righteous and shared is the hardest kind ever to lay down.`},
+  hunted_own:{type:"leaf", id:"hunted_own", title:"WHO HUNTED HIS OWN", own:"zero", cost:"high", costText:"HIGH \u2014 he had it, then lost it",
+    ending:`You had trusted the Waters, and the trust had carried you \u2014 you were nearly free. Then your own sold you, and the betrayal turned you. You hunt the traitors down, and in hunting them you become a seat held by vengeance, your worth once more resting on who you can crush.`,
+    why:`This is the most painful fall in the web: you <em>had</em> it. You had reached the Waters. Then a wound pulled you back onto the axis you had escaped, and vengeance re-borrowed your worth \u2014 now it rests on the traitors staying beneath you. You traded an ownership you already held for the brief heat of being right.`},
+
+  fight:{type:"leaf", id:"fight", title:"KAVASHA WHO CURSED THEM", own:"false", cost:"high", costText:"HIGH \u2014 and futile",
+    ending:`Your last breath is spent on them. To the end, they are the measure of your life.`,
+    why:`You felt it: even in refusing them, your final word was addressed to them. To spend your death on your enemy is to crown him the judge of your worth.`},
+  bypass:{type:"leaf", id:"bypass", title:"KAVASHA WHO ROSE ABOVE", own:"false", cost:"medium", costText:"The unfelt wound",
+    ending:`You rise above it again, and the calm closes back over the wound you would not feel.`,
+    why:`You saw the crack open: a peace performed over a fear you never felt is the old wound in better clothes. Real surrender has no audience \u2014 but you were always watching yourself be calm.`},
+
+  fawn:{type:"leaf", id:"fawn", title:"KAVASHA WHO SERVED", own:"borrowed", cost:"high", costText:"HIGH \u2014 a bent posture",
+    ending:`You turn the outcast away, and keep your seat. It is real. It is also theirs to take back, and you will never forget it.`,
+    why:`You saw the price with your own eyes: the seat costs another man's thirst, and still belongs to them. A worth that must be granted can always be withdrawn \u2014 you were never free, only on probation.`},
+  flight:{type:"leaf", id:"flight", title:"KAVASHA WHO HID HIS NAME", own:"borrowed", cost:"medium", costText:"A life concealed",
+    ending:`You deny it, and bury the name deeper. You stay safe \u2014 one sentence from collapse, for the rest of your life.`,
+    why:`You just lived the fragility: a single face from the past, and it nearly fell. Worth leased from a crowd's acceptance is only safe while the lie holds.`},
+  merciful:{type:"leaf", id:"merciful", title:"KAVASHA WHO SPARED THEM", own:"borrowed", cost:"high", costText:"HIGH \u2014 a war, then mercy",
+    ending:`Stripped of the throne, you reach for the calm you called ownership \u2014 and feel it give way.`,
+    why:`You did not have to be told; you felt it buckle. A peace that needs the victory is a peace someone can take. And hear your own words \u2014 <em>"they'll finally see the man they failed to see"</em> \u2014 you spared them for their eyes. They were your measure to the end.`},
+
+  straight:{type:"leaf", id:"straight", title:"KAVASHA AND THE RIVER", own:"owned", cost:"none", costText:"NONE \u2014 immediate, alone",
+    ending:`You withdraw, needing nothing from them \u2014 not their scorn, not their praise. The river is enough.`,
+    why:`You did not forgive, defeat, or rise above them \u2014 you forgot them, turned inward into the thirst, and <em>saw</em>. The hymn to the Waters rose, and the river came. That the Brahmins were nowhere in your mind is the whole of your freedom \u2014 and it cost no one anything.`},
+  stay:{type:"leaf", id:"stay", title:"THE ONE WHO STAYED", own:"owned", cost:"none", costText:"NONE \u2014 present, unafraid",
+    ending:`You stay among them \u2014 known, reachable, needing nothing. You do not leave the world to be free of it; you are simply free within it.`,
+    why:`The hardest freedom: owned and present at once. You turned inward and saw, the river answered, and then you let them see you and asked nothing back \u2014 not even distance. A worth that can stand being recognised, among the very people who denied it, is a worth no one can grant or withdraw. This is where the first Kavasha's story actually ends.`},
+  humbled:{type:"leaf", id:"humbled", title:"THE HUMBLED", own:"owned", cost:"high", costText:"HIGH \u2014 defeat was the door",
+    ending:`With empty hands and nothing left to win, you turn inward \u2014 and the hymn rises, and the river answers the broken man as it would have answered the whole one.`,
+    why:`You had to lose everything you built to prove them wrong before you could stop needing to prove it. The vision did not come to the conqueror; it came to the man with nothing left to hold. Defeat was the door you would not walk through any other way.`},
+  lc_freeze:{type:"leaf", id:"lc_freeze", title:"LATECOMER \u2014 THE BOY", own:"owned", cost:"high", costText:"HIGH \u2014 a boy paid for the delay",
+    ending:`You wake after twenty seasons bowed \u2014 too slow. The boy is already driven out, the desert already closing over him. You could not save him. But you turn, at last, inward, and the hymn rises; the Sarasvat\u012b bends to you. The river does not ask how late you came.`,
+    why:`Real ownership \u2014 you turned, truly, and the Waters do not measure the hour. But a boy paid for the years you spent agreeing with them. You arrived owned, and the river could not give back what the delay cost.`},
+  lc_fawn:{type:"leaf", id:"lc_fawn", title:"LATECOMER \u2014 THE SEAT", own:"owned", cost:"high", costText:"HIGH \u2014 the years you knelt",
+    ending:`You refuse to turn the outcast away, and the circle casts you out a second time \u2014 the seat you bought with years of service gone in a breath. Lighter, emptied, you turn inward, and the hymn rises; the river comes.`,
+    why:`You spent years buying a seat, then gave it back for a stranger \u2014 and that giving-back was the turning. Owned, truly. But the river could not return the years you knelt. The freedom was always there; you paid for it in servility first.`},
+  lc_fight:{type:"leaf", id:"lc_fight", title:"LATECOMER \u2014 THE CURSE", own:"owned", cost:"high", costText:"HIGH \u2014 a whole life in enmity",
+    ending:`The staffs are above you, the curse already in your throat \u2014 and you stop. They were never worth your dying word. You turn, in the last breath, inward, and the hymn rises where the curse would have been. The river answers.`,
+    why:`You turned at the very edge of death \u2014 real, un-withdrawable. But a whole life stood in enmity first, every year of it spent with them as your measure. Owned, at the last possible instant, after a lifetime borrowed to the men you hated.`},
+  lc_flight:{type:"leaf", id:"lc_flight", title:"LATECOMER \u2014 THE MASK", own:"owned", cost:"high", costText:"HIGH \u2014 a borrowed life",
+    ending:`You say your name aloud \u2014 your mother's, and yours \u2014 and the shelter closes; you are cast into the open again, unhidden now. And in the open, with nothing left to conceal, you turn inward, and the river comes.`,
+    why:`The unmasking was the turning \u2014 you stopped needing to hide, and the Waters answered the man who finally stood as himself. Owned. But a borrowed life came first: years lived as someone else, safe and unfree, that the river could not give back.`},
+  lc_bypass:{type:"leaf", id:"lc_bypass", title:"LATECOMER \u2014 THE MASQUE", own:"owned", cost:"high", costText:"HIGH \u2014 years performing",
+    ending:`You stop rising above it. You let the buried thirst and fear flood back, and it nearly drowns you \u2014 but felt, at last, truly. From inside the real wound, not above it, you turn inward, and the hymn rises; the river comes.`,
+    why:`The honest grief was the turning \u2014 the Waters answered the felt wound, never the costume. Owned, truly. But you performed peace for years before you let yourself feel it, and that performance was its own quiet exile.`},
+
+  coll_vanish:{type:"leaf", id:"coll_vanish", title:"KAVASHA WHO CARRIED THE WATER", own:"owned", cost:"high", costText:"HIGH \u2014 the aim failed; allies fell",
+    ending:`You set out to free them all, and in the end the river follows only you. You vanish, and are never found.`,
+    why:`The seeing beneath it was real \u2014 you turned inward first, and betrayed, with nothing, in the desert, your worth could not be taken. The cost was the war itself: allies died, your own fractured, and you freed only yourself, by the solitary turning that waited on the very first day.`},
+  coll_home:{type:"leaf", id:"coll_home", title:"KAVASHA WHO CAME HOME", own:"owned", cost:"high", costText:"HIGH \u2014 everything released",
+    ending:`You come home hidden, and walk past the temple that worships your name without turning your head. You came for the soil, not the reverence \u2014 to lie down in the ground that made you.`,
+    why:`You hold a worth no one around you even knows is there, so no one can touch it. And you refuse the worship \u2014 not by hiding from it, but by wanting something simpler: home. The quietest freedom in the story. <span style="color:var(--muted)">(One step is still unwalked \u2014 to come home with your face uncovered.)</span>`},
+  hunters:{type:"leaf", id:"hunters", title:"WHO WATERED HIS HUNTERS", own:"owned", cost:"high", costText:"HIGH \u2014 and spent on mercy",
+    ending:`You carry water to the ones who came to kill you. They drink from the hand they hunted, and the desert keeps no one it did not have to.`,
+    why:`You were already beyond their reach \u2014 the river had answered your seeing, and followed you, not them. From that ground, with nothing left to protect, you spent your freedom on your enemies. Ownership so complete it had room for the ones who denied it \u2014 the summit with its hands open.`},
+  hunted_penitent:{type:"leaf", id:"hunted_penitent", title:"THE HUNTED PENITENT", own:"owned", cost:"high", costText:"HIGH \u2014 your life, mid-vision",
+    ending:`You meet your own lenders with open hands, and they cut you down in the sand, the hymn half-risen on your lips. The river was coming. You did not live to see it arrive.`,
+    why:`You turned in earnest \u2014 borrowed force would not touch you again, not even to save your life \u2014 and that turning was yours, un-withdrawable even by the blade. Death took your life, not your ownership. The rarest ending: owned completely, witnessed by no one, rewarded with nothing. The seeing was the whole of it.`}
+};
+
+const OWN_RUNGS = [
+  {key:"zero",     label:"ZERO \u2014 handed away"},
+  {key:"false",    label:"FALSE \u2014 a reaction"},
+  {key:"borrowed", label:"BORROWED \u2014 leased"},
+  {key:"owned",    label:"OWNED \u2014 un-withdrawable"}
+];
+
+/* ---------------- state ---------------- */
+const KEY = "kavasha_v4";
+function loadState(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.found){ s.crowns=s.crowns||{}; s.lives=s.lives||1; return s; } }catch(e){} return {found:{}, attempts:0, crowns:{}, lives:1}; }
+function saveState(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+let STATE = loadState();
+let trail = [];
+let currentLeaf = null;
+const app = document.getElementById("app");
+function foundCount(){ return Object.keys(STATE.found).length; }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function reduceMotion(){ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function computeCrowns(){
+  return {
+    ascending: [1,2,3,4,5].every(s=>stageNodes(s).some(k=>STATE.found[k.id])),
+    discerning:[1,2,3,4,5].some(s=>stageComplete(s)),
+    king: KAVASHAS.every(k=>STATE.found[k.id])
+  };
+}
+const CROWN_META = {
+  ascending:{title:"THE ASCENDING KAVASHA", glyph:"\u27c1",
+    line:`You have touched all five heights with your own choices \u2014 the floor and the summit both. This is the Path of Ascent. Your web is complete enough to carry. Rest here, or walk on.`},
+  discerning:{title:"THE DISCERNING KAVASHA", glyph:"\u25c8",
+    line:`You have seen every face of a single height, and can tell them apart. This is discernment \u2014 not knowing the names, but feeling the difference. You are the Discerning Kavasha.`},
+  king:{title:"THE KING KAVASHA", glyph:"\u2654",
+    line:`You have walked all that is named \u2014 twenty-two roads. And still the web runs on into the dark, strands without number, nodes no one will ever light. For the paths are infinite, and no one maps the infinite. You are King Kavasha \u2014 not because you finished the web, but because you learned it cannot be finished.`}
+};
+
+/* ---------------- audio ---------------- */
+const audShloka = document.getElementById("aud-shloka");
+let soundOn = false, audioReady = false, audioCtx = null;
+function hasAudio(){ return !!AUDIO.shloka; }
+function getCtx(){ try{ if(!audioCtx){ const AC=window.AudioContext||window.webkitAudioContext; if(AC) audioCtx=new AC(); } if(audioCtx&&audioCtx.state==="suspended") audioCtx.resume(); }catch(e){} return audioCtx; }
+function initAudio(){ getCtx(); if(audioReady || !hasAudio()) return; audShloka.src=AUDIO.shloka; audShloka.volume=.55; audioReady=true; soundOn=true; }
+function audioForScreen(){ if(!soundOn || !audioReady) return; try{ audShloka.play().catch(()=>{}); }catch(e){} }
+function ringGhanti(){
+  if(!soundOn) return; const ctx=getCtx(); if(!ctx) return;
+  try{ const now=ctx.currentTime; const master=ctx.createGain(); master.connect(ctx.destination);
+    master.gain.setValueAtTime(0.0001, now); master.gain.exponentialRampToValueAtTime(0.45, now+0.012); master.gain.exponentialRampToValueAtTime(0.0001, now+3.4);
+    const base=548; [[1,1],[2.01,0.6],[2.77,0.42],[3.94,0.26],[5.4,0.16]].forEach(([f,g])=>{
+      const o=ctx.createOscillator(); o.type="triangle"; o.frequency.value=base*f; const gg=ctx.createGain(); gg.gain.value=g; o.connect(gg); gg.connect(master); o.start(now); o.stop(now+3.4); });
+  }catch(e){}
+}
+function ringConch(){
+  if(!soundOn) return; const ctx=getCtx(); if(!ctx) return;
+  try{
+    const now=ctx.currentTime, dur=3.3;
+    const master=ctx.createGain(); master.connect(ctx.destination);
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.exponentialRampToValueAtTime(0.5, now+0.5);
+    master.gain.setValueAtTime(0.5, now+2.1);
+    master.gain.exponentialRampToValueAtTime(0.0001, now+dur);
+    const f0=300;
+    [[1,0.5],[2,0.32],[3,0.2],[4,0.12],[5,0.07]].forEach(([h,g])=>{
+      const o=ctx.createOscillator(); o.type="sawtooth";
+      o.frequency.setValueAtTime(f0*h*0.955, now);
+      o.frequency.linearRampToValueAtTime(f0*h, now+0.6);
+      const lfo=ctx.createOscillator(); lfo.frequency.value=5.5; const lg=ctx.createGain(); lg.gain.value=f0*h*0.012; lfo.connect(lg); lg.connect(o.frequency); lfo.start(now); lfo.stop(now+dur);
+      const lp=ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=2200;
+      const g1=ctx.createGain(); g1.gain.value=g;
+      o.connect(lp); lp.connect(g1); g1.connect(master); o.start(now); o.stop(now+dur);
+    });
+    const nb=ctx.createBuffer(1, Math.floor(ctx.sampleRate*dur), ctx.sampleRate); const chd=nb.getChannelData(0);
+    for(let i=0;i<chd.length;i++) chd[i]=(Math.random()*2-1)*0.5;
+    const ns=ctx.createBufferSource(); ns.buffer=nb;
+    const bp=ctx.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1100; bp.Q.value=0.8;
+    const ng=ctx.createGain(); ng.gain.setValueAtTime(0.0001,now); ng.gain.exponentialRampToValueAtTime(0.12,now+0.3); ng.gain.exponentialRampToValueAtTime(0.0001,now+dur);
+    ns.connect(bp); bp.connect(ng); ng.connect(master); ns.start(now); ns.stop(now+dur);
+  }catch(e){}
+}
+function celebrationBurst(){
+  if(reduceMotion()) return;
+  const layer=document.createElement("div");
+  layer.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:60";
+  document.body.appendChild(layer);
+  const N=28, ox=(window.innerWidth||360)/2, oy=(window.innerHeight||640)*0.42;
+  for(let i=0;i<N;i++){
+    const p=document.createElement("div");
+    p.style.cssText=`position:absolute;left:${ox}px;top:${oy}px;width:8px;height:8px;border-radius:50%;background:${Math.random()<0.5?'#f3cf72':'#6fd0de'}`;
+    layer.appendChild(p);
+    const ang=Math.PI*2*i/N+Math.random()*0.5, dist=90+Math.random()*180;
+    try{ p.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist}px) scale(0)`,opacity:0}],{duration:1000+Math.random()*700,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"}); }catch(e){}
+  }
+  setTimeout(()=>layer.remove(), 2100);
+}
+/* web -> link encoding (no backend): the user's lit nodes + discovery order ride in the URL */
+function encodeWeb(){
+  const order = KAVASHAS.map((k,i)=>({k,i})).filter(o=>STATE.found[o.k.id])
+    .sort((a,b)=>STATE.found[a.k.id].attempt-STATE.found[b.k.id].attempt);
+  return "1"+order.map(o=>o.i.toString(36)).join("");
+}
+function sendMyWeb(){
+  const code=encodeWeb();
+  try{ ringGhanti(); celebrationBurst(); }catch(e){}
+  setTimeout(function(){ location.hash="meet="+code; }, 450);
+}
+function toggleSound(){
+  if(!audioReady){ initAudio(); soundOn=true; } else { soundOn=!soundOn; }
+  if(!soundOn){ audShloka.pause(); } else { getCtx(); audioForScreen(); }
+  const snd=document.querySelector(".topbar .snd"); if(snd) snd.textContent = soundOn?"\ud83d\udd0a":"\ud83d\udd07";
+}
+let lastKind="none", lastView="title";
+
+/* ---------------- spider (auspicious, walking) ---------------- */
+const SPIDER_SVG = `<svg viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="kgold" cx="50%" cy="36%" r="66%">
+    <stop offset="0%" stop-color="#f3cf72"/><stop offset="58%" stop-color="#d9a441"/><stop offset="100%" stop-color="#8c611f"/>
+  </radialGradient></defs>
+  <g class="legsA" fill="none" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round">
+    <path d="M7,-10 Q27,-30 45,-41"/><path d="M8,4 Q31,13 49,18"/>
+    <path d="M-7,-10 Q-27,-30 -45,-41"/><path d="M-8,4 Q-31,13 -49,18"/>
+  </g>
+  <g class="legsB" fill="none" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round">
+    <path d="M8,-4 Q31,-14 49,-19"/><path d="M7,10 Q27,29 43,41"/>
+    <path d="M-8,-4 Q-31,-14 -49,-19"/><path d="M-7,10 Q-27,29 -43,41"/>
+  </g>
+  <g class="sbody">
+    <ellipse cx="0" cy="-11" rx="9" ry="8" fill="url(#kgold)"/>
+    <ellipse cx="0" cy="11" rx="14" ry="19.5" fill="url(#kgold)"/>
+    <path d="M0,0 L0,28" stroke="#5a3410" stroke-width="1.2" opacity=".45"/>
+    <circle cx="-5.5" cy="16" r="1.8" fill="#5a3410" opacity=".45"/><circle cx="5.5" cy="16" r="1.8" fill="#5a3410" opacity=".45"/>
+    <circle cx="0" cy="0" r="3.6" fill="#fff6dc"/>
+    <circle cx="0" cy="0" r="5.6" fill="none" stroke="#fff6dc" stroke-width="1" opacity=".5"/>
+    <circle cx="-3" cy="-17" r="1.6" fill="#fff6dc"/><circle cx="3" cy="-17" r="1.6" fill="#fff6dc"/>
+  </g>
+</svg>`;
+function spawnSpider(){
+  if(reduceMotion()) return;
+  if(document.querySelector(".spider")) return;
+  let layer=document.getElementById("spiderlayer");
+  if(!layer){ layer=document.createElement("div"); layer.id="spiderlayer"; document.body.appendChild(layer); }
+  const dir = Math.random()<0.5?1:-1; const yTop = 14 + Math.random()*58;
+  const el=document.createElement("div"); el.className="spider"; el.style.top = yTop+"vh";
+  if(dir>0){ el.style.left="-30vw"; el.style.animation="walkR 11s linear forwards"; }
+  else{ el.style.right="-30vw"; el.style.animation="walkL 11s linear forwards"; }
+  el.innerHTML = SPIDER_SVG; layer.appendChild(el);
+  setTimeout(()=>el.remove(), 11300);
+}
+function maybeSpider(p){ if(Math.random() < (p||0.3)) setTimeout(spawnSpider, 600); }
+
+/* ---------------- the Woven Path (life clock + veil + reincarnation) ---------------- */
+const LIFE_MAX = 465; // seconds of fork-time in one life (~7.75 min); clock runs only on story/fork screens
+let lifeElapsed = 0, onFork = false, timeUp = false, lifeTimer = null, lastTick = 0, currentFork = null;
+function veilWebSVG(){
+  const C=50; let s="";
+  [10,20,30,41,53,67].forEach(r=>{ let pts=""; for(let a=0;a<360;a+=20){ const g=(a-90)*Math.PI/180; pts+=`${(C+Math.cos(g)*r).toFixed(1)},${(C+Math.sin(g)*r).toFixed(1)} `; } s+=`<polygon points="${pts.trim()}" fill="none" stroke="#d9a441" stroke-width="0.32" opacity="0.55"/>`; });
+  for(let a=0;a<360;a+=20){ const g=(a-90)*Math.PI/180; s+=`<line x1="${C}" y1="${C}" x2="${(C+Math.cos(g)*72).toFixed(1)}" y2="${(C+Math.sin(g)*72).toFixed(1)}" stroke="#d9a441" stroke-width="0.32" opacity="0.42"/>`; }
+  return `<svg class="veil-web" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+function ensureVeil(){
+  let v=document.getElementById("veil");
+  if(!v){ v=document.createElement("div"); v.id="veil";
+    v.innerHTML=`<div class="veil-dark"></div>${veilWebSVG()}<div class="veil-reinc"><div class="r-line">Time is up.</div><span class="cta teal" onclick="reincarnate()">\u2638 Reincarnate?</span></div>`;
+    document.body.appendChild(v);
+  }
+  return v;
+}
+function startLifeClock(){ if(lifeTimer) return; lastTick=Date.now(); lifeTimer=setInterval(tickLife, 300); }
+function tickLife(){
+  const now=Date.now(); const dt=(now-lastTick)/1000; lastTick=now;
+  if(onFork && !timeUp){ lifeElapsed+=dt; if(lifeElapsed>=LIFE_MAX){ lifeElapsed=LIFE_MAX; timeUp=true; } }
+  updateVeil();
+}
+function updateVeil(){
+  const v=ensureVeil();
+  if(!onFork){ v.style.display="none"; v.style.pointerEvents="none"; return; }
+  v.style.display="block";
+  const p=Math.min(1, lifeElapsed/LIFE_MAX), ep=Math.pow(p,1.8);
+  const web=v.querySelector(".veil-web"), dark=v.querySelector(".veil-dark"), reinc=v.querySelector(".veil-reinc");
+  if(timeUp){ v.style.pointerEvents="auto"; reinc.style.display="flex"; web.style.opacity="0.95"; dark.style.opacity="0.92"; }
+  else { v.style.pointerEvents="none"; reinc.style.display="none"; web.style.opacity=(ep*0.9).toFixed(3); dark.style.opacity=(ep*0.82).toFixed(3); }
+}
+function hideVeil(){ const v=document.getElementById("veil"); if(v){ v.style.display="none"; v.style.pointerEvents="none"; } }
+function reincarnate(){
+  lifeElapsed=0; timeUp=false; STATE.lives=(STATE.lives||1)+1; saveState(STATE);
+  const v=document.getElementById("veil");
+  if(v){ v.style.pointerEvents="none"; const r=v.querySelector(".veil-reinc"); if(r) r.style.display="none";
+    v.querySelector(".veil-web").style.opacity="0"; v.querySelector(".veil-dark").style.opacity="0"; }
+  if(currentFork) renderFork(currentFork); else renderTitle();
+}
+
+/* ---------------- chrome ---------------- */
+function topbar(){
+  const snd = hasAudio() ? `<span class="snd" onclick="toggleSound()">${soundOn?"\ud83d\udd0a":"\ud83d\udd07"}</span>` : "";
+  return `<div class="topbar">
+    <span class="brand" onclick="go('title')">\u25c4 KAVASHA</span>
+    <span class="lifelabel">LIFE ${STATE.lives||1}</span>
+    <span>${snd}<span class="count" onclick="go('web')"> WEB ${String(foundCount()).padStart(2,"0")}/${TOTAL} \u25ba</span></span>
+  </div>`;
+}
+
+/* ---------------- title / cosmos ---------------- */
+function cosmosHTML(){
+  const glyphs=["\u0950","\u0950","\u0950","\u0905","\u0906","\u092a","\u0928","\u0938","\u0935","\u092e","\u0939","\u090b","\u0915","\u090a","\u0936","\u0924"];
+  let stars="";
+  for(let i=0;i<46;i++){ const x=(Math.random()*100).toFixed(1), y=(Math.random()*100).toFixed(1);
+    const s=(Math.random()*1.6+0.6).toFixed(1), d=(Math.random()*4).toFixed(1), dur=(2.4+Math.random()*3).toFixed(1);
+    stars+=`<span class="star" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${d}s;animation-duration:${dur}s"></span>`; }
+  let mantras="";
+  for(let i=0;i<13;i++){ const g=glyphs[Math.floor(Math.random()*glyphs.length)];
+    const x=(Math.random()*86+3).toFixed(1), y=(Math.random()*76+4).toFixed(1); const size=(Math.random()*28+16).toFixed(0);
+    const op=(Math.random()*0.16+0.12).toFixed(2); const dur=(18+Math.random()*22).toFixed(0), delay=(-Math.random()*20).toFixed(0);
+    const dx=(Math.random()*44-22).toFixed(0), dy=(Math.random()*44-22).toFixed(0);
+    mantras+=`<span class="mantra" style="left:${x}%;top:${y}%;font-size:${size}px;opacity:${op};--dx:${dx}px;--dy:${dy}px;animation-duration:${dur}s;animation-delay:${delay}s">${g}</span>`; }
+  return `<div class="stars">${stars}</div><div class="mantras">${mantras}</div><div class="omcenter">\u0950</div>`;
+}
+function renderTitle(){
+  lastKind="ambient"; lastView="title"; onFork=false; hideVeil(); audioForScreen();
+  app.innerHTML = topbar() + `
+   <div class="hero fadein">
+     ${cosmosHTML()}
+     <div class="title">KAVASHA</div>
+     <div class="subtitle">AN INTERACTIVE-STORY-GAME</div>
+   </div>
+   <p class="narr" style="margin-top:22px">On the banks of the Saraswati, the seers cast out a boy \u2014 a slave-woman's son, a gambler, no Brahmin \u2014 and left him in the desert to die of thirst.</p>
+   <p class="narr">Every path he could have taken from that moment still waits in the sand. <em>You are Kavasha.</em> Walk one, and discover which Kavasha you become \u2014 and climb, by degrees, toward the one who was free.</p>
+   <div class="center" style="margin-top:22px">
+     <span class="cta" onclick="startRun()">Step into the sand</span>
+     <span class="cta ghost" onclick="go('web')">The web of paths</span>
+     <a class="cta ghost" href="${CONFIG.HOME_URL}">\u2302 PERSPECTIVE</a>
+   </div>
+   <div class="credit">
+     Story inspired by the legend of <b>Kava\u1e63a Ail\u016b\u1e63a</b> (Aitareya Br\u0101hma\u1e47a) \u2014 who, dying of thirst, turned inward and saw the hymn to the Waters, and the Sarasvat\u012b changed her course to answer him.<br>
+     Original retelling that sparked this: <b>India in Pixels</b>.<br>
+     A <b>PERSPECTIVE</b> piece \u2014 an audit for the mind.
+   </div>`;
+  maybeSpider(0.25);
+}
+function startRun(){ initAudio(); startLifeClock(); trail=[]; go("fork1"); }
+
+/* ---------------- fork ---------------- */
+function renderFork(id){
+  const n = STORY[id];
+  lastKind="story"; lastView=id; onFork=true; currentFork=id; audioForScreen(); updateVeil();
+  const choices = n.choices.length>1 ? shuffle(n.choices) : n.choices;
+  app.innerHTML = topbar() + `
+    <div class="fadein">
+      <h2 class="scene">${n.scene}</h2>
+      <p class="narr">${n.narr}</p>
+      ${n.prompt ? `<div class="roleplay">YOU ARE KAVASHA</div><p class="prompt">${n.prompt}</p>` : ``}
+      <div id="choices"></div>
+    </div>`;
+  const box = document.getElementById("choices");
+  choices.forEach(c=>{ const b=document.createElement("div");
+    if(c.silent){ b.className="btn cont"; b.textContent=c.t; } else { b.className="btn"; b.innerHTML=`<span class="q">"</span>${c.t}<span class="q">"</span>`; }
+    b.onclick=()=>{ if(!c.silent) trail.push(c.t); go(c.to); }; box.appendChild(b); });
+  window.scrollTo(0,0); maybeSpider(0.22);
+}
+
+/* ---------------- verdict ---------------- */
+function productsBlock(){
+  return `<div class="block" style="margin-top:20px; border-style:solid; border-color:var(--gold)">
+      <h4>SEND ME MY WEB</h4>
+      <p class="note">Your web \u2014 lit in the order <b>you</b> walked it \u2014 is yours. Send it to PERSPECTIVE, where it becomes something to wear: the same web, your own thread, no two alike.</p>
+      <div style="margin-top:12px"><span class="cta teal" onclick="sendMyWeb()">\u2726 Send me my web \u2192</span></div>
+      <p class="note" style="margin-top:12px">On PERSPECTIVE: Oversized cotton tee \u20b9500 \u00b7 Supima tee \u20b9800 \u00b7 Embroidery patches \u20b9100 \u00b7 Headband \u20b989 \u00b7 Gaming pad \u20b9200</p>
+      <p class="note" style="margin-top:10px; color:var(--gold)">Make a reel or post and tag ${CONFIG.INSTA_TAG} \u2192 ${CONFIG.DISCOUNT} off the tee (tee only). Each month, the best tagged reel wins a free tee.</p>
+    </div>`;
+}
+function renderLeaf(id){
+  const L = STORY[id]; currentLeaf=id; onFork=false; hideVeil();
+  STATE.attempts += 1;
+  let newly=false;
+  if(!STATE.found[id]){ STATE.found[id]={attempt:STATE.attempts}; newly=true; }
+  const meta = kmeta(id);
+  const st = meta.stage;
+  const stageJustDone = newly && stageComplete(st);
+  const prevC = STATE.crowns||{}; const nowC = computeCrowns();
+  const earned = ["ascending","discerning","king"].filter(t=>nowC[t] && !prevC[t]);
+  STATE.crowns = nowC; saveState(STATE);
+  lastKind="story"; lastView=id;
+  if(newly && !earned.length) ringGhanti();
+
+  const ownedCls = L.own==="owned" ? "owned" : "";
+  const ladder = OWN_RUNGS.map(r=>{ const on=r.key===L.own, owned=r.key==="owned";
+    return `<div class="rung ${on?"on":""} ${owned&&on?"owned":""}"><span class="dot"></span>${r.label}</div>`; }).join("");
+  const costPct = L.cost==="none"?16 : L.cost==="medium"?55 : 100;
+  const trailHtml = trail.map((t,i)=>`<li class="${i===trail.length-1?"decisive":""}">"${t}"</li>`).join("");
+
+  let doors = "";
+  earned.forEach(t=>{ const c=CROWN_META[t];
+    doors += `<p class="center crownban win">${c.glyph} ${c.title} \u2014 a crown earned ${c.glyph}</p><div class="center"><span class="cta teal" onclick="go('crown:${t}')">${c.glyph} See the crown \u2192</span></div>`; });
+  if(stageJustDone){ const sm=STAGE_META[st];
+    doors += `<div class="center" style="margin-top:6px"><span class="cta" onclick="go('stage:${st}')">\u25c6 The ${stageNodes(st).length} faces of ${sm.name} \u2192</span></div>`; }
+
+  app.innerHTML = topbar() + `
+   <div class="fadein">
+    <div class="leafcard">
+      <div class="portrait ${ownedCls}">${meta.glyph}</div>
+      <div class="vtitle">${L.title}</div>
+      <p class="ending">${L.ending}</p>
+      <div class="meters">
+        <div class="mlabel">IS YOUR WORTH WITHDRAWABLE?</div>
+        <div class="ladder">${ladder}</div>
+        <div class="mlabel">WHAT DID THE PATH COST \u2014 YOU AND OTHERS?</div>
+        <div class="costbar"><div class="costfill ${L.cost==="none"?"none":""}" style="width:${costPct}%"></div></div>
+        <div class="costtext">${L.costText}</div>
+      </div>
+      <div class="why">
+        <h4>WHY THIS SCORE</h4>
+        <p>${L.why}</p>
+        <div class="trail"><div class="th">THE PATH YOU CHOSE \u2014 the deciding word is lit</div><ol>${trailHtml}</ol></div>
+      </div>
+    </div>
+
+    ${newly ? `<p class="center" style="color:var(--teal-bright)">\u2726 New Kavasha \u2014 ${foundCount()} of ${TOTAL} strands lit \u2726</p>`
+            : `<p class="center note">You have met this Kavasha before (first found on attempt ${STATE.found[id].attempt}).</p>`}
+    ${doors}
+
+    <div class="block">
+      <h4>CHALLENGE THIS VERDICT</h4>
+      <p class="note">Think the score is wrong? Make your case. It comes straight to the maker.</p>
+      <textarea id="challenge" placeholder="Here is why I think this Kavasha's ownership is higher / lower than scored\u2026"></textarea>
+      <div style="margin-top:10px"><span class="cta ghost" onclick="sendChallenge()">Send challenge \u2709</span></div>
+    </div>
+
+    <div class="center" style="margin-top:8px">
+      <span class="cta teal" onclick="shareRun()">Share this path</span>
+      <span class="cta" onclick="startRun()">Discover another</span>
+      <span class="cta ghost" onclick="go('web')">The web ${foundCount()}/${TOTAL}</span>
+    </div>
+    ${productsBlock()}
+   </div>`;
+  window.scrollTo(0,0);
+  if(earned.length){ ringConch(); celebrationBurst(); }
+}
+
+/* ---------------- stage comparison ---------------- */
+function renderStageCompare(s){
+  lastKind="story"; lastView="stage:"+s; onFork=false; hideVeil();
+  const sm=STAGE_META[s]; const nodes=stageNodes(s);
+  const rows = nodes.map(k=>{ const found=STATE.found[k.id];
+    return `<div style="display:flex; gap:10px; padding:9px 0; border-bottom:1px solid var(--panel-edge)">
+      <span style="font-size:22px; width:30px; text-align:center; ${found?'':'opacity:.3'}">${found?k.glyph:'?'}</span>
+      <span>
+        <span style="font-family:'Press Start 2P',monospace; font-size:8px; color:${found?STAGE_META[s].color:'var(--muted)'}; line-height:1.6">${found?k.nm:'UNDISCOVERED'}</span>
+        ${found?`<br><span class="note" style="font-style:italic">${k.ess}</span>`:''}
+      </span></div>`; }).join("");
+  const done = stageComplete(s);
+  app.innerHTML = topbar() + `
+   <div class="fadein">
+    <h2 class="scene">The ${nodes.length} Faces of ${sm.name}</h2>
+    <p class="note" style="font-family:'Press Start 2P',monospace; font-size:8px; color:${sm.color}">${sm.sub.toUpperCase()}</p>
+    <div style="margin:14px 0">${rows}</div>
+    ${done ? `<div class="block" style="border-color:${sm.color}"><h4 style="color:${sm.color}">WHAT THEY SHARE</h4><p class="narr" style="font-size:17px">${STAGE_LESSON[s]}</p></div>`
+           : `<p class="note center">Light every face of this height to read what they share.</p>`}
+    <div class="center" style="margin-top:14px">
+      <span class="cta" onclick="startRun()">Walk a path</span>
+      <span class="cta ghost" onclick="go('web')">The web</span>
+    </div>
+   </div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------------- crown ---------------- */
+function renderCrown(t){
+  lastKind="ambient"; lastView="crown:"+t; onFork=false; hideVeil(); audioForScreen();
+  const c=CROWN_META[t];
+  app.innerHTML = topbar() + `
+   <div class="fadein center">
+    <div class="hero" style="min-height:220px">
+      ${cosmosHTML()}
+      <div style="position:relative;z-index:2;font-size:60px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))">${c.glyph}</div>
+      <div class="title" style="font-size:18px;margin-top:10px">${c.title}</div>
+    </div>
+    <p class="narr" style="margin-top:22px;text-align:left">${c.line}</p>
+    ${t==="king" ? `<div class="webwrap">${buildWebSVG()}</div>` : ``}
+    <div class="center" style="margin-top:10px">
+      <span class="cta" onclick="startRun()">Walk a path</span>
+      <span class="cta ghost" onclick="go('web')">Your web</span>
+    </div>
+   </div>`;
+  window.scrollTo(0,0); celebrationBurst(); maybeSpider(0.5);
+}
+
+/* ---------------- the infinite web ---------------- */
+const PHANTOMS = [
+  [8,1.06],[52,1.02],[118,1.08],[168,1.0],[205,1.07],[262,1.03],[300,1.09],[340,1.01],
+  [25,0.66],[72,0.5],[100,0.82],[142,0.36],[193,0.64],[248,0.5],[288,0.68],[322,0.5],[355,0.84],[128,0.5],[60,0.92],[215,0.9]
+];
+function buildWebSVG(){
+  const C=200, MAX=176;
+  const rad=a=>(a-90)*Math.PI/180;
+  const pos=k=>{ const r=STAGE_R[k.stage]*MAX, a=rad(k.ang); return {x:C+Math.cos(a)*r, y:C+Math.sin(a)*r}; };
+  const pt=(ang,rf)=>({x:C+Math.cos(rad(ang))*rf*MAX, y:C+Math.sin(rad(ang))*rf*MAX});
+  let bg="";
+  // stage rings
+  [0.30,0.44,0.58,0.74,0.90].forEach(rf=>{ const r=rf*MAX; let pts="";
+    for(let a=0;a<360;a+=24){ const ang=rad(a); pts+=`${(C+Math.cos(ang)*r).toFixed(1)},${(C+Math.sin(ang)*r).toFixed(1)} `; }
+    bg+=`<polygon points="${pts.trim()}" fill="none" stroke="#4a2a1c" stroke-width="1" opacity="0.5"/>`; });
+  // spokes, extended past the rim into the dark (the infinite)
+  for(let a=0;a<360;a+=24){ const ang=rad(a);
+    bg+=`<line x1="${C}" y1="${C}" x2="${(C+Math.cos(ang)*MAX*1.18).toFixed(1)}" y2="${(C+Math.sin(ang)*MAX*1.18).toFixed(1)}" stroke="#4a2a1c" stroke-width="1" opacity="0.32"/>`; }
+  // phantom strands (never lit) linking phantom points \u2014 imply unmapped paths
+  for(let i=0;i<PHANTOMS.length-1;i+=2){ const a=pt(PHANTOMS[i][0],PHANTOMS[i][1]), b=pt(PHANTOMS[i+1][0],PHANTOMS[i+1][1]);
+    bg+=`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="#4a2a1c" stroke-width="0.8" opacity="0.26"/>`; }
+  // discovery thread (gold) in order found
+  const found = KAVASHAS.filter(k=>STATE.found[k.id]).sort((a,b)=>STATE.found[a.id].attempt-STATE.found[b.id].attempt);
+  let thread="";
+  if(found.length){ let d=`M ${C} ${C}`; found.forEach(k=>{ const p=pos(k); d+=` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`; });
+    thread=`<path d="${d}" fill="none" stroke="#f3cf72" stroke-width="2" opacity="0.85" stroke-linejoin="round"/>`; }
+  // center (the Source)
+  let center=`<circle cx="${C}" cy="${C}" r="7" fill="#b8f0e8"/><circle cx="${C}" cy="${C}" r="13" fill="none" stroke="#b8f0e8" stroke-width="1" opacity="0.5"/>`;
+  // phantom nodes (always dim, never lit)
+  let phantoms="";
+  PHANTOMS.forEach(([a,rf])=>{ const p=pt(a,rf); phantoms+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2" fill="#4a2a1c" opacity="0.55"/>`; });
+  // the 22 nodes
+  let nodes="";
+  KAVASHAS.forEach(k=>{ const p=pos(k), f=STATE.found[k.id], col=STAGE_META[k.stage].color;
+    if(f){ nodes+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="${col}"><title>${k.nm} \u2014 ${STAGE_META[k.stage].name}</title></circle><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="none" stroke="${col}" stroke-width="1" opacity="0.45"/>`; }
+    else { nodes+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="#5a3a2c" opacity="0.85"><title>undiscovered \u2014 ${STAGE_META[k.stage].name}</title></circle>`; } });
+  return `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">${bg}${phantoms}${thread}${center}${nodes}</svg>`;
+}
+
+/* ---------------- web screen ---------------- */
+function renderWeb(){
+  lastKind="ambient"; lastView="web"; onFork=false; hideVeil(); audioForScreen();
+  const crowns = computeCrowns();
+  let crownRow = "";
+  ["ascending","discerning","king"].forEach(t=>{ const c=CROWN_META[t]; const on=crowns[t];
+    crownRow += `<span onclick="${on?`go('crown:${t}')`:''}" style="font-family:'Press Start 2P',monospace;font-size:7px;line-height:2;cursor:${on?'pointer':'default'};color:${on?'var(--gold-bright)':'var(--muted)'}">${on?c.glyph:'\u00b7'} ${c.title.replace('THE ','')}</span>`; });
+
+  let stageBlocks = "";
+  [1,2,3,4,5].forEach(s=>{ const sm=STAGE_META[s]; const nodes=stageNodes(s);
+    const got=nodes.filter(k=>STATE.found[k.id]).length; const done=got===nodes.length;
+    const names = nodes.map(k=>STATE.found[k.id]
+      ? `<div style="font-family:'Press Start 2P',monospace;font-size:7.5px;line-height:1.9;color:${sm.color}">${k.glyph} ${k.nm}</div>`
+      : `<div style="font-family:'Press Start 2P',monospace;font-size:7.5px;line-height:1.9;color:var(--muted)">\u00b7 ? ? ?</div>`).join("");
+    stageBlocks += `<div class="block" style="border-color:${done?sm.color:'var(--panel-edge)'}; ${done?'cursor:pointer':''}" ${done?`onclick="go('stage:${s}')"`:''}>
+      <h4 style="color:${sm.color}; display:flex; justify-content:space-between">
+        <span>STAGE ${s} \u00b7 ${sm.name}${done?' \u2713':''}</span><span>${got}/${nodes.length}</span></h4>
+      ${names}
+      ${done?`<p class="note" style="margin-top:8px">\u25c6 Tap to read what these ${nodes.length} share</p>`:''}
+    </div>`; });
+
+  app.innerHTML = topbar() + `
+   <div class="fadein">
+    <h2 class="scene">The Web of Paths</h2>
+    <p class="narr">Twenty-two Kavashas live in the web \u2014 and the web has more strands than any of them walk. <em>${foundCount()} of ${TOTAL} lit</em>, across ${STATE.attempts} ${STATE.attempts===1?"walk":"walks"}. The gold thread is the order <b>you</b> found them \u2014 no two are the same.</p>
+    <div class="webwrap">${buildWebSVG()}</div>
+    <div class="legend">
+      <span><i style="background:${STAGE_META[1].color}"></i>ZERO</span><span><i style="background:${STAGE_META[2].color}"></i>FALSE</span>
+      <span><i style="background:${STAGE_META[3].color}"></i>BORROWED</span><span><i style="background:${STAGE_META[4].color}"></i>OWNED\u00b7ALONE</span>
+      <span><i style="background:${STAGE_META[5].color}"></i>OWNED\u00b7OTHERS</span>
+    </div>
+    <div class="center" style="margin:4px 0 14px">${crownRow}</div>
+    ${stageBlocks}
+    ${productsBlock()}
+    <div class="block" style="border-color:var(--ember)"><h4>\u26a0 KEEP YOUR JOURNEY</h4>
+      <p class="note">Your lit strands are saved on <b>this device only</b>. Clearing your browser data will lose them.</p></div>
+    <div class="center" style="margin-top:14px">
+      <span class="cta" onclick="startRun()">Walk a path</span>
+      <span class="cta ghost" onclick="go('title')">Home</span>
+    </div>
+    <hr class="sep">
+    <p class="credit">The ascent climbs Zero \u2192 Owned. Three crowns wait: touch every stage (Ascending), complete any one stage (Discerning), light them all (King). Yet even then the web runs on into the dark \u2014 the paths are without number, and no one maps the infinite.</p>
+   </div>`;
+  window.scrollTo(0,0); maybeSpider(0.4);
+}
+
+/* ---------------- actions ---------------- */
+function sendChallenge(){
+  const L=STORY[currentLeaf]; const ta=document.getElementById("challenge");
+  const body=(ta&&ta.value.trim())||"";
+  if(!body){ if(ta){ta.style.borderColor="var(--ember-bright)"; ta.focus();} return; }
+  const subject=`Kavasha \u2014 verdict challenge: ${L.title}`;
+  const full=`Kavasha reached: ${L.title}
+Scored ownership: ${L.own}
+
+My reasoning:
+${body}
+
+\u2014 sent from the Kavasha story-game`;
+  window.location.href=`mailto:${CONFIG.OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(full)}`;
+}
+async function shareRun(){
+  const L=STORY[currentLeaf];
+  const msg=`I walked Kavasha's path and became "${L.title}" \u2014 ownership: ${L.own.toUpperCase()}. Which Kavasha are you? ${CONFIG.INSTA_TAG}`;
+  const url=location.href;
+  try{ if(navigator.share){ await navigator.share({title:"Kavasha", text:msg, url}); return; } }catch(e){ return; }
+  try{ await navigator.clipboard.writeText(msg+"  "+url); alert("Copied \u2014 paste it anywhere to share."); }
+  catch(e){ prompt("Copy this to share:", msg+"  "+url); }
+}
+
+/* ---------------- #meet \u2014 the order page on the Perspective site ---------------- */
+const SIZES = ["XS","S","M","L","XL","XXL"];
+/* Two tees (from your POD) + the small items. Colours are read from your product
+   screenshots \u2014 adjust any names to match your provider's exact options. */
+const PRODUCTS = [
+  {id:"tee_oversized", sku:"UC22", label:"Oversized Classic Tee", desc:"100% cotton \u00b7 oversized fit \u00b7 UC22", tee:true, price:500,
+   colours:["White","Black","Navy","Grey","Bottle Green","Royal Blue","Red","Maroon","Purple","Orange","Teal","Olive","Mustard","Baby Pink","Lavender","Coffee Brown","Mint","Sky Blue"]},
+  {id:"tee_supima", sku:"UC23", label:"Supima Tee", desc:"Supima cotton \u00b7 regular fit \u00b7 UC23", tee:true, price:800,
+   colours:["White","Black","Navy","Maroon","Lavender","Beige"]},
+  {id:"patch", label:"Embroidery patch", price:100},
+  {id:"headband", label:"Headband", price:89},
+  {id:"gamingpad", label:"Gaming pad", price:200}
+];
+function decodeWeb(code){ if(!code||code[0]!=="1") return []; return code.slice(1).split("").map(c=>parseInt(c,36)).filter(i=>i>=0 && i<KAVASHAS.length); }
+function webFromOrder(order){
+  const C=200, MAX=176, rad=a=>(a-90)*Math.PI/180;
+  const pos=k=>{ const r=STAGE_R[k.stage]*MAX, a=rad(k.ang); return {x:C+Math.cos(a)*r,y:C+Math.sin(a)*r}; };
+  const pt=(ang,rf)=>({x:C+Math.cos(rad(ang))*rf*MAX,y:C+Math.sin(rad(ang))*rf*MAX});
+  let bg="";
+  [0.30,0.44,0.58,0.74,0.90].forEach(rf=>{ const r=rf*MAX; let pts=""; for(let a=0;a<360;a+=24){ const g=rad(a); pts+=`${(C+Math.cos(g)*r).toFixed(1)},${(C+Math.sin(g)*r).toFixed(1)} `; } bg+=`<polygon points="${pts.trim()}" fill="none" stroke="#4a2a1c" stroke-width="1" opacity="0.5"/>`; });
+  for(let a=0;a<360;a+=24){ const g=rad(a); bg+=`<line x1="${C}" y1="${C}" x2="${(C+Math.cos(g)*MAX*1.18).toFixed(1)}" y2="${(C+Math.sin(g)*MAX*1.18).toFixed(1)}" stroke="#4a2a1c" stroke-width="1" opacity="0.32"/>`; }
+  for(let i=0;i<PHANTOMS.length-1;i+=2){ const a=pt(PHANTOMS[i][0],PHANTOMS[i][1]),b=pt(PHANTOMS[i+1][0],PHANTOMS[i+1][1]); bg+=`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="#4a2a1c" stroke-width="0.8" opacity="0.26"/>`; }
+  let thread=""; if(order.length){ let d=`M ${C} ${C}`; order.forEach(i=>{ const k=KAVASHAS[i]; if(k){ const p=pos(k); d+=` L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`; } }); thread=`<path d="${d}" fill="none" stroke="#f3cf72" stroke-width="2" opacity="0.85" stroke-linejoin="round"/>`; }
+  let center=`<circle cx="${C}" cy="${C}" r="7" fill="#b8f0e8"/><circle cx="${C}" cy="${C}" r="13" fill="none" stroke="#b8f0e8" stroke-width="1" opacity="0.5"/>`;
+  let phantoms=""; PHANTOMS.forEach(([a,rf])=>{ const p=pt(a,rf); phantoms+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2" fill="#4a2a1c" opacity="0.55"/>`; });
+  const lit={}; order.forEach(i=>lit[i]=true);
+  let nodes=""; KAVASHAS.forEach((k,i)=>{ const p=pos(k), col=STAGE_META[k.stage].color;
+    if(lit[i]){ nodes+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="${col}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12" fill="none" stroke="${col}" stroke-width="1" opacity="0.45"/>`; }
+    else { nodes+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="#5a3a2c" opacity="0.85"/>`; } });
+  return `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">${bg}${phantoms}${thread}${center}${nodes}</svg>`;
+}
+const RE_EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/, RE_PHONE=/^[6-9]\d{9}$/;
+function meetSel(id){ const e=document.getElementById(id); return e?(e.value||"").trim():""; }
+function selProduct(){ return PRODUCTS.find(x=>x.id===meetSel("m-product")) || PRODUCTS[0]; }
+function meetPrice(){ const p=selProduct(); const qty=Math.max(1,Math.min(10,parseInt(meetSel("m-qty")||"1",10)||1)); return {unit:p.price||0, qty, total:(p.price||0)*qty, prod:p.id, p}; }
+function updateMeet(){
+  const p=selProduct();
+  const teeOpts=document.getElementById("m-tee-opts"); if(teeOpts) teeOpts.style.display = p.tee?"block":"none";
+  if(p.tee){
+    const d=document.getElementById("m-desc"); if(d) d.textContent=p.desc;
+    const col=document.getElementById("m-colour");
+    if(col){ const cur=col.value; col.innerHTML=(p.colours||[]).map(c=>`<option>${c}</option>`).join(""); if((p.colours||[]).indexOf(cur)>=0) col.value=cur; }
+  }
+  const pr=meetPrice();
+  const el=document.getElementById("m-price"); if(el) el.textContent="\u20b9"+pr.total+(pr.qty>1?`  (\u20b9${pr.unit} \u00d7 ${pr.qty})`:"");
+  const pa=document.getElementById("m-pay-amt"); if(pa) pa.textContent="\u20b9"+pr.total;
+}
+function meetErr(f,e,msg){ const fe=document.getElementById(f),ee=document.getElementById(e); if(!fe)return;
+  if(msg){ fe.style.borderColor="var(--ember-bright)"; if(ee)ee.textContent=msg; } else { fe.style.borderColor="var(--panel-edge)"; if(ee)ee.textContent=""; } }
+function validDetails(){
+  const name=meetSel("m-name"), email=meetSel("m-email"), addr=meetSel("m-addr");
+  const phone=meetSel("m-phone").replace(/[\s-]/g,"").replace(/^\+?91/,"");
+  ["name","email","phone","addr"].forEach(k=>meetErr("m-"+k,"e-"+k,""));
+  let ok=true;
+  if(name.length<2){ meetErr("m-name","e-name","Please enter your full name."); ok=false; }
+  if(!RE_EMAIL.test(email)){ meetErr("m-email","e-email","Enter a valid email address."); ok=false; }
+  if(!RE_PHONE.test(phone)){ meetErr("m-phone","e-phone","Enter a valid 10-digit mobile number."); ok=false; }
+  if(addr.length<12){ meetErr("m-addr","e-addr","Enter your full address, including pincode."); ok=false; }
+  return ok;
+}
+function payNow(){
+  if(!validDetails()){ window.scrollTo(0,0); return; }
+  const pr=meetPrice(), pay=CONFIG.PAYMENT_URL||"";
+  if(pay){ window.open(pay,"_blank","noopener"); alert("Please pay \u20b9"+pr.total+" on the Razorpay page.\n\nAfter paying, copy your Razorpay Payment ID and paste it below, then tap \u201CPlace order\u201D."); }
+  else { alert("Payment link not set."); }
+}
+function placeOrder(code){
+  if(!validDetails()){ window.scrollTo(0,0); return; }
+  const txn=meetSel("m-txn");
+  if(txn.length<4){ meetErr("m-txn","e-txn","Paste your Razorpay Payment ID (after paying)."); return; }
+  meetErr("m-txn","e-txn","");
+  const pr=meetPrice(), p=pr.p;
+  const colour=p.tee?meetSel("m-colour"):"", size=p.tee?meetSel("m-size"):"";
+  const payload={ product:p.label, sku:p.sku||"", fit:p.desc||"", colour, size, qty:pr.qty, unit_price:pr.unit, amount:pr.total, currency:"INR",
+    transaction_id:txn, web_code:code||"(played, not sent)", web_link:location.href,
+    name:meetSel("m-name"), email:meetSel("m-email"), phone:meetSel("m-phone").replace(/[\s-]/g,"").replace(/^\+?91/,""), address:meetSel("m-addr"), placed_at:new Date().toISOString() };
+  function done(){ alert("Thank you \ud83d\ude4f Your order is placed with Payment ID "+txn+". We'll verify the payment and confirm by email / WhatsApp."); }
+  if(CONFIG.FORM_ENDPOINT){ fetch(CONFIG.FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)}).then(done).catch(done); }
+  else { console.log("ORDER:",payload); done(); }
+}
+function toGame(){ location.hash=""; }
+function renderMeet(code){
+  onFork=false; hideVeil();
+  const order = decodeWeb(code||"");
+  const hasWeb = order.length>0;
+  const prodOpts = PRODUCTS.map(p=>`<option value="${p.id}">${p.label} \u2014 \u20b9${p.price}</option>`).join("");
+  const colOpts = (PRODUCTS[0].colours||[]).map(c=>`<option>${c}</option>`).join("");
+  const szOpts = SIZES.map(s=>`<option${s==="M"?" selected":""}>${s}</option>`).join("");
+  app.innerHTML = `
+   <div class="topbar"><span class="brand" onclick="toGame()">\u25c4 KAVASHA</span><span class="lifelabel">PERSPECTIVE</span><span class="count" onclick="toGame()">PLAY \u25ba</span></div>
+   <div class="fadein">
+    <h2 class="scene">Wear Your Web</h2>
+    ${hasWeb
+      ? `<p class="narr">This is the web you walked \u2014 lit in the order you found them. It becomes your piece: the same web, your own thread, no two alike.</p><div class="webwrap">${webFromOrder(order)}</div>`
+      : `<p class="narr">Play Kavasha first to weave your web \u2014 then send it here, and wear it.</p><div class="center" style="margin:10px 0 18px"><span class="cta" onclick="toGame()">Play Kavasha \u2192</span></div>`}
+
+    <div class="block" style="border-style:solid;border-color:var(--gold)">
+      <h4>CHOOSE YOUR PIECE</h4>
+      <label class="mlab">Item</label>
+      <select id="m-product" onchange="updateMeet()">${prodOpts}</select>
+      <div id="m-tee-opts">
+        <p class="note" id="m-desc" style="margin:8px 0 4px;color:var(--sand-dim)"></p>
+        <label class="mlab">Colour</label><select id="m-colour">${colOpts}</select>
+        <label class="mlab">Size</label><select id="m-size">${szOpts}</select>
+      </div>
+      <label class="mlab">Quantity</label>
+      <input id="m-qty" type="number" min="1" max="10" value="1" onchange="updateMeet()" oninput="updateMeet()" />
+
+      <h4 style="margin-top:18px">YOUR DETAILS</h4>
+      <label class="mlab">Full name</label><input id="m-name" autocomplete="name"><span class="err" id="e-name"></span>
+      <label class="mlab">Email</label><input id="m-email" type="email" inputmode="email" autocomplete="email"><span class="err" id="e-email"></span>
+      <label class="mlab">Phone / WhatsApp</label><input id="m-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile"><span class="err" id="e-phone"></span>
+      <label class="mlab">Full shipping address (with pincode)</label><textarea id="m-addr" rows="3" autocomplete="street-address"></textarea><span class="err" id="e-addr"></span>
+
+      <h4 style="margin-top:18px">PAYMENT</h4>
+      <p class="mprice">Total: <span id="m-price">\u20b9500</span></p>
+      <div><span class="cta" onclick="payNow()">Pay <span id="m-pay-amt">\u20b9500</span> on Razorpay \u2192</span></div>
+      <label class="mlab" style="margin-top:14px">Razorpay Payment / Transaction ID</label>
+      <input id="m-txn" placeholder="paste after paying"><span class="err" id="e-txn"></span>
+      <div style="margin-top:4px"><span class="cta teal" onclick="placeOrder('${(code||"").replace(/[^0-9a-z]/g,'')}')">Place order \u2192</span></div>
+      <p class="note" style="margin-top:10px">Pay first on Razorpay, then paste your Payment ID and place the order \u2014 this confirms your payment to us. Tag ${CONFIG.INSTA_TAG} for ${CONFIG.DISCOUNT} off the tee.</p>
+    </div>
+
+    <div class="center" style="margin-top:14px"><span class="cta ghost" onclick="toGame()">\u2190 Back to Kavasha</span><a class="cta ghost" href="${CONFIG.HOME_URL}">\u2302 PERSPECTIVE home</a></div>
+    <p class="credit"><a href="${CONFIG.HOME_URL}" style="color:var(--sand-dim)">PERSPECTIVE</a> \u2014 an audit for the mind. Order queries: ${CONFIG.OWNER_EMAIL}</p>
+   </div>`;
+  updateMeet(); window.scrollTo(0,0);
+}
+
+/* ---------------- router ---------------- */
+function go(where){
+  if(where==="title") return renderTitle();
+  if(where==="web")   return renderWeb();
+  if(where.indexOf("stage:")===0) return renderStageCompare(+where.slice(6));
+  if(where.indexOf("crown:")===0) return renderCrown(where.slice(6));
+  if(STORY[where]){ const n=STORY[where]; if(n.type==="fork") return renderFork(where); if(n.type==="leaf") return renderLeaf(where); }
+  renderTitle();
+}
+function routeTarget(){
+  const h=(location.hash||"").replace(/^#/,"");
+  if(h.indexOf("meet")===0){ const i=h.indexOf("="); return {meet:true, code:i>=0?h.slice(i+1):""}; }
+  try{ const p=new URLSearchParams(location.search); if(p.has("web")) return {meet:true, code:p.get("web")}; }catch(e){}
+  return {meet:false};
+}
+function boot(){ const t=routeTarget(); if(t.meet) renderMeet(t.code||""); else renderTitle(); }
+window.addEventListener("hashchange", boot);
+/* boot() is called by Reborn */
+
+</script>
+<script>
+/* ===== Reborn: presentation layer over the v1 engine ===== */
+const IMG = {"begged": "reborn/media/img/begged.jpg?v=ecb6140c3f", "cast": "reborn/media/img/cast.jpg?v=1e88bd0d8e", "circle": "reborn/media/img/circle.jpg?v=b662db9422", "cosmos": "reborn/media/img/cosmos.jpg?v=a3c3aa9c60", "crack": "reborn/media/img/crack.jpg?v=c9ba72ad70", "exile": "reborn/media/img/exile.jpg?v=c696010b22", "fallen": "reborn/media/img/fallen.jpg?v=8876fa4f1a", "following": "reborn/media/img/following.jpg?v=a13d8f7334", "forbidden": "reborn/media/img/forbidden.jpg?v=245c836b87", "free": "reborn/media/img/free.jpg?v=76c98229fc", "lenders": "reborn/media/img/lenders.jpg?v=8754d554f2", "march": "reborn/media/img/march.jpg?v=6adf9e590c", "rage": "reborn/media/img/rage.jpg?v=e465f3c661", "recognition": "reborn/media/img/recognition.jpg?v=798900c777", "refusal": "reborn/media/img/refusal.jpg?v=5c3465db7c", "resigned": "reborn/media/img/resigned.jpg?v=5fd1a174d7", "river": "reborn/media/img/river.jpg?v=07a760264a", "split": "reborn/media/img/split.jpg?v=f1f52aba18", "staffs": "reborn/media/img/staffs.jpg?v=95c78f8bde", "theboy": "reborn/media/img/theboy.jpg?v=5c404a986c", "throne": "reborn/media/img/throne.jpg?v=813c0ef7ee", "veiled": "reborn/media/img/veiled.jpg?v=282abb17fd", "victory": "reborn/media/img/victory.jpg?v=eb49dc6b9a", "worship": "reborn/media/img/worship.jpg?v=882bd7447b"}, HOME = [{"art": "cast", "mood": "lament", "lines": [{"t": "They called him the son of a slave.", "vo": "i0"}, {"t": "Kava\u1e63a Ail\u016b\u1e63a \u2014 no Brahmin, they said. A gambler. Unclean.", "vo": "i1"}, {"t": "On the banks of the Sarasvat\u012b, the seers turned their backs,", "vo": "i2"}, {"t": "and drove him from the fire they would not share.", "vo": "i3"}]}, {"art": "exile", "mood": "lament", "lines": [{"t": "Into the desert they sent him, to die of thirst.", "vo": "i4"}]}, {"art": "river", "mood": "river", "lines": [{"t": "In the old telling, dying of thirst, he turned inward \u2014 and saw the hymn to the Waters.", "vo": "h0"}, {"t": "And the Sarasvat\u012b changed her course to answer him.", "vo": "h1"}]}, {"art": "cosmos", "mood": "veil", "lines": [{"t": "But every other path he could have taken from that moment still waits in the sand.", "vo": "h2"}, {"t": "You are Kavasha. Walk one life \u2014 then come back, and ask: what if I had chosen otherwise?", "vo": "h3"}, {"t": "Twenty-two Kavashas live in this web. Find them all \u2014 and discover which of them is you.", "vo": "h4"}]}], SCENES = {"fork1": {"art": "cast", "mood": "suspense", "beats": [[{"t": "\"You are the son of a maid. We will not eat with you.\"", "cls": "accuse", "vo": "s.fork1.0"}, {"t": "The seers turn their backs.", "cls": "", "vo": "s.fork1.1"}, {"t": "The fire they will not share with you crackles on.", "cls": "", "vo": "s.fork1.2"}], [{"t": "Behind you, the Saraswati \u2014 forbidden.", "cls": "", "vo": "s.fork1.3"}, {"t": "Ahead, only sand.", "cls": "", "vo": "s.fork1.4"}]], "q": {"t": "You are Kavasha. The words still hang in the air. What do you want, right now?", "vo": "s.fork1.q"}, "glow": ["b-la", "b-em", "b-la"]}, "f_accept": {"art": "begged", "mood": "lament", "beats": [[{"t": "You lower your gaze.", "cls": "", "vo": "s.f_accept.0"}, {"t": "The sages do not look at you.", "cls": "", "vo": "s.f_accept.1"}, {"t": "The verdict settles over your shoulders like dust.", "cls": "", "vo": "s.f_accept.2"}]], "q": {"t": "What does Kavasha do with it?", "vo": "s.f_accept.q"}, "glow": ["b-la", "b-la"]}, "b_freeze": {"art": "resigned", "mood": "lament", "beats": [[{"t": "You make your peace, and the peace is a slow dying.", "cls": "", "vo": "s.b_freeze.0"}, {"t": "Seasons pass; something in you has lain down and does not rise.", "cls": "", "vo": "s.b_freeze.1"}, {"t": "Then one evening they cast out another \u2014 a boy, younger than you were.", "cls": "", "vo": "s.b_freeze.2"}], [{"t": "He looks at you, seated now at the edge of their circle, and asks why you never fought.", "cls": "", "vo": "s.b_freeze.3"}]], "q": {"t": "What rises in you?", "vo": "s.b_freeze.q"}, "glow": ["b-la", "b-la"]}, "b_fawn": {"art": "theboy", "mood": "lament", "beats": [[{"t": "You serve, and they let you sit a little closer.", "cls": "", "vo": "s.b_fawn.0"}, {"t": "Then they test what the seat costs: another outcast comes begging, and they tell you to be the one to turn him away.", "cls": "", "vo": "s.b_fawn.1"}, {"t": "Prove you are one of them.", "cls": "", "vo": "s.b_fawn.2"}]], "q": {"t": "What do you do?", "vo": "s.b_fawn.q"}, "glow": ["b-la", "b-la"]}, "f_resist": {"art": "refusal", "mood": "fury", "beats": [[{"t": "Something in you will not die agreeing with them.", "cls": "", "vo": "s.f_resist.0"}, {"t": "The refusal rises before you can name it.", "cls": "", "vo": "s.f_resist.1"}]], "q": {"t": "What does that refusal become?", "vo": "s.f_resist.q"}, "glow": ["b-em", "b-veil", "b-em", "b-la"]}, "b_fight": {"art": "staffs", "mood": "fury", "beats": [[{"t": "The words pour out of you \u2014 true, burning, aimed at their faces.", "cls": "", "vo": "s.b_fight.0"}, {"t": "They raise their staffs.", "cls": "", "vo": "s.b_fight.1"}, {"t": "To the last breath your eyes are on them, and theirs on you.", "cls": "", "vo": "s.b_fight.2"}]], "q": {"t": "In the final moment \u2014", "vo": "s.b_fight.q"}, "glow": ["b-em", "b-la"]}, "b_flight": {"art": "recognition", "mood": "veil", "beats": [[{"t": "You go where your name means nothing, and you are taken in \u2014 safe, even loved, so long as the burial holds.", "cls": "", "vo": "s.b_flight.0"}, {"t": "Years later, at a gathering, a face from the old circle narrows at you.", "cls": "", "vo": "s.b_flight.1"}, {"t": "He almost remembers.", "cls": "", "vo": "s.b_flight.2"}]], "q": {"t": "What do you do?", "vo": "s.b_flight.q"}, "glow": ["b-veil", "b-veil"]}, "b_strike": {"art": "march", "mood": "fury", "beats": [[{"t": "Years pass.", "cls": "", "vo": "s.b_strike.0"}, {"t": "You raise a force and come back like a storm, and you strike the circle that starved you.", "cls": "", "vo": "s.b_strike.1"}]], "q": {"t": "And the outcome \u2014", "vo": "s.b_strike.q"}, "glow": ["b-em", "b-la"]}, "f_win": {"art": "victory", "mood": "fury", "beats": [[{"t": "The seers who cast you out now kneel in the sand.", "cls": "", "vo": "s.f_win.0"}, {"t": "The fire is yours.", "cls": "", "vo": "s.f_win.1"}, {"t": "You stand over them.", "cls": "", "vo": "s.f_win.2"}]], "q": {"t": "What now?", "vo": "s.f_win.q"}, "glow": ["b-em", "b-veil"]}, "b_vengeful": {"art": "victory", "mood": "fury", "beats": [[{"t": "You seat them in the sand and do not let them rise.", "cls": "", "vo": "s.b_vengeful.0"}, {"t": "You rule from the fire once denied you.", "cls": "", "vo": "s.b_vengeful.1"}, {"t": "Years in, you hear your own voice at the circle's edge, turning away a maid's son \u2014 \"we will not eat with you.\"", "cls": "accuse", "vo": "s.b_vengeful.2"}], [{"t": "And your own men have begun to watch your seat the way you once watched theirs.", "cls": "", "vo": "s.b_vengeful.3"}]], "q": null, "glow": ["b-cont"]}, "b_merciful": {"art": "throne", "mood": "veil", "beats": [[{"t": "You spare them, and rule without cruelty \u2014 a better rule than fear.", "cls": "", "vo": "s.b_merciful.0"}, {"t": "Then the years test it.", "cls": "", "vo": "s.b_merciful.1"}, {"t": "A stronger clan rises; your own desert you; and you are set back in the sand you came from.", "cls": "", "vo": "s.b_merciful.2"}], [{"t": "Stripped of the throne, you reach for the calm you had called ownership \u2014 and feel it buckle.", "cls": "", "vo": "s.b_merciful.3"}, {"t": "It was standing on the victory all along.", "cls": "", "vo": "s.b_merciful.4"}]], "q": null, "glow": ["b-cont"]}, "b_humbled": {"art": "fallen", "mood": "lament", "beats": [[{"t": "Defeated, nameless again, you crawl back to the same desert they first left you in.", "cls": "", "vo": "s.b_humbled.0"}, {"t": "Everything you built to prove them wrong is ash.", "cls": "", "vo": "s.b_humbled.1"}, {"t": "There is nothing left to hold.", "cls": "", "vo": "s.b_humbled.2"}]], "q": {"t": "With nothing left \u2014", "vo": "s.b_humbled.q"}, "glow": ["b-la", "b-ri"]}, "f_unite": {"art": "march", "mood": "suspense", "beats": [[{"t": "You go into the deserts and find them \u2014 cast-out Kavashas, dozens, thirsting as you thirst.", "cls": "", "vo": "s.f_unite.0"}, {"t": "They rise when they see you.", "cls": "", "vo": "s.f_unite.1"}, {"t": "For the first time, you are not alone.", "cls": "", "vo": "s.f_unite.2"}]], "q": {"t": "Before the first blow \u2014 what do you reach for first?", "vo": "s.f_unite.q"}, "glow": ["b-la", "b-em"]}, "b_tyrant": {"art": "victory", "mood": "fury", "beats": [[{"t": "You trust your numbers, not the Waters, and your numbers win.", "cls": "", "vo": "s.b_tyrant.0"}, {"t": "The seers are beneath you now \u2014 beneath all of you \u2014 and you make them taste it, worse than they served you.", "cls": "", "vo": "s.b_tyrant.1"}, {"t": "Already, among your own, the power-hungry are counting the cost of your seat.", "cls": "", "vo": "s.b_tyrant.2"}]], "q": null, "glow": ["b-cont"]}, "b_coll": {"art": "march", "mood": "suspense", "beats": [[{"t": "You trust the Waters first, and the trust holds you.", "cls": "", "vo": "s.b_coll.0"}, {"t": "The Kavashas revolt; allied clans lend you their spears.", "cls": "", "vo": "s.b_coll.1"}, {"t": "The seers accept defeat \u2014 then hunt you alone.", "cls": "", "vo": "s.b_coll.2"}], [{"t": "And some of your own, drunk on the new power, sell you to them.", "cls": "", "vo": "s.b_coll.3"}]], "q": {"t": "Your own have betrayed you. What do you do?", "vo": "s.b_coll.q"}, "glow": ["b-em", "b-la"]}, "rk_lenders": {"art": "lenders", "mood": "suspense", "beats": [[{"t": "You spare the ones who sold you, and turn fully toward the Waters \u2014 but the allied clans who lent you their spears did not march for mercy.", "cls": "", "vo": "s.rk_lenders.0"}, {"t": "They wanted the seers destroyed, and your mercy robs them of it.", "cls": "", "vo": "s.rk_lenders.1"}], [{"t": "Enraged, your own lenders turn on you: the force you borrowed has come to collect, and the river is not yet reached.", "cls": "", "vo": "s.rk_lenders.2"}]], "q": {"t": "They are upon you. What is in you now?", "vo": "s.rk_lenders.q"}, "glow": ["b-la", "b-ri"]}, "b_hunters": {"art": "following", "mood": "river", "beats": [[{"t": "Stripped of all you won, you walk deeper into the desert \u2014 and the Sarasvat\u012b breaks her course and follows you, the barren sand greening at your feet.", "cls": "", "vo": "s.b_hunters.0"}], [{"t": "The seers who come hunting find no water following them; they begin to die of the very thirst they meant for you.", "cls": "", "vo": "s.b_hunters.1"}, {"t": "You lifted no hand.", "cls": "", "vo": "s.b_hunters.2"}]], "q": {"t": "They are dying out there, your hunters. What do you do?", "vo": "s.b_hunters.q"}, "glow": ["b-ri", "b-ri"]}, "f_return": {"art": "worship", "mood": "river", "beats": [[{"t": "Later, Kavashas and Brahmins sit in one room and worship the one they could neither keep nor kill.", "cls": "", "vo": "s.f_return.0"}, {"t": "They are searching for you now \u2014 to honour you.", "cls": "", "vo": "s.f_return.1"}]], "q": {"t": "What do you do?", "vo": "s.f_return.q"}, "glow": ["b-ri", "b-ri"]}, "f_source": {"art": "forbidden", "mood": "suspense", "beats": [[{"t": "You turn from the sages toward the river you are forbidden to drink.", "cls": "", "vo": "s.f_source.0"}, {"t": "Your mouth is dry.", "cls": "", "vo": "s.f_source.1"}, {"t": "The water moves, indifferent to who is allowed near it.", "cls": "", "vo": "s.f_source.2"}]], "q": {"t": "What rises in you as you face it?", "vo": "s.f_source.q"}, "glow": ["b-veil", "b-ri"]}, "b_bypass": {"art": "crack", "mood": "veil", "beats": [[{"t": "You forgive at once; you feel nothing but peace, and it looks like the holiest answer of all.", "cls": "", "vo": "s.b_bypass.0"}, {"t": "For years the calm holds.", "cls": "", "vo": "s.b_bypass.1"}, {"t": "Then, unbidden, the old wound surfaces \u2014 the thirst you never let yourself feel, the fear you stepped over.", "cls": "", "vo": "s.b_bypass.2"}]], "q": {"t": "The wound is here, uninvited. What do you do?", "vo": "s.b_bypass.q"}, "glow": ["b-veil", "b-veil"]}, "b_straight": {"art": "river", "mood": "river", "beats": [[{"t": "You stop asking who is allowed.", "cls": "", "vo": "s.b_straight.0"}, {"t": "Alone, in the full agony of thirst, you turn inward \u2014 and you see.", "cls": "", "vo": "s.b_straight.1"}, {"t": "Not with the eyes: the hymn to the Waters, to Ap\u0101m Nap\u0101t, the Child of the Waters, rises in you as if remembered from before your birth.", "cls": "", "vo": "s.b_straight.2"}], [{"t": "You chant what you did not know you knew.", "cls": "", "vo": "s.b_straight.3"}, {"t": "And the Sarasvat\u012b hears \u2014 she breaks her course, rushes into the desert, circles you, and the barren sand turns green around your knees.", "cls": "", "vo": "s.b_straight.4"}]], "q": null, "glow": ["b-cont"]}, "f_awe": {"art": "following", "mood": "river", "beats": [[{"t": "The seers see the river bend to you \u2014 the dead sand gone fertile where you knelt \u2014 and they come, not to cast you out now, but in awe, to honour you.", "cls": "", "vo": "s.f_awe.0"}]], "q": {"t": "What do you do?", "vo": "s.f_awe.q"}, "glow": ["b-ri", "b-ri"]}, "rk_freeze": {"art": "theboy", "mood": "lament", "beats": [[{"t": "You rise, after all these years, to stand between them and the boy.", "cls": "", "vo": "s.rk_freeze.0"}, {"t": "But the man who rises is the one who lay down for twenty seasons, unpracticed at defiance.", "cls": "", "vo": "s.rk_freeze.1"}], [{"t": "By the time you reach him the circle has closed; the boy is driven out, and the desert takes him as it nearly took you.", "cls": "", "vo": "s.rk_freeze.2"}, {"t": "You could not save him.", "cls": "", "vo": "s.rk_freeze.3"}, {"t": "Yet something in you has finally woken \u2014 and you turn inward, into the thirst, and begin to see.", "cls": "", "vo": "s.rk_freeze.4"}]], "q": null, "glow": ["b-cont"]}, "rk_fawn": {"art": "theboy", "mood": "lament", "beats": [[{"t": "You will not turn the outcast away.", "cls": "", "vo": "s.rk_fawn.0"}, {"t": "The circle sees it at once \u2014 you were never one of them, only useful \u2014 and they cast you out a second time; the seat you bought with years of service is gone in a breath.", "cls": "", "vo": "s.rk_fawn.1"}], [{"t": "Standing again in the sand you crawled from, lighter now, stripped of the thing you sold yourself for, you turn inward into the thirst and begin to see.", "cls": "", "vo": "s.rk_fawn.2"}]], "q": null, "glow": ["b-cont"]}, "rk_fight": {"art": "staffs", "mood": "suspense", "beats": [[{"t": "The staffs are above you; the curse is already in your throat.", "cls": "", "vo": "s.rk_fight.0"}, {"t": "And in that final breath you stop \u2014 they were never worth your dying word.", "cls": "", "vo": "s.rk_fight.1"}], [{"t": "You let them fall from your mind entirely and turn, in the last instant, inward, into the thirst you forbade yourself to feel.", "cls": "", "vo": "s.rk_fight.2"}, {"t": "The hymn rises where the curse would have been.", "cls": "", "vo": "s.rk_fight.3"}]], "q": null, "glow": ["b-cont"]}, "rk_flight": {"art": "recognition", "mood": "veil", "beats": [[{"t": "You stand, and you say it \u2014 your mother's name, and yours \u2014 before the people who sheltered the stranger you pretended to be.", "cls": "", "vo": "s.rk_flight.0"}, {"t": "They recoil; the shelter closes; you are cast into the open again, no crowd to hold you now.", "cls": "", "vo": "s.rk_flight.1"}], [{"t": "And in the open, with nothing left to hide, you turn inward into the thirst and begin to see.", "cls": "", "vo": "s.rk_flight.2"}]], "q": null, "glow": ["b-cont"]}, "rk_bypass": {"art": "crack", "mood": "veil", "beats": [[{"t": "You stop rising above it.", "cls": "", "vo": "s.rk_bypass.0"}, {"t": "You let the buried thirst and the old fear flood back, and for the first time you feel what you spent years performing past.", "cls": "", "vo": "s.rk_bypass.1"}, {"t": "It nearly drowns you.", "cls": "", "vo": "s.rk_bypass.2"}], [{"t": "But felt at last \u2014 truly \u2014 the wound stops being a costume, and from inside the real pain, not above it, you turn into the thirst and begin to see.", "cls": "", "vo": "s.rk_bypass.3"}]], "q": null, "glow": ["b-cont"]}, "freeze": {"art": "resigned", "mood": "lament", "beats": [[{"t": "You bow your head, and do not raise it again.", "vo": "s.freeze.e0", "cls": ""}, {"t": "The verdict becomes the ground you live on.", "vo": "s.freeze.e1", "cls": ""}]]}, "vengeful": {"art": "throne", "mood": "fury", "beats": [[{"t": "You rule from the fire once denied you \u2014 and become its first cruel voice, while your own begin to count the cost of your seat.", "vo": "s.vengeful.e0", "cls": ""}]]}, "bitter_rubble": {"art": "fallen", "mood": "lament", "beats": [[{"t": "You curse it all \u2014 the day you were born, the gods, the sand \u2014 and the bitterness becomes your whole self.", "vo": "s.bitter_rubble.e0", "cls": ""}, {"t": "You are owned, entirely, by a grievance that has no throne left to sit on.", "vo": "s.bitter_rubble.e1", "cls": ""}]]}, "tyrant": {"art": "throne", "mood": "fury", "beats": [[{"t": "You win by strength, and rule a seat held only by force, while the power-hungry among you begin to count.", "vo": "s.tyrant.e0", "cls": ""}]]}, "hunted_own": {"art": "rage", "mood": "fury", "beats": [[{"t": "You had trusted the Waters, and the trust had carried you \u2014 you were nearly free.", "vo": "s.hunted_own.e0", "cls": ""}, {"t": "Then your own sold you, and the betrayal turned you.", "vo": "s.hunted_own.e1", "cls": ""}], [{"t": "You hunt the traitors down, and in hunting them you become a seat held by vengeance, your worth once more resting on who you can crush.", "vo": "s.hunted_own.e2", "cls": ""}]]}, "fight": {"art": "rage", "mood": "fury", "beats": [[{"t": "Your last breath is spent on them.", "vo": "s.fight.e0", "cls": ""}, {"t": "To the end, they are the measure of your life.", "vo": "s.fight.e1", "cls": ""}]]}, "bypass": {"art": "split", "mood": "veil", "beats": [[{"t": "You rise above it again, and the calm closes back over the wound you would not feel.", "vo": "s.bypass.e0", "cls": ""}]]}, "fawn": {"art": "circle", "mood": "lament", "beats": [[{"t": "You turn the outcast away, and keep your seat.", "vo": "s.fawn.e0", "cls": ""}, {"t": "It is real.", "vo": "s.fawn.e1", "cls": ""}], [{"t": "It is also theirs to take back, and you will never forget it.", "vo": "s.fawn.e2", "cls": ""}]]}, "flight": {"art": "veiled", "mood": "veil", "beats": [[{"t": "You deny it, and bury the name deeper.", "vo": "s.flight.e0", "cls": ""}, {"t": "You stay safe \u2014 one sentence from collapse, for the rest of your life.", "vo": "s.flight.e1", "cls": ""}]]}, "merciful": {"art": "throne", "mood": "veil", "beats": [[{"t": "Stripped of the throne, you reach for the calm you called ownership \u2014 and feel it give way.", "vo": "s.merciful.e0", "cls": ""}]]}, "straight": {"art": "river", "mood": "river", "beats": [[{"t": "You withdraw, needing nothing from them \u2014 not their scorn, not their praise.", "vo": "s.straight.e0", "cls": ""}, {"t": "The river is enough.", "vo": "s.straight.e1", "cls": ""}]]}, "stay": {"art": "free", "mood": "river", "beats": [[{"t": "You stay among them \u2014 known, reachable, needing nothing.", "vo": "s.stay.e0", "cls": ""}, {"t": "You do not leave the world to be free of it; you are simply free within it.", "vo": "s.stay.e1", "cls": ""}]]}, "humbled": {"art": "river", "mood": "river", "beats": [[{"t": "With empty hands and nothing left to win, you turn inward \u2014 and the hymn rises, and the river answers the broken man as it would have answered the whole one.", "vo": "s.humbled.e0", "cls": ""}]]}, "lc_freeze": {"art": "free", "mood": "river", "beats": [[{"t": "You wake after twenty seasons bowed \u2014 too slow.", "vo": "s.lc_freeze.e0", "cls": ""}, {"t": "The boy is already driven out, the desert already closing over him.", "vo": "s.lc_freeze.e1", "cls": ""}], [{"t": "You could not save him.", "vo": "s.lc_freeze.e2", "cls": ""}, {"t": "But you turn, at last, inward, and the hymn rises; the Sarasvat\u012b bends to you.", "vo": "s.lc_freeze.e3", "cls": ""}], [{"t": "The river does not ask how late you came.", "vo": "s.lc_freeze.e4", "cls": ""}]]}, "lc_fawn": {"art": "river", "mood": "river", "beats": [[{"t": "You refuse to turn the outcast away, and the circle casts you out a second time \u2014 the seat you bought with years of service gone in a breath.", "vo": "s.lc_fawn.e0", "cls": ""}, {"t": "Lighter, emptied, you turn inward, and the hymn rises; the river comes.", "vo": "s.lc_fawn.e1", "cls": ""}]]}, "lc_fight": {"art": "free", "mood": "river", "beats": [[{"t": "The staffs are above you, the curse already in your throat \u2014 and you stop.", "vo": "s.lc_fight.e0", "cls": ""}, {"t": "They were never worth your dying word.", "vo": "s.lc_fight.e1", "cls": ""}], [{"t": "You turn, in the last breath, inward, and the hymn rises where the curse would have been.", "vo": "s.lc_fight.e2", "cls": ""}, {"t": "The river answers.", "vo": "s.lc_fight.e3", "cls": ""}]]}, "lc_flight": {"art": "river", "mood": "river", "beats": [[{"t": "You say your name aloud \u2014 your mother's, and yours \u2014 and the shelter closes; you are cast into the open again, unhidden now.", "vo": "s.lc_flight.e0", "cls": ""}, {"t": "And in the open, with nothing left to conceal, you turn inward, and the river comes.", "vo": "s.lc_flight.e1", "cls": ""}]]}, "lc_bypass": {"art": "free", "mood": "river", "beats": [[{"t": "You stop rising above it.", "vo": "s.lc_bypass.e0", "cls": ""}, {"t": "You let the buried thirst and fear flood back, and it nearly drowns you \u2014 but felt, at last, truly.", "vo": "s.lc_bypass.e1", "cls": ""}], [{"t": "From inside the real wound, not above it, you turn inward, and the hymn rises; the river comes.", "vo": "s.lc_bypass.e2", "cls": ""}]]}, "coll_vanish": {"art": "cosmos", "mood": "river", "beats": [[{"t": "You set out to free them all, and in the end the river follows only you.", "vo": "s.coll_vanish.e0", "cls": ""}, {"t": "You vanish, and are never found.", "vo": "s.coll_vanish.e1", "cls": ""}]]}, "coll_home": {"art": "free", "mood": "river", "beats": [[{"t": "You come home hidden, and walk past the temple that worships your name without turning your head.", "vo": "s.coll_home.e0", "cls": ""}, {"t": "You came for the soil, not the reverence \u2014 to lie down in the ground that made you.", "vo": "s.coll_home.e1", "cls": ""}]]}, "hunters": {"art": "river", "mood": "river", "beats": [[{"t": "You carry water to the ones who came to kill you.", "vo": "s.hunters.e0", "cls": ""}, {"t": "They drink from the hand they hunted, and the desert keeps no one it did not have to.", "vo": "s.hunters.e1", "cls": ""}]]}, "hunted_penitent": {"art": "fallen", "mood": "lament", "beats": [[{"t": "You meet your own lenders with open hands, and they cut you down in the sand, the hymn half-risen on your lips.", "vo": "s.hunted_penitent.e0", "cls": ""}, {"t": "The river was coming.", "vo": "s.hunted_penitent.e1", "cls": ""}], [{"t": "You did not live to see it arrive.", "vo": "s.hunted_penitent.e2", "cls": ""}]]}}, SCREENS = {"title": ["cast", "lament"], "web": ["cosmos", "veil"], "stage": ["cosmos", "veil"], "crown": ["cosmos", "river"], "meet": ["cosmos", "veil"]}, MUS = {"lament": "reborn/build/audio/lament.mp3?v=49f21b8881", "suspense": "reborn/build/audio/suspense.mp3?v=e72582a66d", "fury": "reborn/build/audio/fury.mp3?v=5029e11cde", "veil": "reborn/build/audio/veil.mp3?v=a5caf8e33a", "river": "reborn/build/audio/river.mp3?v=a9f3f1de2e"}, VO = {"h0": "reborn/build/vo/h0.mp3?v=eac07cb19c", "h1": "reborn/build/vo/h1.mp3?v=a5de2bb3d8", "h2": "reborn/build/vo/h2.mp3?v=bc3f8f3392", "h3": "reborn/build/vo/h3.mp3?v=fbb2effb3e", "h4": "reborn/build/vo/h4.mp3?v=7fa58b956b", "i0": "reborn/build/vo/i0.mp3?v=f7b7255ba8", "i1": "reborn/build/vo/i1.mp3?v=1e387a4d83", "i2": "reborn/build/vo/i2.mp3?v=a998ed3912", "i3": "reborn/build/vo/i3.mp3?v=f135027c43", "i4": "reborn/build/vo/i4.mp3?v=69045777f0", "s.b_bypass.0": "reborn/build/vo/s.b_bypass.0.mp3?v=b367b8b9d1", "s.b_bypass.1": "reborn/build/vo/s.b_bypass.1.mp3?v=9c48736d08", "s.b_bypass.2": "reborn/build/vo/s.b_bypass.2.mp3?v=42b34d573e", "s.b_bypass.q": "reborn/build/vo/s.b_bypass.q.mp3?v=ab8c93bc64", "s.b_coll.0": "reborn/build/vo/s.b_coll.0.mp3?v=109edb9e93", "s.b_coll.1": "reborn/build/vo/s.b_coll.1.mp3?v=b9832d3d5b", "s.b_coll.2": "reborn/build/vo/s.b_coll.2.mp3?v=6339fd4503", "s.b_coll.3": "reborn/build/vo/s.b_coll.3.mp3?v=71bebbab98", "s.b_coll.q": "reborn/build/vo/s.b_coll.q.mp3?v=190fd98447", "s.b_fawn.0": "reborn/build/vo/s.b_fawn.0.mp3?v=f333691053", "s.b_fawn.1": "reborn/build/vo/s.b_fawn.1.mp3?v=eab4e64fe7", "s.b_fawn.2": "reborn/build/vo/s.b_fawn.2.mp3?v=636a0eef2c", "s.b_fawn.q": "reborn/build/vo/s.b_fawn.q.mp3?v=e7ef808db8", "s.b_fight.0": "reborn/build/vo/s.b_fight.0.mp3?v=e9837bf315", "s.b_fight.1": "reborn/build/vo/s.b_fight.1.mp3?v=cbd8b6c42c", "s.b_fight.2": "reborn/build/vo/s.b_fight.2.mp3?v=3ba8e1aac4", "s.b_fight.q": "reborn/build/vo/s.b_fight.q.mp3?v=68d88ec395", "s.b_flight.0": "reborn/build/vo/s.b_flight.0.mp3?v=f4478e73a7", "s.b_flight.1": "reborn/build/vo/s.b_flight.1.mp3?v=37d7d81434", "s.b_flight.2": "reborn/build/vo/s.b_flight.2.mp3?v=064c3b24fc", "s.b_flight.q": "reborn/build/vo/s.b_flight.q.mp3?v=e7ef808db8", "s.b_freeze.0": "reborn/build/vo/s.b_freeze.0.mp3?v=66ad002ab7", "s.b_freeze.1": "reborn/build/vo/s.b_freeze.1.mp3?v=62a619ffe6", "s.b_freeze.2": "reborn/build/vo/s.b_freeze.2.mp3?v=8e0ced8123", "s.b_freeze.3": "reborn/build/vo/s.b_freeze.3.mp3?v=def6ed641c", "s.b_freeze.q": "reborn/build/vo/s.b_freeze.q.mp3?v=87c6d79d50", "s.b_humbled.0": "reborn/build/vo/s.b_humbled.0.mp3?v=b89efcb013", "s.b_humbled.1": "reborn/build/vo/s.b_humbled.1.mp3?v=f6c4133f80", "s.b_humbled.2": "reborn/build/vo/s.b_humbled.2.mp3?v=3bf8124bfa", "s.b_humbled.q": "reborn/build/vo/s.b_humbled.q.mp3?v=ea417d3c47", "s.b_hunters.0": "reborn/build/vo/s.b_hunters.0.mp3?v=1597d9ca5a", "s.b_hunters.1": "reborn/build/vo/s.b_hunters.1.mp3?v=a2106cbfc6", "s.b_hunters.2": "reborn/build/vo/s.b_hunters.2.mp3?v=0464903175", "s.b_hunters.q": "reborn/build/vo/s.b_hunters.q.mp3?v=531ff388b5", "s.b_merciful.0": "reborn/build/vo/s.b_merciful.0.mp3?v=52d2cb4f16", "s.b_merciful.1": "reborn/build/vo/s.b_merciful.1.mp3?v=a951983f86", "s.b_merciful.2": "reborn/build/vo/s.b_merciful.2.mp3?v=1f480a3e1b", "s.b_merciful.3": "reborn/build/vo/s.b_merciful.3.mp3?v=9dc9127bfc", "s.b_merciful.4": "reborn/build/vo/s.b_merciful.4.mp3?v=524e16f784", "s.b_straight.0": "reborn/build/vo/s.b_straight.0.mp3?v=c310315bf0", "s.b_straight.1": "reborn/build/vo/s.b_straight.1.mp3?v=f6636bf16b", "s.b_straight.2": "reborn/build/vo/s.b_straight.2.mp3?v=58221297da", "s.b_straight.3": "reborn/build/vo/s.b_straight.3.mp3?v=5c7515e467", "s.b_straight.4": "reborn/build/vo/s.b_straight.4.mp3?v=6f00b78864", "s.b_strike.0": "reborn/build/vo/s.b_strike.0.mp3?v=90d4ca44ce", "s.b_strike.1": "reborn/build/vo/s.b_strike.1.mp3?v=b3685b496a", "s.b_strike.q": "reborn/build/vo/s.b_strike.q.mp3?v=71676816a9", "s.b_tyrant.0": "reborn/build/vo/s.b_tyrant.0.mp3?v=7fc65da4d5", "s.b_tyrant.1": "reborn/build/vo/s.b_tyrant.1.mp3?v=52f4652275", "s.b_tyrant.2": "reborn/build/vo/s.b_tyrant.2.mp3?v=a56837c3d0", "s.b_vengeful.0": "reborn/build/vo/s.b_vengeful.0.mp3?v=fd1d11775c", "s.b_vengeful.1": "reborn/build/vo/s.b_vengeful.1.mp3?v=22d4144cf0", "s.b_vengeful.2": "reborn/build/vo/s.b_vengeful.2.mp3?v=129d2e2f22", "s.b_vengeful.3": "reborn/build/vo/s.b_vengeful.3.mp3?v=87006eeb21", "s.bitter_rubble.e0": "reborn/build/vo/s.bitter_rubble.e0.mp3?v=1ccba62602", "s.bitter_rubble.e1": "reborn/build/vo/s.bitter_rubble.e1.mp3?v=b629dd79d5", "s.bypass.e0": "reborn/build/vo/s.bypass.e0.mp3?v=8588d56814", "s.coll_home.e0": "reborn/build/vo/s.coll_home.e0.mp3?v=6dd465067d", "s.coll_home.e1": "reborn/build/vo/s.coll_home.e1.mp3?v=13e0ead29e", "s.coll_vanish.e0": "reborn/build/vo/s.coll_vanish.e0.mp3?v=240b8853d0", "s.coll_vanish.e1": "reborn/build/vo/s.coll_vanish.e1.mp3?v=236dd6b5aa", "s.f_accept.0": "reborn/build/vo/s.f_accept.0.mp3?v=dee3b9f344", "s.f_accept.1": "reborn/build/vo/s.f_accept.1.mp3?v=c8cd40b3cc", "s.f_accept.2": "reborn/build/vo/s.f_accept.2.mp3?v=fba33f29bb", "s.f_accept.q": "reborn/build/vo/s.f_accept.q.mp3?v=5111b8dbc3", "s.f_awe.0": "reborn/build/vo/s.f_awe.0.mp3?v=1cd2ed7907", "s.f_awe.q": "reborn/build/vo/s.f_awe.q.mp3?v=e7ef808db8", "s.f_resist.0": "reborn/build/vo/s.f_resist.0.mp3?v=9ec5145cc8", "s.f_resist.1": "reborn/build/vo/s.f_resist.1.mp3?v=dbd67b9203", "s.f_resist.q": "reborn/build/vo/s.f_resist.q.mp3?v=080bc7861d", "s.f_return.0": "reborn/build/vo/s.f_return.0.mp3?v=189928c24d", "s.f_return.1": "reborn/build/vo/s.f_return.1.mp3?v=b48cfc5e5c", "s.f_return.q": "reborn/build/vo/s.f_return.q.mp3?v=e7ef808db8", "s.f_source.0": "reborn/build/vo/s.f_source.0.mp3?v=4b78f8cca3", "s.f_source.1": "reborn/build/vo/s.f_source.1.mp3?v=2efe9d8aa7", "s.f_source.2": "reborn/build/vo/s.f_source.2.mp3?v=e3283989a0", "s.f_source.q": "reborn/build/vo/s.f_source.q.mp3?v=87395666ba", "s.f_unite.0": "reborn/build/vo/s.f_unite.0.mp3?v=c9f8d18297", "s.f_unite.1": "reborn/build/vo/s.f_unite.1.mp3?v=3cfda88f09", "s.f_unite.2": "reborn/build/vo/s.f_unite.2.mp3?v=24416dac3e", "s.f_unite.q": "reborn/build/vo/s.f_unite.q.mp3?v=0aee2cbe0b", "s.f_win.0": "reborn/build/vo/s.f_win.0.mp3?v=e822c4e5c8", "s.f_win.1": "reborn/build/vo/s.f_win.1.mp3?v=ae8aee5158", "s.f_win.2": "reborn/build/vo/s.f_win.2.mp3?v=3cb8a96368", "s.f_win.q": "reborn/build/vo/s.f_win.q.mp3?v=6fbee0c747", "s.fawn.e0": "reborn/build/vo/s.fawn.e0.mp3?v=bc865f58cd", "s.fawn.e1": "reborn/build/vo/s.fawn.e1.mp3?v=cbad5c4e9d", "s.fawn.e2": "reborn/build/vo/s.fawn.e2.mp3?v=2cd6b01077", "s.fight.e0": "reborn/build/vo/s.fight.e0.mp3?v=d4ed6d2e43", "s.fight.e1": "reborn/build/vo/s.fight.e1.mp3?v=ea2b3b8c27", "s.flight.e0": "reborn/build/vo/s.flight.e0.mp3?v=b4219805cc", "s.flight.e1": "reborn/build/vo/s.flight.e1.mp3?v=5b937cf759", "s.fork1.0": "reborn/build/vo/s.fork1.0.mp3?v=267319143b", "s.fork1.1": "reborn/build/vo/s.fork1.1.mp3?v=58e7aea72c", "s.fork1.2": "reborn/build/vo/s.fork1.2.mp3?v=8506c6f1f3", "s.fork1.3": "reborn/build/vo/s.fork1.3.mp3?v=5bd67404ca", "s.fork1.4": "reborn/build/vo/s.fork1.4.mp3?v=65cc314b23", "s.fork1.q": "reborn/build/vo/s.fork1.q.mp3?v=6fcb92f983", "s.freeze.e0": "reborn/build/vo/s.freeze.e0.mp3?v=8a13c74dc5", "s.freeze.e1": "reborn/build/vo/s.freeze.e1.mp3?v=c42ed02978", "s.humbled.e0": "reborn/build/vo/s.humbled.e0.mp3?v=9c8b7cdd21", "s.hunted_own.e0": "reborn/build/vo/s.hunted_own.e0.mp3?v=4bf32f58fb", "s.hunted_own.e1": "reborn/build/vo/s.hunted_own.e1.mp3?v=cfcb0bbeef", "s.hunted_own.e2": "reborn/build/vo/s.hunted_own.e2.mp3?v=a01297d1ed", "s.hunted_penitent.e0": "reborn/build/vo/s.hunted_penitent.e0.mp3?v=071b4e098c", "s.hunted_penitent.e1": "reborn/build/vo/s.hunted_penitent.e1.mp3?v=caad2e3b29", "s.hunted_penitent.e2": "reborn/build/vo/s.hunted_penitent.e2.mp3?v=1582e5f4f2", "s.hunters.e0": "reborn/build/vo/s.hunters.e0.mp3?v=fea1df4279", "s.hunters.e1": "reborn/build/vo/s.hunters.e1.mp3?v=61706fa4ea", "s.lc_bypass.e0": "reborn/build/vo/s.lc_bypass.e0.mp3?v=6fa56cd753", "s.lc_bypass.e1": "reborn/build/vo/s.lc_bypass.e1.mp3?v=d34eb158d1", "s.lc_bypass.e2": "reborn/build/vo/s.lc_bypass.e2.mp3?v=ab5be04a6c", "s.lc_fawn.e0": "reborn/build/vo/s.lc_fawn.e0.mp3?v=c3eeb22b21", "s.lc_fawn.e1": "reborn/build/vo/s.lc_fawn.e1.mp3?v=dbe23f2a78", "s.lc_fight.e0": "reborn/build/vo/s.lc_fight.e0.mp3?v=94cd4ec39d", "s.lc_fight.e1": "reborn/build/vo/s.lc_fight.e1.mp3?v=2ed0765389", "s.lc_fight.e2": "reborn/build/vo/s.lc_fight.e2.mp3?v=0880982afd", "s.lc_fight.e3": "reborn/build/vo/s.lc_fight.e3.mp3?v=c86edcec88", "s.lc_flight.e0": "reborn/build/vo/s.lc_flight.e0.mp3?v=34aea39b91", "s.lc_flight.e1": "reborn/build/vo/s.lc_flight.e1.mp3?v=499d90f315", "s.lc_freeze.e0": "reborn/build/vo/s.lc_freeze.e0.mp3?v=c2c94f98f2", "s.lc_freeze.e1": "reborn/build/vo/s.lc_freeze.e1.mp3?v=4280528351", "s.lc_freeze.e2": "reborn/build/vo/s.lc_freeze.e2.mp3?v=0d68bac876", "s.lc_freeze.e3": "reborn/build/vo/s.lc_freeze.e3.mp3?v=53877f3ff0", "s.lc_freeze.e4": "reborn/build/vo/s.lc_freeze.e4.mp3?v=bb56cf38bc", "s.merciful.e0": "reborn/build/vo/s.merciful.e0.mp3?v=facedbb7ab", "s.rk_bypass.0": "reborn/build/vo/s.rk_bypass.0.mp3?v=6fa56cd753", "s.rk_bypass.1": "reborn/build/vo/s.rk_bypass.1.mp3?v=6c53d6a480", "s.rk_bypass.2": "reborn/build/vo/s.rk_bypass.2.mp3?v=d2e0d9dcec", "s.rk_bypass.3": "reborn/build/vo/s.rk_bypass.3.mp3?v=b5e51ac89b", "s.rk_fawn.0": "reborn/build/vo/s.rk_fawn.0.mp3?v=4bfd10b573", "s.rk_fawn.1": "reborn/build/vo/s.rk_fawn.1.mp3?v=b96dbbfd5b", "s.rk_fawn.2": "reborn/build/vo/s.rk_fawn.2.mp3?v=36133508e8", "s.rk_fight.0": "reborn/build/vo/s.rk_fight.0.mp3?v=38fbb5fd30", "s.rk_fight.1": "reborn/build/vo/s.rk_fight.1.mp3?v=201c47532c", "s.rk_fight.2": "reborn/build/vo/s.rk_fight.2.mp3?v=c6ab12358e", "s.rk_fight.3": "reborn/build/vo/s.rk_fight.3.mp3?v=005144e99f", "s.rk_flight.0": "reborn/build/vo/s.rk_flight.0.mp3?v=ddf028eeb9", "s.rk_flight.1": "reborn/build/vo/s.rk_flight.1.mp3?v=576c540278", "s.rk_flight.2": "reborn/build/vo/s.rk_flight.2.mp3?v=dea9261f70", "s.rk_freeze.0": "reborn/build/vo/s.rk_freeze.0.mp3?v=f4f85f4759", "s.rk_freeze.1": "reborn/build/vo/s.rk_freeze.1.mp3?v=0d03dc96f5", "s.rk_freeze.2": "reborn/build/vo/s.rk_freeze.2.mp3?v=686968f2d3", "s.rk_freeze.3": "reborn/build/vo/s.rk_freeze.3.mp3?v=0d68bac876", "s.rk_freeze.4": "reborn/build/vo/s.rk_freeze.4.mp3?v=0a327f510a", "s.rk_lenders.0": "reborn/build/vo/s.rk_lenders.0.mp3?v=946e6317c9", "s.rk_lenders.1": "reborn/build/vo/s.rk_lenders.1.mp3?v=369d15c984", "s.rk_lenders.2": "reborn/build/vo/s.rk_lenders.2.mp3?v=b78768133d", "s.rk_lenders.q": "reborn/build/vo/s.rk_lenders.q.mp3?v=d1b30fc54c", "s.stay.e0": "reborn/build/vo/s.stay.e0.mp3?v=dd0f889adc", "s.stay.e1": "reborn/build/vo/s.stay.e1.mp3?v=c7016aef01", "s.straight.e0": "reborn/build/vo/s.straight.e0.mp3?v=e352ba22ca", "s.straight.e1": "reborn/build/vo/s.straight.e1.mp3?v=beedc32084", "s.tyrant.e0": "reborn/build/vo/s.tyrant.e0.mp3?v=e058025ed9", "s.vengeful.e0": "reborn/build/vo/s.vengeful.e0.mp3?v=b623fbf03b"};
+
+/* ---------- art ---------- */
+const imgCache={};
+function preload(key){ if(key && IMG[key] && !imgCache[key]){ const i=new Image(); i.src=IMG[key]; imgCache[key]=i; } }
+function preloadNext(id){ const n=STORY[id]; if(n && n.choices) n.choices.forEach(c=>{ const d=SCENES[c.to]; if(d) preload(d.art); }); }
+let layerTop=document.getElementById("artA"), layerBot=document.getElementById("artB"), curArt=null;
+function showArt(key){
+  if(!key || key===curArt) return; curArt=key; preload(key);
+  [layerTop,layerBot]=[layerBot,layerTop];
+  layerTop.style.backgroundImage=`url(${IMG[key]})`;
+  layerTop.classList.remove("live"); void layerTop.offsetWidth; layerTop.classList.add("show","live");
+  layerBot.classList.remove("show");
+}
+const linesEl=document.getElementById("lines"), labelEl=document.getElementById("scenelabel"), gradeEl=document.getElementById("grade");
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function clearLines(){linesEl.innerHTML="";}
+function setLabel(t){ labelEl.classList.remove("in"); if(!t) return; setTimeout(()=>{labelEl.textContent=t; labelEl.classList.add("in");},250); }
+let skip=false, typing=false, curVO=null, runToken=0;
+
+/* ---------- narration: typing paced to the spoken clip ---------- */
+function stopVO(){ if(curVO){ try{curVO.pause();}catch(e){} curVO=null; MUSIC.duck(false);} }
+function playVO(id){
+  stopVO(); if(!id || !VO[id] || !MUSIC.isOn()) return null;
+  try{ const a=new Audio(VO[id]); a.volume=1.0; curVO=a; MUSIC.duck(true);
+    a.onended=()=>{ if(curVO===a){ curVO=null; MUSIC.duck(false);} };
+    a.play().catch(()=>{ MUSIC.duck(false); }); return a; }catch(e){ MUSIC.duck(false); return null; }
+}
+function typeLine(obj, q){
+  const text=obj.t, tok=runToken;
+  return new Promise(res=>{
+    const prev=linesEl.querySelector(".cursor"); if(prev) prev.classList.remove("cursor");
+    const d=document.createElement("div"); d.className="ln"+(q?" q":"")+(obj.cls?" "+obj.cls:"")+" cursor";
+    linesEl.appendChild(d); void d.offsetWidth; d.classList.add("in");
+    skip=false; typing=true;
+    let perChar=null; const a=playVO(obj.vo);
+    if(a){ const setPace=()=>{ const dur=a.duration; if(dur&&isFinite(dur)) perChar=Math.max(24,(dur*1000*0.9)/text.length); };
+      if(a.readyState>=1) setPace(); else a.addEventListener("loadedmetadata",setPace,{once:true}); }
+    const done=()=>{ typing=false; res(); };
+    if(reduce){ d.textContent=text; return done(); }
+    let i=0;
+    (function step(){
+      if(tok!==runToken){ return done(); }
+      if(skip){ d.textContent=text; skip=false; return done(); }
+      d.textContent=text.slice(0,++i);
+      if(i>=text.length) return done();
+      if(perChar){ return setTimeout(step, perChar); }
+      const c=text[i-1]; let dl=46;
+      if(c===" ") dl=30; if(",;:".includes(c)) dl=300; if("\u2014".includes(c)) dl=260;
+      if(".!?\u201d".includes(c)) dl=520;
+      setTimeout(step, dl);
+    })();
+  });
+}
+async function playBeats(beats, q){
+  const tok=runToken;
+  for(const b of beats){
+    clearLines(); await pause(500); if(tok!==runToken) return false;
+    for(const ln of b){ await typeLine(ln,q); if(tok!==runToken) return false; await pause(800); if(tok!==runToken) return false; }
+    await pause(300);
+  }
+  const cur=linesEl.querySelector(".cursor"); if(cur) cur.classList.remove("cursor");
+  return tok===runToken;
+}
+function tapSkip(){ if(typing){ skip=true; stopVO(); } }
+document.getElementById("stage").addEventListener("click",tapSkip);
+document.getElementById("caption").addEventListener("click",tapSkip);
+// the v1 life clock may run out mid-scene: stop the scene so the veil owns the screen
+setInterval(()=>{ if(timeUp && document.body.classList.contains("cine") && (typing||curVO||phase==="fork")){ runToken++; stopVO(); typing=false; phase="veil"; } }, 300);
+
+/* ---------- switching between the cinematic layer and v1's screens ---------- */
+const forkEl=document.getElementById("fork"), qwrap=document.getElementById("qwrap"), qEl=document.getElementById("qtext"), bubWrap=document.getElementById("bubbles");
+let phase="", seenIntro=false;
+function refreshMeta(){ document.getElementById("meta").textContent=`LIFE ${STATE.lives||1} \u00b7 WEB ${String(foundCount()).padStart(2,"0")}/${TOTAL}`; }
+function resetCinema(){ runToken++; stopVO(); typing=false; forkEl.classList.remove("on"); qwrap.classList.remove("in"); bubWrap.innerHTML="";
+  document.getElementById("caption").style.opacity=1; gradeEl.classList.remove("inward"); clearLines(); setLabel(""); }
+function cinema(){ resetCinema(); document.body.classList.add("cine"); gradeEl.classList.remove("panel"); refreshMeta(); window.scrollTo(0,0); }
+function panel(art, mood){ resetCinema(); document.body.classList.remove("cine"); gradeEl.classList.add("panel"); showArt(art); MUSIC.scene(mood); }
+document.getElementById("hud").addEventListener("click",ev=>{ ev.stopPropagation(); go("web"); });
+
+/* ---------- v1's own screens: same functions, same text, shown as panels over the painting ---------- */
+const V1 = { renderTitle, renderLeaf, renderWeb, renderStageCompare, renderCrown, renderMeet };
+let homeTold=false, skipHome=false;
+const skipBtn=document.getElementById("skip");
+skipBtn.addEventListener("click",ev=>{ ev.stopPropagation(); skipHome=true; runToken++; stopVO(); typing=false; });
+async function tellHome(){                       // the legend, narrated over the paintings, then the invitation
+  cinema(); onFork=false; hideVeil(); phase="home"; skipHome=false; skipBtn.classList.add("on");
+  const tok=runToken;
+  for(const b of HOME){ showArt(b.art); MUSIC.scene(b.mood);
+    if(!await playBeats([b.lines])) break; await pause(500); if(tok!==runToken) break; }
+  skipBtn.classList.remove("on");
+  seenIntro=true;
+  return tok===runToken || skipHome;             // false: the player went somewhere else meanwhile
+}
+renderTitle = async function(){
+  if(!homeTold){ homeTold=true; if(!await tellHome()) return; }
+  panel(...SCREENS.title); V1.renderTitle();
+  const row=[...document.querySelectorAll("#app .center")].find(e=>e.textContent.includes("Step into the sand"));
+  if(row){ const b=document.createElement("span"); b.className="cta ghost"; b.textContent="\u25b6 Hear the story";
+    b.onclick=()=>{ homeTold=false; renderTitle(); }; row.appendChild(b); }
+};
+renderStageCompare = function(s){ panel(...SCREENS.stage); V1.renderStageCompare(s); };
+renderMeet         = function(c){ panel(...SCREENS.meet);  V1.renderMeet(c); };
+
+/* ---------- hints: unlocked with the second crown; a golden thread leads to a hidden Kavasha ---------- */
+const REACH={};                                   // node -> set of verdicts reachable from it
+(function reach(){ const memo=id=>{ if(REACH[id]) return REACH[id]; const n=STORY[id], r=new Set();
+  REACH[id]=r; if(n.type==="leaf") r.add(id); else n.choices.forEach(c=>memo(c.to).forEach(x=>r.add(x))); return r; };
+  Object.keys(STORY).forEach(memo); })();
+let HINT=null, lastHint=null;
+try{ HINT=sessionStorage.getItem("reborn_hint")||null; }catch(e){}
+function setHint(t){ HINT=t; try{ t?sessionStorage.setItem("reborn_hint",t):sessionStorage.removeItem("reborn_hint"); }catch(e){}
+  document.getElementById("thr").textContent = t ? "\u2726 following the thread" : ""; }
+setHint(HINT);
+function crownsHeld(){ const c=STATE.crowns||{}; return ["ascending","discerning","king"].filter(k=>c[k]).length; }
+function hintUnlocked(){ return crownsHeld()>=2 && foundCount()<TOTAL; }
+function threadChoice(nodeId){ if(!HINT) return -1; const n=STORY[nodeId];
+  return n.choices.findIndex(c=>c.to===HINT || (REACH[c.to] && REACH[c.to].has(HINT))); }
+function pickHidden(){                          // a hidden Kavasha; mid-scene, prefer one still reachable from here
+  let hidden=KAVASHAS.filter(k=>!STATE.found[k.id]);
+  const here=(phase==="fork"||phase==="story") && currentFork && REACH[currentFork];
+  const near=here ? hidden.filter(k=>REACH[currentFork].has(k.id)) : [];
+  if(near.length) hidden=near;
+  let pick=hidden[Math.floor(Math.random()*hidden.length)];
+  if(hidden.length>1 && lastHint) while(pick.id===lastHint) pick=hidden[Math.floor(Math.random()*hidden.length)];
+  lastHint=pick.id; return pick;
+}
+const hintBtn=document.getElementById("hintbtn"), hintSheet=document.getElementById("hintsheet"), hintOut=hintSheet.querySelector(".out");
+function updateHintBtn(){ const on=hintUnlocked() && !document.getElementById("start"); hintBtn.classList.toggle("on", on); document.body.classList.toggle("hintable", on); }
+setInterval(updateHintBtn, 600);
+function closeHint(){ hintSheet.classList.remove("on"); }
+hintSheet.addEventListener("click",ev=>{ if(ev.target===hintSheet) closeHint(); });
+hintSheet.querySelector(".x").addEventListener("click",ev=>{ ev.stopPropagation(); closeHint(); });
+hintBtn.addEventListener("click",ev=>{ ev.stopPropagation();
+  const left=TOTAL-foundCount();
+  hintSheet.querySelector(".lead").textContent=`${left===1?"One Kavasha still hides":left+" Kavashas still hide"} in the web. Want the web to show you where one waits?`;
+  hintOut.innerHTML=""; hintSheet.querySelector('[data-a="show"]').textContent="\u2726 Show me a hidden Kavasha";
+  hintSheet.classList.add("on"); });
+hintSheet.querySelector('[data-a="show"]').addEventListener("click",function(ev){ ev.stopPropagation();
+  const pick=pickHidden(), sm=STAGE_META[pick.stage];
+  const inScene=(phase==="fork"||phase==="story") && currentFork && REACH[currentFork] && REACH[currentFork].has(pick.id);
+  const fc=STORY.fork1.choices.find(c=>c.to===pick.id || (REACH[c.to] && REACH[c.to].has(pick.id)));
+  hintOut.innerHTML=`<p class="reveal">In <b style="color:${sm.color}">${sm.name}</b> waits the one who <em>${pick.ess}</em>.</p>
+    ${inScene?`<p class="note">His road runs through this very moment.</p>`:`<p class="note">The road to him begins: \u201c${fc?fc.t:""}\u201d</p>`}
+    <div><button class="hb teal" data-a="walk">${inScene?"\u2726 Follow the thread from here":"Walk with the golden thread \u2192"}</button></div>`;
+  hintOut.querySelector('[data-a="walk"]').onclick=e=>{ e.stopPropagation(); setHint(pick.id); closeHint();
+    if(inScene){                                                     // light the thread on the choices already showing
+      const ci=threadChoice(currentFork); const n=STORY[currentFork];
+      [...bubWrap.children].forEach(b=>{ if(n.choices[ci] && b.dataset.ci==ci) b.classList.add("thread"); });
+    } else startRun(); };
+  this.textContent="\u2726 Another hint";
+});
+function placeAfter(el, node){ if(el && node) el.parentNode.insertBefore(node, el.nextSibling); }
+
+/* ---------- the King's reading: what this player's own web says about ownership and discernment ---------- */
+function webReading(){
+  const order=KAVASHAS.filter(k=>STATE.found[k.id]).sort((a,b)=>STATE.found[a.id].attempt-STATE.found[b.id].attempt);
+  if(order.length<TOTAL) return null;
+  const st=k=>k.stage, first=order[0], attempts=STATE.attempts||order.length, repeats=Math.max(0,attempts-TOTAL), lives=STATE.lives||1;
+  const firstOwnedPos=order.findIndex(k=>k.stage>=4)+1;
+  const doneAt=s=>Math.max(...stageNodes(s).map(k=>STATE.found[k.id].attempt));
+  const firstStage=[1,2,3,4,5].sort((a,b)=>doneAt(a)-doneAt(b))[0];
+  const half=Math.floor(order.length/2), avg=a=>a.reduce((x,k)=>x+st(k),0)/a.length;
+  const climb=avg(order.slice(half))-avg(order.slice(0,half));
+  const FIRST={
+    1:`Your first life handed its worth away \u2014 to agreement, or to a vengeance that kept them at the centre. Many begin here: the first instinct under insult is to accept the verdict or to answer it with the same weapon. Your web began on the floor, which means every height after it was climbed, not given.`,
+    2:`Your first life reacted \u2014 a curse flung, or a peace performed. Your instinct meets a wound with a stance. Seeing the stance as a stance, and not as strength, is where your discernment began.`,
+    3:`Your first life borrowed its worth \u2014 a seat, a crowd, a mercy that needed to be seen. Your instinct reaches for belonging. Leased worth feels like safety until it is called back; your web shows you learned to tell the difference.`,
+    4:`Your first life turned inward and found the Waters. Your instinct, when cast out, already knows the way to the river. The practice for you is to keep choosing it when the stakes are higher than a game.`,
+    5:`Your first life tried to carry the water to others. Your instinct is to free more than yourself. Your web's quiet lesson: you cannot conquer the water for another \u2014 you can only reach it, and leave the door open.`};
+  const OWN = firstOwnedPos<=3
+    ? `Ownership came early \u2014 by your ${["","first","second","third"][firstOwnedPos]} life you had turned inward. You find the source quickly; the rest of your web was learning why the other roads exist.`
+    : firstOwnedPos<=10
+    ? `Ownership arrived in your ${firstOwnedPos}th life. You looked at several of the borrowed and handed-away roads first \u2014 enough to know what you were turning away from.`
+    : `You walked ${firstOwnedPos-1} lives before you first turned inward. You know the floors and the leases from inside \u2014 which is exactly what lets you recognise them in a real day, when they arrive dressed as reason.`;
+  const DISC={1:`the floor \u2014 the roads where worth is handed away`,2:`the false heights \u2014 reactions that look like strength`,3:`the borrowed heights \u2014 worth on loan`,
+    4:`owned worth, walked alone`,5:`owned worth, turned outward for others`}[firstStage];
+  const REP = repeats===0 ? `You never walked the same life twice \u2014 every walk found someone new. That is rare: you sought difference on purpose.`
+    : repeats<=10 ? `You re-walked a known road ${repeats} time${repeats>1?"s":""} across ${attempts} walks. You mostly moved toward what you had not yet seen \u2014 a deliberate eye.`
+    : repeats<=30 ? `You re-walked known roads ${repeats} times across ${attempts} walks. Habit pulled you back to familiar answers \u2014 as it does for all of us \u2014 and you kept stepping out of it.`
+    : `You re-walked known roads ${repeats} times across ${attempts} walks. Your favourite answers kept calling you back \u2014 that is honest, it is how a life is lived \u2014 and still you found every one. Discernment, for you, is patience.`;
+  const TIME = lives<=1 ? `Time never ran out on you \u2014 you chose before the web could close.`
+    : `Time ran out on you ${lives-1} time${lives>2?"s":""}, and each time you came back. The web rewards the one who returns.`;
+  const CLIMB = climb>0.6 ? `Your web climbs: your early lives sat lower, your later ones higher. You practised your way upward.`
+    : climb<-0.6 ? `Your web descends: you found the heights first, then went down to understand the floors. You studied the shadow after seeing the light.`
+    : `Your web is level: you moved between the heights and the floors throughout, testing one against the other.`;
+  const dots=order.map(k=>`<i title="${k.nm}" style="background:${STAGE_META[k.stage].color}"></i>`).join("");
+  const d=document.createElement("div"); d.className="block reading";
+  d.innerHTML=`<h4>\u2726 WHAT YOUR WEB SAYS</h4>
+    <p class="note">Twenty-two lives, in the order you found them:</p><div class="seq">${dots}</div>
+    <p><span class="k">YOUR FIRST INSTINCT</span>${FIRST[first.stage]}</p>
+    <p><span class="k">OWNERSHIP</span>${OWN}</p>
+    <p><span class="k">DISCERNMENT</span>The first height you could see whole was ${DISC}. ${REP}</p>
+    <p><span class="k">HOW YOU CLIMBED</span>${CLIMB} ${TIME}</p>
+    <p class="note">A mirror, not a verdict. Walk again with this in mind \u2014 choose the way you would in a real day, and watch which Kavasha you become. Discernment and ownership are practised, not owned once.</p>
+    <div class="center"><span class="cta teal" onclick="startRun()">Walk again, awake \u2192</span></div>`;
+  return d;
+}
+renderWeb = function(){ panel(...SCREENS.web); V1.renderWeb();
+  const crownRow=[...document.querySelectorAll("#app .center")].find(e=>e.querySelector("span[onclick]") || e.textContent.includes("KAVASHA"));
+  const anchor=crownRow||document.querySelector("#app .legend");
+  const r=webReading(); if(r) placeAfter(anchor, r);
+};
+renderCrown = function(t){ panel(...SCREENS.crown); V1.renderCrown(t);
+  if(t==="king"){ const r=webReading(); const narr=document.querySelector("#app p.narr"); if(r) placeAfter(narr, r); } };
+
+/* ---------- the fork: v1's screen state, Reborn's cinematic scene ---------- */
+renderFork = async function(id){
+  const n=STORY[id], sc=SCENES[id];
+  lastKind="story"; lastView=id; onFork=true; currentFork=id; audioForScreen(); updateVeil();   // as v1's renderFork
+  cinema(); const tok=runToken;
+  phase="story"; preloadNext(id); showArt(sc.art); MUSIC.scene(sc.mood); setLabel(n.scene);
+  if(!await playBeats(sc.beats,false)) return;
+  await pause(500); if(tok!==runToken) return;
+  phase="fork"; document.getElementById("caption").style.opacity=0; gradeEl.classList.add("inward"); forkEl.classList.add("on");
+  if(sc.q){ qEl.textContent=sc.q.t; qwrap.style.display=""; setTimeout(()=>qwrap.classList.add("in"),120); playVO(sc.q.vo); }
+  else qwrap.style.display="none";
+  const order = n.choices.map((c,i)=>i); const shown = n.choices.length>1 ? shuffle(order) : order;   // v1 shuffles too
+  const thread = n.choices.length>1 ? threadChoice(id) : -1;
+  shown.forEach((ci,idx)=>{ const c=n.choices[ci];
+    const b=document.createElement("div"); b.className="bub "+sc.glow[ci]+(ci===thread?" thread":""); b.dataset.ci=ci;
+    b.textContent = c.silent ? c.t : "\u201c"+c.t+"\u201d";
+    bubWrap.appendChild(b);
+    setTimeout(()=>{ if(tok===runToken) b.classList.add("rise"); }, (sc.q?1400:500) + idx*560);
+    b.addEventListener("click",async ev=>{ ev.stopPropagation();
+      if(phase!=="fork" || tok!==runToken || timeUp) return; phase="chosen";
+      [...bubWrap.children].forEach(x=>{ if(x!==b){x.classList.remove("rise"); x.classList.add("gone");} });
+      b.classList.remove("rise"); b.classList.add("chosen"); qwrap.classList.remove("in"); stopVO();
+      await pause(1050); if(tok!==runToken) return;
+      if(!c.silent) trail.push(c.t); go(c.to);                                                       // as v1's renderFork
+    });
+  });
+  maybeSpider(0.22);
+};
+
+/* ---------- the verdict: narrated ending, then v1's own result screen (which records the path) ---------- */
+renderLeaf = async function(id){
+  const sc=SCENES[id]; onFork=false; hideVeil();
+  cinema(); const tok=runToken; phase="leaf";
+  showArt(sc.art); MUSIC.scene(sc.mood); setLabel(kmeta(id).nm);
+  const ok = await playBeats(sc.beats,true);
+  if(tok!==runToken && !ok) return;
+  await pause(700); if(tok!==runToken) return;
+  const wasThread = HINT===id, threadMissed = HINT && HINT!==id;
+  panel(sc.art, sc.mood); V1.renderLeaf(id); refreshMeta();
+  const strand=[...document.querySelectorAll("#app > .fadein > p.center")][0];
+  if(wasThread){ setHint(null); const p=document.createElement("p"); p.className="center"; p.style.color="#f3cf72";
+    p.textContent="\u2726 The golden thread led you here \u2726"; placeAfter(strand, p); }
+  else if(threadMissed && STATE.found[HINT]){ setHint(null); }
+};
+
+/* ---------- embers ---------- */
+const cv=document.getElementById("embers"), cx=cv.getContext("2d"); let W,H,parts=[];
+function sz(){W=cv.width=innerWidth*devicePixelRatio; H=cv.height=innerHeight*devicePixelRatio;}
+function mkP(){return{x:Math.random()*W, y:H+Math.random()*40*devicePixelRatio, r:(.6+Math.random()*1.9)*devicePixelRatio,
+  s:(.3+Math.random()*.9)*devicePixelRatio, d:(Math.random()-.5)*.4*devicePixelRatio, a:.15+Math.random()*.55, h:18+Math.random()*26};}
+function loop(){
+  cx.clearRect(0,0,W,H);
+  if(parts.length<70 && Math.random()<.5) parts.push(mkP());
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i]; p.y-=p.s; p.x+=p.d+Math.sin(p.y*.01)*.3; p.a-=.0016;
+    if(p.y<-10||p.a<=0){parts.splice(i,1);continue;}
+    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fillStyle=`hsla(${p.h},90%,60%,${p.a})`;
+    cx.shadowBlur=8*devicePixelRatio; cx.shadowColor=`hsla(${p.h},90%,55%,${p.a})`; cx.fill();}
+  requestAnimationFrame(loop);
+}
+if(!reduce){ sz(); addEventListener("resize",sz); loop(); } else { cv.style.display="none"; }
+
+/* ---------- music: scene loops, crossfaded; one switch for score + voice + v1's bells ---------- */
+const MUSIC=(function(){
+  const TARGET={lament:.55,suspense:.45,fury:.6,veil:.45,river:.55};
+  const el={}, on={v:true}; let cur=null, ducked=false, ready=false;
+  function fade(a,to,ms,cb){ if(!a) return; const from=a.volume, t0=performance.now();
+    (function st(now){ const k=Math.min(1,(now-t0)/ms); a.volume=Math.max(0,Math.min(1,from+(to-from)*k));
+      if(k<1) requestAnimationFrame(st); else if(cb) cb(); })(t0); }
+  function level(m){ return (on.v? TARGET[m]:0) * (ducked?0.35:1); }
+  return {
+    init(){ if(ready) return; ready=true; for(const m in MUS){ const a=new Audio(MUS[m]); a.loop=true; a.volume=0; a.preload="auto"; el[m]=a; } },
+    scene(m){ if(!ready || !el[m]) return; const prev=cur; cur=m; const a=el[m];
+      a.play().catch(()=>{}); fade(a, level(m), 1300);
+      if(prev&&prev!==m){ const p=el[prev]; fade(p,0,1300,()=>{try{p.pause();}catch(e){}}); } },
+    duck(on_){ ducked=on_; if(cur) fade(el[cur], level(cur), 350); },
+    toggle(){ on.v=!on.v; soundOn=on.v; if(cur) fade(el[cur], level(cur), 300); if(!on.v) stopVO(); return on.v; },
+    isOn(){ return on.v; }
+  };
+})();
+document.getElementById("sound").addEventListener("click",ev=>{ev.stopPropagation();
+  const on=MUSIC.toggle(); ev.currentTarget.innerHTML=on?"\u266a":"\u2715"; ev.currentTarget.style.opacity=on?"":"1";});
+
+/* ---------- start gate (one tap unlocks audio on phones), then v1 boots ---------- */
+const startEl=document.getElementById("start");
+preload("cast");
+function begin(){
+  startEl.classList.add("hide"); setTimeout(()=>startEl.remove(),1100);
+  MUSIC.init(); getCtx(); soundOn=true;          // v1's ghanti/conch ring through the same switch
+  boot();                                        // v1's own router: title, or the shared-web page
+}
+startEl.addEventListener("click",begin,{once:true});
+</script></body></html>
