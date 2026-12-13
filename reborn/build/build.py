@@ -72,6 +72,21 @@ PRESENT = {
 # v1's own screens (title, web, stage faces, crowns, meet/checkout): painting + mood behind them
 SCREENS = {"title": ("cast", "lament"), "web": ("cosmos", "veil"), "stage": ("cosmos", "veil"),
            "crown": ("cosmos", "river"), "meet": ("cosmos", "veil")}
+# new paintings that each serve a group of related fork moments (assets/ART_PROMPTS.md). A group only takes
+# effect once its painting exists in assets/source-art/<key>.jpg; until then the scenes keep the art above.
+ART_GROUPS = {
+  "victory":   ["f_win", "b_vengeful", "b_tyrant"],
+  "march":     ["b_strike", "f_unite", "b_coll"],
+  "lenders":   ["rk_lenders"],
+  "following": ["b_hunters", "f_awe"],
+  "worship":   ["f_return"],
+  "staffs":    ["b_fight", "rk_fight"],
+  "recognition": ["b_flight", "rk_flight"],
+  "crack":     ["b_bypass", "rk_bypass"],
+  "theboy":    ["b_fawn", "rk_freeze", "rk_fawn"],
+  "forbidden": ["f_source"],
+  "refusal":   ["f_resist"],
+}
 DEFAULT_FORK, DEFAULT_LEAF = ("exile","suspense"), ("cosmos","river")
 GLOW = {"fury":"b-em", "veil":"b-veil", "river":"b-ri", "lament":"b-la", "suspense":"b-la"}
 
@@ -108,6 +123,8 @@ def beats(items, max_lines=3, max_chars=250):
 SCENES = {}
 for nid, n in STORY.items():
     art, mood = PRESENT.get(nid, DEFAULT_FORK if n["type"] == "fork" else DEFAULT_LEAF)
+    for key, nodes in ART_GROUPS.items():   # one new painting can serve several related moments
+        if nid in nodes and key in imgs: art = key
     if nid in imgs: art = nid          # a painting named after the node (assets/source-art/<node>.jpg) wins automatically
     sc = script[nid]
     if n["type"] == "fork":

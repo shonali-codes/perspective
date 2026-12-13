@@ -1,56 +1,37 @@
-# Kavasha Reborn — paintings for each fork moment
+# Kavasha Reborn: 11 paintings for the fork moments
 
-Every fork in the game is a different moment, but today many share a painting
-(`throne` covers 7 scenes, `river` 8, `free` 6, `rage` 5). One painting per
-moment makes each fork land. Generate them in the same style as the existing art, then:
+The game has 27 fork moments. Six already have their own painting. The other 21 fall into **11 settings**,
+so **11 new paintings** give every moment a fitting image, because one painting serves related moments.
 
-1. Save each as `reborn/assets/source-art/<node>.jpg`, using the **node name** in bold below
-   (e.g. `b_strike.jpg`). Portrait 9:16, around 1100×2000.
-2. `cd reborn/build && python3 encode_art.py && python3 build.py`
+How to use this:
+1. In Google Flow, paste the **style line** below, then one prompt. Flow gives up to 4 variations; keep the best.
+2. Save each one with the **file name** shown (e.g. `victory.jpg`). Portrait 9:16, about 1100×2000.
+3. Send them to Claude as files (a zip is easiest). Each painting drops into all of its moments automatically.
+   You can send them in any order and a few at a time; scenes without their new painting keep the current one.
 
-A painting named after its node replaces the shared one automatically. No code edits are needed.
-
-**Style line for every prompt** (paste before each):
+**Style line (paste before every prompt):**
 > Indian graphic-novel illustration, ink outlines with painterly colour, warm desert palette of ember red,
-> ochre and gold with deep maroon shadows, cinematic lighting, vertical 9:16, no text, ancient Vedic India
-> (Sarasvatī river era), the protagonist Kavaṣa is a lean young outcast with dark unruly hair in a torn
-> ochre dhoti (older and bearded in later-life scenes).
+> ochre and gold with deep maroon shadows, cinematic lighting, vertical 9:16 portrait, no text or lettering,
+> ancient Vedic India on the Sarasvatī river. The hero, Kavaṣa, is a lean outcast with dark unruly hair in a torn
+> ochre dhoti; the seers are grey-bearded Vedic sages in saffron with staffs and brass vessels around a brick fire altar.
 
-## Highest value (these currently share a painting with 3–8 other scenes)
+| # | file | used for (moments) | prompt |
+|---|---|---|---|
+| 1 | **victory.jpg** | The Seat Is Yours · The Wheel · Won By Force | Night at the seers' fire altar, now taken: the seers who once cast Kavaṣa out kneel in the sand, heads bowed. A grown, hardened Kavaṣa stands over them in a warlord's red shawl, firelight on his face, his armed followers behind him with torches; one of his own men in the shadows watches his back with narrowed, calculating eyes. Triumph that already feels like a trap. |
+| 2 | **march.jpg** | The Return in Force · The Gathering · The Long Road | A great column of cast-out men crossing the desert at dusk behind Kavaṣa: ragged outcasts, some with spears and banners, dust rising, a blood-red sky. Faces lit with hope for the first time. In the rear of the column, two men whisper aside with a stranger in sage's robes. |
+| 3 | **lenders.jpg** | The Lenders | Kavaṣa stands empty-handed in the desert, encircled by the armed allies who once marched for him, their spears now turned toward him. Behind him, far off, a thin silver line of the river not yet reached. Tense, still, the moment before the blow. |
+| 4 | **following.jpg** | The Dying Hunters · The Sages Come | The Sarasvatī river has broken her course and follows Kavaṣa into the desert, green grass rising wherever the water touches the sand; he walks barefoot along it, calm. In the background, the seers who came hunting him stand at the edge of the dry sand, some collapsed with thirst, others staring in awe at the river that follows him and not them. |
+| 5 | **worship.jpg** | The Search That Never Ends | Inside a lamp-lit hall, outcasts and Brahmins sit together for the first time, worshipping a carved image of Kavaṣa with flowers and diyas. Through the open doorway, far out on moonlit dunes, a lone hooded figure walks away, unnoticed. |
+| 6 | **staffs.jpg** | The Raised Staffs · The Last Breath, Turned | At the fire altar, the seers raise their wooden staffs over Kavaṣa, who kneels in the sand, chin lifted. Embers fly. His mouth is open, but his eyes are not on them: they are turned up and inward, toward a faint golden light only he can see, as if a curse is turning into a hymn. |
+| 7 | **recognition.jpg** | The Recognition · The Name, Spoken | A crowded village gathering at dusk with lanterns and stalls. Kavaṣa, older, in a borrowed shawl that half hides his face, stands with one hand on his chest. Across the crowd an old grey-bearded seer from the past narrows his eyes at him. Some faces turn toward Kavaṣa, beginning to recoil. |
+| 8 | **crack.jpg** | The Crack · The Wound, Felt | An older Kavaṣa seated cross-legged in serene meditation under a banyan tree at dusk. His face is calm, but a thin crack of red light opens across his chest, and a single tear runs down his cheek: the buried wound surfacing through the performed peace. |
+| 9 | **theboy.jpg** | The Price of the Seat · The Boy · The Seat, Renounced | At the edge of the seers' fire circle, a newly cast-out boy in rags, a cloth bundle on a stick, looks up pleadingly. Kavaṣa, now older and seated just inside the circle in a servant's cloth, must decide; the seers watch him. Kavaṣa's face is caught between the seat and the boy. |
+| 10 | **forbidden.jpg** | The Thirst | Kavaṣa turns his back on the seers' fire and faces the forbidden Sarasvatī at sunset: lips cracked with thirst, standing at the water's edge, not drinking. The river glitters, indifferent to who is allowed near it. |
+| 11 | **refusal.jpg** | The Refusal | Close portrait of the young Kavaṣa at the fire's edge, jaw set, eyes burning with defiance and tears; behind him the seers' turned backs blurred in firelight. The moment a refusal rises before he can name it. |
 
-| node | moment | prompt |
-|---|---|---|
-| **b_strike** | THE RETURN IN FORCE | Years later, Kavaṣa, now a hardened leader, rides at the head of a storm of warriors across the desert toward the seers' fire circle; dust and torches, banners against a blood-red sky. |
-| **f_win** | THE SEAT IS YOURS | The seers who cast him out kneel in the sand before the sacred fire; Kavaṣa stands over them, the fire now his, his shadow falling across their bowed heads. |
-| **b_vengeful** | THE WHEEL | Kavaṣa on a throne beside the fire, turning away a ragged maid's son at the circle's edge; behind him his own men watch his seat with narrowed, calculating eyes. |
-| **b_merciful** | THE TEST YOU DID NOT CHOOSE | Kavaṣa, stripped of his crown, set back in the open desert as a stronger clan's banners fill the horizon; he reaches inward for calm and it is visibly cracking, like dry earth. |
-| **b_tyrant** | WON BY FORCE | A clan of cast-out men stands triumphant over kneeling seers; torches, raised fists, an echo of the cruelty they once suffered; in the crowd, ambitious faces already counting the seat. |
-| **f_unite** | THE GATHERING | In a vast desert at dusk, dozens of thirsting cast-out men rise to their feet as Kavaṣa walks toward them; for the first time he is not alone. |
-| **b_coll** | THE LONG ROAD | A long column of Kavashas and allied spearmen crossing dunes; at the rear, two of his own men whisper with a seer's messenger, coins changing hands. |
-| **rk_lenders** | THE LENDERS | The allied clans who lent him spears turn on Kavaṣa, weapons raised; he stands empty-handed between them and the distant glint of the river not yet reached. |
-| **b_hunters** | THE DYING HUNTERS | The Sarasvatī follows Kavaṣa into the desert, green rising at his feet; far behind, the seers who came hunting him collapse in the dry sand with no water following them. |
-| **f_return** | THE SEARCH THAT NEVER ENDS | Inside a lamp-lit hall, Kavashas and Brahmins sit together worshipping an image of the one they could neither keep nor kill; outside, a hooded figure walks away into the dunes. |
-| **f_awe** | THE SAGES COME | The seers approach in awe across sand turned green, the river curving around the kneeling Kavaṣa; they come not to cast him out but to bow. |
+The six fork moments that already have their own painting (no new image needed):
+The Verdict (`cast`), The Lowered Eyes (`begged`), The Years After (`resigned`), The Test You Did Not Choose
+(`throne`), The Rubble (`fallen`), The Vision (`river`).
 
-## The roads not yet painted on their own
-
-| node | moment | prompt |
-|---|---|---|
-| **f_resist** | THE REFUSAL | Close on the young Kavaṣa's face at the fire's edge, jaw set, eyes burning; the refusal rising in him before he can name it; the seers' backs blurred behind. |
-| **b_fight** | THE RAISED STAFFS | Kavaṣa shouting truth into the seers' faces as they raise their wooden staffs over him; fire light, flying embers, his eyes locked on theirs. |
-| **b_flight** | THE RECOGNITION | Years later, at a crowded village gathering, Kavaṣa in a borrowed shawl; across the crowd an old face from the seers' circle narrows his eyes, almost remembering. |
-| **f_source** | THE THIRST | Kavaṣa turns away from the seers toward the forbidden river; his mouth dry, the water moving indifferently in the low sun. |
-| **b_straight** | THE VISION | Kavaṣa kneeling alone in agony of thirst, eyes closed, the hymn to the Waters (Apām Napāt) rising in him as golden light; the Sarasvatī bursting her banks and rushing toward him. |
-| **b_bypass** | THE CRACK | An older Kavaṣa seated in serene meditation; behind the calm face, a thin crack of red light opens across his chest — the buried wound surfacing. |
-| **f_accept** | THE LOWERED EYES | Kavaṣa lowering his gaze at the edge of the circle; the sages not looking at him; the verdict settling on his shoulders like falling dust. |
-| **b_fawn** | THE PRICE OF THE SEAT | Kavaṣa, now a servant seated just inside the circle, is ordered to turn away a begging outcast boy; the seers watch to see what he will do. |
-| **b_freeze** | THE YEARS AFTER | An aged, resigned Kavaṣa at the edge of the seers' circle; a newly cast-out boy looks up at him and asks why he never fought. |
-| **b_humbled** | THE RUBBLE | Defeated, nameless, Kavaṣa crawls back into the same desert; broken spears and ash of his lost army behind him. |
-| **rk_freeze** | THE BOY | An old Kavaṣa rising too late to stand between the circle and the boy; the boy already being driven out into the dunes. |
-| **rk_fawn** | THE SEAT, RENOUNCED | Kavaṣa cast out a second time, standing in the sand he once crawled from, lighter now, the empty seat behind him. |
-| **rk_fight** | THE LAST BREATH, TURNED | Under the raised staffs, Kavaṣa's face turning away from the seers toward an inner light; the curse dissolving into a hymn. |
-| **rk_flight** | THE NAME, SPOKEN | Kavaṣa standing in the gathering, hand on his chest, speaking his mother's name aloud; the crowd recoiling from him. |
-| **rk_bypass** | THE WOUND, FELT | Kavaṣa no longer serene, weeping openly, the old wound felt at last; around him the first threads of light beginning to rise. |
-
-The verdict endings (22) currently reuse the fork paintings. They can also get their own: name the file after
-the verdict id (e.g. `hunters.jpg`, `coll_home.jpg`; the ids are in `build/story.json`).
+Optional, later: any single moment or any of the 22 verdict endings can still get its own painting by naming
+the file after it (e.g. `b_strike.jpg`, `hunters.jpg`; ids are in `build/story.json`). A node-named file wins over its group.
