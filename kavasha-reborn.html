@@ -209,7 +209,7 @@ body:not(.cine) .hud{display:none}
 #qwrap .role{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.2em;color:var(--river);opacity:.85;margin-bottom:.7em}
 #qtext{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(20px,5.4vw,30px);color:var(--bone);text-shadow:0 2px 20px #000,0 0 3px #000}
 #bubbles{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,20px);width:100%;max-width:560px;pointer-events:auto;
-  max-height:62vh;overflow-y:auto;padding:4px 0 6px}
+  max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);overflow-y:auto;padding:4px 0 6px}
 .bub{position:relative;width:min(88%,470px);padding:16px 22px;border-radius:40px/44px;cursor:pointer;font-family:"Cormorant Garamond",serif;font-style:italic;
   font-size:clamp(16px,4.2vw,21px);line-height:1.34;text-align:center;color:var(--bone);flex:none;
   background:radial-gradient(130% 160% at 50% 18%, rgba(40,26,16,.62), rgba(14,9,6,.52));border:1px solid rgba(232,184,99,.28);
@@ -275,6 +275,25 @@ body.cine #panel{display:none}
   font-family:"Cinzel",serif;font-size:13px;letter-spacing:.1em;color:var(--ink);background:rgba(11,7,5,.55);border:1px solid rgba(232,184,99,.4);
   border-radius:999px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(3px)}
 body.cine #skip.on{display:block}
+/* hint: a corner button, opened only by the player */
+#hintbtn{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:33;display:none;
+  font-family:"Cinzel",serif;font-size:12px;letter-spacing:.12em;color:#f3cf72;background:rgba(11,7,5,.6);border:1px solid rgba(243,207,114,.55);
+  border-radius:999px;padding:9px 15px;cursor:pointer;backdrop-filter:blur(3px);box-shadow:0 0 18px -6px rgba(243,207,114,.7)}
+#hintbtn.on{display:block}
+body.hintable #fork{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+#hintsheet{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(5,3,2,.6);backdrop-filter:blur(3px)}
+#hintsheet.on{display:flex}
+#hintsheet .card{position:relative;max-width:440px;width:100%;border:1px solid rgba(243,207,114,.7);border-radius:16px;padding:22px 20px 20px;
+  background:linear-gradient(180deg,rgba(60,40,12,.95),rgba(20,10,6,.97));box-shadow:0 20px 60px rgba(0,0,0,.6);color:var(--bone);text-align:left}
+#hintsheet h4{font-family:"Cinzel",serif;font-size:14px;letter-spacing:.08em;color:#f3cf72;margin:0 0 10px}
+#hintsheet .lead,#hintsheet .note{font-family:"Cormorant Garamond",serif;font-size:17px;line-height:1.5;color:var(--mute);margin:0 0 12px}
+#hintsheet .reveal{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.5;margin:6px 0 6px}
+#hintsheet .reveal b{font-family:"Cinzel",serif;font-size:14px;letter-spacing:.06em}
+#hintsheet .x{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--mute);font-size:18px;cursor:pointer}
+#hintsheet .hb{font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.06em;border:none;border-radius:999px;padding:12px 18px;margin:8px 8px 0 0;
+  cursor:pointer;color:#1a0c07;background:linear-gradient(180deg,#f3cf72,#d9a441)}
+#hintsheet .hb.teal{background:linear-gradient(180deg,#6fd0de,#3f9fb0);color:#06201f}
 /* golden thread (hint) */
 .bub.thread{--glow:rgba(243,207,114,.95);border-color:rgba(243,207,114,.9);animation:rise .9s cubic-bezier(.2,.8,.25,1) forwards, threadglow 2.4s ease-in-out infinite}
 .bub.thread::before{content:"\002726 the thread";position:absolute;top:-1.15em;left:50%;transform:translateX(-50%);font-family:"Cinzel",serif;font-style:normal;
@@ -315,12 +334,16 @@ body.cine #skip.on{display:block}
 <div id="fork"><div id="qwrap"><div class="role">YOU ARE KAVASHA</div><div id="qtext"></div></div><div id="bubbles"></div></div>
 <div id="panel"><div class="wrap" id="app"></div></div>
 <button id="skip">SKIP &#8250;</button>
+<button id="hintbtn" aria-label="hint">&#10022; HINT</button>
+<div id="hintsheet"><div class="card"><button class="x" aria-label="close">&#10005;</button>
+  <h4>&#10022; A HINT FROM THE WEB</h4><p class="lead"></p><div class="out"></div>
+  <button class="hb" data-a="show">&#10022; Show me a hidden Kavasha</button></div></div>
 <audio id="aud-shloka" loop></audio>
 <div id="start">
   <h1>KAVASHA</h1>
   <div class="sb">The thirst that would not die</div>
   <div class="go">&#9654;&ensp;TAP TO BEGIN</div>
-  <div class="build">build 2026-12-13 14:47 UTC</div>
+  <div class="build">build 2026-12-13 15:01 UTC</div>
 </div>
 
 <script>
@@ -1384,29 +1407,40 @@ function crownsHeld(){ const c=STATE.crowns||{}; return ["ascending","discerning
 function hintUnlocked(){ return crownsHeld()>=2 && foundCount()<TOTAL; }
 function threadChoice(nodeId){ if(!HINT) return -1; const n=STORY[nodeId];
   return n.choices.findIndex(c=>c.to===HINT || (REACH[c.to] && REACH[c.to].has(HINT))); }
-function hintBlock(){
-  if(!hintUnlocked()) return null;
-  const left=TOTAL-foundCount();
-  const d=document.createElement("div"); d.className="block hint";
-  d.innerHTML=`<h4>\u2726 A HINT FROM THE WEB</h4>
-    <p class="note">Two crowns are yours. ${left===1?"One Kavasha still hides":left+" Kavashas still hide"} in the web \u2014 let the web show you where one waits.</p>
-    <div class="out"></div>
-    <div style="margin-top:10px"><span class="cta" data-a="show">\u2726 Show me a hidden Kavasha</span></div>`;
-  const out=d.querySelector(".out");
-  d.querySelector('[data-a="show"]').onclick=function(){
-    const hidden=KAVASHAS.filter(k=>!STATE.found[k.id]);
-    let pick=hidden[Math.floor(Math.random()*hidden.length)];
-    if(hidden.length>1 && lastHint) while(pick.id===lastHint) pick=hidden[Math.floor(Math.random()*hidden.length)];
-    lastHint=pick.id; const sm=STAGE_META[pick.stage];
-    const fc=STORY.fork1.choices.find(c=>c.to===pick.id || (REACH[c.to] && REACH[c.to].has(pick.id)));
-    out.innerHTML=`<p class="reveal">In <b style="color:${sm.color}">${sm.name}</b> waits the one who <em>${pick.ess}</em>.</p>
-      <p class="note">The road to him begins: \u201c${fc?fc.t:""}\u201d</p>
-      <div><span class="cta teal" data-a="walk">Walk with the golden thread \u2192</span></div>`;
-    out.querySelector('[data-a="walk"]').onclick=()=>{ setHint(pick.id); startRun(); };
-    this.textContent="\u2726 Another hint";
-  };
-  return d;
+function pickHidden(){                          // a hidden Kavasha; mid-scene, prefer one still reachable from here
+  let hidden=KAVASHAS.filter(k=>!STATE.found[k.id]);
+  const here=(phase==="fork"||phase==="story") && currentFork && REACH[currentFork];
+  const near=here ? hidden.filter(k=>REACH[currentFork].has(k.id)) : [];
+  if(near.length) hidden=near;
+  let pick=hidden[Math.floor(Math.random()*hidden.length)];
+  if(hidden.length>1 && lastHint) while(pick.id===lastHint) pick=hidden[Math.floor(Math.random()*hidden.length)];
+  lastHint=pick.id; return pick;
 }
+const hintBtn=document.getElementById("hintbtn"), hintSheet=document.getElementById("hintsheet"), hintOut=hintSheet.querySelector(".out");
+function updateHintBtn(){ const on=hintUnlocked() && !document.getElementById("start"); hintBtn.classList.toggle("on", on); document.body.classList.toggle("hintable", on); }
+setInterval(updateHintBtn, 600);
+function closeHint(){ hintSheet.classList.remove("on"); }
+hintSheet.addEventListener("click",ev=>{ if(ev.target===hintSheet) closeHint(); });
+hintSheet.querySelector(".x").addEventListener("click",ev=>{ ev.stopPropagation(); closeHint(); });
+hintBtn.addEventListener("click",ev=>{ ev.stopPropagation();
+  const left=TOTAL-foundCount();
+  hintSheet.querySelector(".lead").textContent=`${left===1?"One Kavasha still hides":left+" Kavashas still hide"} in the web. Want the web to show you where one waits?`;
+  hintOut.innerHTML=""; hintSheet.querySelector('[data-a="show"]').textContent="\u2726 Show me a hidden Kavasha";
+  hintSheet.classList.add("on"); });
+hintSheet.querySelector('[data-a="show"]').addEventListener("click",function(ev){ ev.stopPropagation();
+  const pick=pickHidden(), sm=STAGE_META[pick.stage];
+  const inScene=(phase==="fork"||phase==="story") && currentFork && REACH[currentFork] && REACH[currentFork].has(pick.id);
+  const fc=STORY.fork1.choices.find(c=>c.to===pick.id || (REACH[c.to] && REACH[c.to].has(pick.id)));
+  hintOut.innerHTML=`<p class="reveal">In <b style="color:${sm.color}">${sm.name}</b> waits the one who <em>${pick.ess}</em>.</p>
+    ${inScene?`<p class="note">His road runs through this very moment.</p>`:`<p class="note">The road to him begins: \u201c${fc?fc.t:""}\u201d</p>`}
+    <div><button class="hb teal" data-a="walk">${inScene?"\u2726 Follow the thread from here":"Walk with the golden thread \u2192"}</button></div>`;
+  hintOut.querySelector('[data-a="walk"]').onclick=e=>{ e.stopPropagation(); setHint(pick.id); closeHint();
+    if(inScene){                                                     // light the thread on the choices already showing
+      const ci=threadChoice(currentFork); const n=STORY[currentFork];
+      [...bubWrap.children].forEach(b=>{ if(n.choices[ci] && b.dataset.ci==ci) b.classList.add("thread"); });
+    } else startRun(); };
+  this.textContent="\u2726 Another hint";
+});
 function placeAfter(el, node){ if(el && node) el.parentNode.insertBefore(node, el.nextSibling); }
 
 /* ---------- the King's reading: what this player's own web says about ownership and discernment ---------- */
@@ -1457,7 +1491,6 @@ renderWeb = function(){ panel(...SCREENS.web); V1.renderWeb();
   const crownRow=[...document.querySelectorAll("#app .center")].find(e=>e.querySelector("span[onclick]") || e.textContent.includes("KAVASHA"));
   const anchor=crownRow||document.querySelector("#app .legend");
   const r=webReading(); if(r) placeAfter(anchor, r);
-  const h=hintBlock(); if(h) placeAfter(r||anchor, h);
 };
 renderCrown = function(t){ panel(...SCREENS.crown); V1.renderCrown(t);
   if(t==="king"){ const r=webReading(); const narr=document.querySelector("#app p.narr"); if(r) placeAfter(narr, r); } };
@@ -1476,7 +1509,7 @@ renderFork = async function(id){
   const order = n.choices.map((c,i)=>i); const shown = n.choices.length>1 ? shuffle(order) : order;   // v1 shuffles too
   const thread = n.choices.length>1 ? threadChoice(id) : -1;
   shown.forEach((ci,idx)=>{ const c=n.choices[ci];
-    const b=document.createElement("div"); b.className="bub "+sc.glow[ci]+(ci===thread?" thread":"");
+    const b=document.createElement("div"); b.className="bub "+sc.glow[ci]+(ci===thread?" thread":""); b.dataset.ci=ci;
     b.textContent = c.silent ? c.t : "\u201c"+c.t+"\u201d";
     bubWrap.appendChild(b);
     setTimeout(()=>{ if(tok===runToken) b.classList.add("rise"); }, (sc.q?1400:500) + idx*560);
@@ -1505,7 +1538,6 @@ renderLeaf = async function(id){
   if(wasThread){ setHint(null); const p=document.createElement("p"); p.className="center"; p.style.color="#f3cf72";
     p.textContent="\u2726 The golden thread led you here \u2726"; placeAfter(strand, p); }
   else if(threadMissed && STATE.found[HINT]){ setHint(null); }
-  const h=hintBlock(); if(h) placeAfter(strand, h);
 };
 
 /* ---------- embers ---------- */
