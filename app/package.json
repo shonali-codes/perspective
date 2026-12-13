@@ -1,0 +1,24 @@
+{
+  "name": "kavasha-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kavasha - an interactive story-game (PERSPECTIVE). Android app built with Capacitor around kavasha-reborn.",
+  "scripts": {
+    "www": "python3 build_www.py",
+    "sync": "npm run www && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^9.2.0",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/tiro-devanagari-sanskrit": "^5.3.1"
+  }
+}

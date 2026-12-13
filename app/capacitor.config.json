@@ -1,0 +1,11 @@
+{
+  "appId": "com.perspective.kavasha",
+  "appName": "Kavasha",
+  "webDir": "www",
+  "backgroundColor": "#0b0705",
+  "android": { "backgroundColor": "#0b0705", "allowMixedContent": false },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1400, "backgroundColor": "#0b0705", "showSpinner": false, "androidScaleType": "CENTER_CROP" },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0b0705", "overlaysWebView": false }
+  }
+}
