@@ -326,6 +326,7 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
 #start .sb{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--ink);opacity:.85;font-size:clamp(17px,4.4vw,22px);margin-top:.2em}
 #start .go{margin-top:2.2em;font-family:"Cinzel",serif;font-size:13px;letter-spacing:.22em;color:var(--mute);animation:pulse 2.2s ease-in-out infinite}
 #start .build{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.12em;color:var(--mute);opacity:.45}
+#start .build a{color:var(--mute)}
 #start.hide{opacity:0;pointer-events:none;transition:opacity 1s ease}
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:.75}}
 @media (prefers-reduced-motion:reduce){.art.live{animation:none}.bub.rise{animation:none;opacity:1;transform:none}#embers{display:none}.ln.cursor::after{animation:none}#start .go{animation:none}}
@@ -352,7 +353,7 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
   <h1>KAVASHA</h1>
   <div class="sb">The thirst that would not die</div>
   <div class="go">&#9654;&ensp;TAP TO BEGIN</div>
-  <div class="build">build __BUILD__</div>
+  <div class="build">build __BUILD__ &middot; <a href="privacy.html" onclick="event.stopPropagation()">privacy</a></div>
 </div>
 
 <script>
