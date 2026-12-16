@@ -69,6 +69,31 @@ PRESENT = {
   "coll_vanish":("cosmos","river"), "coll_home":("free","river"), "hunters":("river","river"),
   "hunted_penitent":("fallen","lament"),
 }
+# Cinematic direction per painting: f = where Kavasha's eyes go (x, y as fractions of the picture);
+# fire = a light source that flickers; fx = living details: embers, dust, shimmer (water), glow (the divine).
+ART_FX = {
+  "cast":     {"f": [.72, .38], "fire": [.52, .63], "fx": ["embers"]},
+  "circle":   {"f": [.62, .44], "fire": [.60, .68], "fx": ["embers", "dust"]},
+  "begged":   {"f": [.48, .30], "fx": ["dust"]},       "exile": {"f": [.48, .30], "fx": ["dust"]},
+  "resigned": {"f": [.45, .56], "fx": ["dust"]},       "fallen": {"f": [.45, .62], "fx": ["dust"]},
+  "refusal":  {"f": [.70, .28], "fire": [.30, .70], "fx": ["embers"]},
+  "rage":     {"f": [.50, .27], "fx": ["embers"]},     "wrath": {"f": [.50, .27], "fx": ["embers"]},
+  "hidden":   {"f": [.50, .36], "fx": ["dust"]},       "veiled": {"f": [.50, .36], "fx": ["dust"]},
+  "throne":   {"f": [.52, .28], "fire": [.05, .32], "fx": ["dust"]},
+  "victory":  {"f": [.62, .27], "fire": [.48, .62], "fx": ["embers"]},
+  "march":    {"f": [.36, .62], "fx": ["dust"]},
+  "lenders":  {"f": [.50, .47], "fire": [.80, .42], "fx": ["dust", "embers"]},
+  "following":{"f": [.66, .46], "fx": ["shimmer", "dust"]},
+  "forbidden":{"f": [.45, .48], "fire": [.30, .32], "fx": ["shimmer"]},
+  "staffs":   {"f": [.48, .48], "fire": [.40, .73], "fx": ["embers"]},
+  "theboy":   {"f": [.76, .70], "fire": [.50, .52], "fx": ["embers"]},
+  "recognition": {"f": [.70, .52], "fire": [.30, .55], "fx": ["embers"]},
+  "crack":    {"f": [.30, .45], "fire": [.72, .55], "fx": ["glow"]},
+  "worship":  {"f": [.60, .38], "fire": [.40, .62], "fx": ["embers", "glow"]},
+  "split":    {"f": [.30, .45], "fx": ["glow"]},
+  "river":    {"f": [.50, .30], "fx": ["shimmer", "glow"]}, "free": {"f": [.50, .30], "fx": ["shimmer", "glow"]},
+  "cosmos":   {"f": [.50, .14], "fx": ["glow"]},
+}
 # v1's own screens (title, web, stage faces, crowns, meet/checkout): painting + mood behind them
 SCREENS = {"title": ("cast", "lament"), "web": ("cosmos", "veil"), "stage": ("cosmos", "veil"),
            "crown": ("cosmos", "river"), "meet": ("cosmos", "veil")}
@@ -177,7 +202,22 @@ body.cine{overflow:hidden}
 .art{position:absolute;inset:-6%;background-size:cover;background-position:center 42%;opacity:0;transition:opacity 1.6s ease;will-change:transform,opacity}
 .art.show{opacity:1}
 @keyframes kb{0%{transform:scale(1.04) translate(0,0)}100%{transform:scale(1.14) translate(-1.5%,-2%)}}
-.art.live{animation:kb 30s ease-out forwards}
+.art.live{animation:none}
+/* one artist: a shared grade over every painting */
+.art{filter:saturate(.88) contrast(1.06) brightness(.99) sepia(.09)}
+#cam{position:absolute;inset:0;will-change:transform}
+body.cine #cam{animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{0%{transform:translate(-.35%,.25%) rotate(-.10deg)}100%{transform:translate(.35%,-.25%) rotate(.10deg)}}
+#tone{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(120% 90% at 50% 35%, rgba(255,190,120,.22), rgba(70,20,10,.35) 70%, rgba(20,6,4,.5))}
+#flicker{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle at var(--fx,50%) var(--fy,60%), rgba(255,150,70,.42), rgba(255,110,40,.12) 22%, transparent 42%)}
+#grain{position:absolute;inset:-20%;pointer-events:none;opacity:.10;mix-blend-mode:overlay;animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+/* eyelids: you blink between the moments of your life */
+.lid{position:fixed;left:0;right:0;height:0;background:#050302;z-index:36;pointer-events:none;transition:height .3s cubic-bezier(.6,0,.4,1)}
+#lidT{top:0;border-radius:0 0 50% 50%/0 0 22% 22%} #lidB{bottom:0;border-radius:50% 50% 0 0/22% 22% 0 0}
+body.blink .lid{height:52%;transition:height .26s cubic-bezier(.7,0,.6,1)}
 #grade{position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(130% 90% at 50% 34%, transparent 0 44%, rgba(11,7,5,.55) 78%, rgba(11,7,5,.92) 100%),
     linear-gradient(to bottom, rgba(11,7,5,.34) 0%, transparent 22% 50%, rgba(11,7,5,.78) 86%, rgba(11,7,5,.96) 100%);
@@ -185,7 +225,7 @@ body.cine{overflow:hidden}
 #grade.inward{background:radial-gradient(120% 80% at 50% 40%, transparent 0 24%, rgba(11,7,5,.70) 66%, rgba(11,7,5,.95) 100%),
     linear-gradient(to bottom, rgba(11,7,5,.55), rgba(11,7,5,.55))}
 #grade.panel{background:linear-gradient(to bottom, rgba(11,7,5,.80), rgba(11,7,5,.88) 40%, rgba(11,7,5,.94))}
-#embers{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.9}
+#embers{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.95}
 .hud{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:max(14px,env(safe-area-inset-top,0px));z-index:30;
   font-family:"Cinzel",serif;font-size:13px;letter-spacing:.12em;color:var(--ink);opacity:.75;text-shadow:0 1px 6px #000;line-height:1.5;cursor:pointer}
 .hud .meta{display:block;font-size:11px;letter-spacing:.06em;opacity:.85}
@@ -201,7 +241,9 @@ body:not(.cine) .hud{display:none}
 #caption{position:fixed;left:0;right:0;bottom:0;z-index:20;
   padding:0 max(22px,env(safe-area-inset-left,0px)) calc(48px + env(safe-area-inset-bottom,0px));
   display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .8s ease}
-#lines{max-width:40ch;width:100%}
+#lines{max-width:40ch;width:100%;display:grid;align-items:end}
+#lines .ln{grid-area:1/1}
+.ln.out{opacity:0 !important;transform:translateY(-10px) !important;filter:blur(5px) !important;transition:opacity .7s ease,transform .7s ease,filter .7s ease}
 .ln{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,5.2vw,30px);line-height:1.44;font-weight:500;min-height:1.2em;color:var(--bone);
   text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9);opacity:0;transform:translateY(8px);filter:blur(4px);margin:.1em 0;
   transition:opacity .6s ease, transform .6s ease, filter .6s ease}
@@ -329,14 +371,15 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
 #start .build a{color:var(--mute)}
 #start.hide{opacity:0;pointer-events:none;transition:opacity 1s ease}
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:.75}}
-@media (prefers-reduced-motion:reduce){.art.live{animation:none}.bub.rise{animation:none;opacity:1;transform:none}#embers{display:none}.ln.cursor::after{animation:none}#start .go{animation:none}}
+@media (prefers-reduced-motion:reduce){body.cine #cam{animation:none}#grain{animation:none}.lid{display:none}.art.live{animation:none}.bub.rise{animation:none;opacity:1;transform:none}#embers{display:none}.ln.cursor::after{animation:none}#start .go{animation:none}}
 </style></head><body class="cine">
 <div id="stage">
-  <div class="art" id="artA"></div>
-  <div class="art" id="artB"></div>
+  <div id="cam"><div class="art" id="artA"></div><div class="art" id="artB"></div><div id="tone"></div><div id="flicker"></div></div>
   <canvas id="embers"></canvas>
   <div id="grade"></div>
+  <div id="grain"></div>
 </div>
+<div class="lid" id="lidT"></div><div class="lid" id="lidB"></div>
 <div class="hud" id="hud"><span>KAVASHA</span><span class="meta" id="meta"></span><span class="thr" id="thr"></span></div>
 <button class="sound" id="sound" aria-label="sound">&#9834;</button>
 <div id="scenelabel"></div>
@@ -362,6 +405,7 @@ __ENGINE__
 </script>
 <script>
 /* ===== Reborn: presentation layer over the v1 engine ===== */
+const FX = __FX__;
 const IMG = __IMG__, HOME = __HOME__, SCENES = __SCENES__, SCREENS = __SCREENS__, MUS = __MUS__, VO = __VO__;
 
 /* ---------- art ---------- */
@@ -369,13 +413,29 @@ const imgCache={};
 function preload(key){ if(key && IMG[key] && !imgCache[key]){ const i=new Image(); i.src=IMG[key]; imgCache[key]=i; } }
 function preloadNext(id){ const n=STORY[id]; if(n && n.choices) n.choices.forEach(c=>{ const d=SCENES[c.to]; if(d) preload(d.art); }); }
 let layerTop=document.getElementById("artA"), layerBot=document.getElementById("artB"), curArt=null;
-function showArt(key){
-  if(!key || key===curArt) return; curArt=key; preload(key);
-  [layerTop,layerBot]=[layerBot,layerTop];
-  layerTop.style.backgroundImage=`url(${IMG[key]})`;
-  layerTop.classList.remove("live"); void layerTop.offsetWidth; layerTop.classList.add("show","live");
-  layerBot.classList.remove("show");
+/* the camera is Kavasha's eyes: start wide, drift toward what he is looking at, move in at the choice */
+function focusOf(key){ return (FX[key]&&FX[key].f)||[.5,.42]; }
+function camTo(el, scale, ms, easing){
+  if(reduce){ el.style.transform=""; return; }
+  const cur=getComputedStyle(el).transform; el.getAnimations().forEach(a=>a.cancel());
+  el.animate([{transform:cur==="none"?"scale(1.04)":cur},{transform:`scale(${scale})`}],{duration:ms,easing:easing||"ease-in-out",fill:"forwards"});
 }
+function showArt(key, wide){
+  if(!key) return;
+  if(key===curArt){ return; }
+  curArt=key; preload(key);
+  [layerTop,layerBot]=[layerBot,layerTop];
+  const f=focusOf(key); layerTop.style.transformOrigin=`${f[0]*100}% ${f[1]*100}%`;
+  layerTop.style.backgroundImage=`url(${IMG[key]})`;
+  layerTop.getAnimations().forEach(a=>a.cancel()); layerTop.style.transform="scale(1.04)";
+  layerTop.classList.add("show"); layerBot.classList.remove("show");
+  camTo(layerTop, wide?1.10:1.20, wide?30000:18000, "cubic-bezier(.25,.1,.25,1)");
+  setFX(key);
+}
+function lookInward(){ camTo(layerTop, 1.36, 2800, "cubic-bezier(.45,0,.2,1)"); }
+const lidsOn=()=>document.body.classList.add("blink"), lidsOff=()=>document.body.classList.remove("blink");
+async function blinkClose(){ if(reduce) return; lidsOn(); await pause(300); }
+function blinkOpen(){ setTimeout(lidsOff, 140); }
 const linesEl=document.getElementById("lines"), labelEl=document.getElementById("scenelabel"), gradeEl=document.getElementById("grade");
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
@@ -395,6 +455,7 @@ function typeLine(obj, q){
   const text=obj.t, tok=runToken;
   return new Promise(res=>{
     const prev=linesEl.querySelector(".cursor"); if(prev) prev.classList.remove("cursor");
+    [...linesEl.children].forEach(o=>{ o.classList.add("out"); setTimeout(()=>o.remove(),750); });
     const d=document.createElement("div"); d.className="ln"+(q?" q":"")+(obj.cls?" "+obj.cls:"")+" cursor";
     linesEl.appendChild(d); void d.offsetWidth; d.classList.add("in");
     skip=false; typing=true;
@@ -439,8 +500,8 @@ let phase="", seenIntro=false;
 function refreshMeta(){ document.getElementById("meta").textContent=`LIFE ${STATE.lives||1} · WEB ${String(foundCount()).padStart(2,"0")}/${TOTAL}`; }
 function resetCinema(){ runToken++; stopVO(); typing=false; forkEl.classList.remove("on"); qwrap.classList.remove("in"); bubWrap.innerHTML="";
   document.getElementById("caption").style.opacity=1; gradeEl.classList.remove("inward"); clearLines(); setLabel(""); }
-function cinema(){ resetCinema(); document.body.classList.add("cine"); gradeEl.classList.remove("panel"); refreshMeta(); window.scrollTo(0,0); }
-function panel(art, mood){ resetCinema(); document.body.classList.remove("cine"); gradeEl.classList.add("panel"); showArt(art); MUSIC.scene(mood); }
+function cinema(){ resetCinema(); blinkOpen(); stopHeart(); document.body.classList.add("cine"); gradeEl.classList.remove("panel"); refreshMeta(); window.scrollTo(0,0); }
+function panel(art, mood){ resetCinema(); blinkOpen(); stopHeart(); document.body.classList.remove("cine"); gradeEl.classList.add("panel"); showArt(art, true); MUSIC.scene(mood); }
 document.getElementById("hud").addEventListener("click",ev=>{ ev.stopPropagation(); go("web"); });
 
 /* ---------- v1's own screens: same functions, same text, shown as panels over the painting ---------- */
@@ -578,6 +639,7 @@ renderFork = async function(id){
   if(!await playBeats(sc.beats,false)) return;
   await pause(500); if(tok!==runToken) return;
   phase="fork"; document.getElementById("caption").style.opacity=0; gradeEl.classList.add("inward"); forkEl.classList.add("on");
+  lookInward(); startHeart();
   if(sc.q){ qEl.textContent=sc.q.t; qwrap.style.display=""; setTimeout(()=>qwrap.classList.add("in"),120); playVO(sc.q.vo); }
   else qwrap.style.display="none";
   const order = n.choices.map((c,i)=>i); const shown = n.choices.length>1 ? shuffle(order) : order;   // v1 shuffles too
@@ -591,7 +653,8 @@ renderFork = async function(id){
       if(phase!=="fork" || tok!==runToken || timeUp) return; phase="chosen";
       [...bubWrap.children].forEach(x=>{ if(x!==b){x.classList.remove("rise"); x.classList.add("gone");} });
       b.classList.remove("rise"); b.classList.add("chosen"); qwrap.classList.remove("in"); stopVO();
-      await pause(1050); if(tok!==runToken) return;
+      stopHeart(); await pause(900); if(tok!==runToken) return;
+      await blinkClose(); if(tok!==runToken){ lidsOff(); return; }
       if(!c.silent) trail.push(c.t); go(c.to);                                                       // as v1's renderFork
     });
   });
@@ -614,20 +677,50 @@ renderLeaf = async function(id){
   else if(threadMissed && STATE.found[HINT]){ setHint(null); }
 };
 
-/* ---------- embers ---------- */
-const cv=document.getElementById("embers"), cx=cv.getContext("2d"); let W,H,parts=[];
+/* ---------- living paintings: embers, dust, water shimmer, divine glow, flickering firelight ---------- */
+const cv=document.getElementById("embers"), cx=cv.getContext("2d"); let W,H,parts=[], MODES=["embers"], FIRE=null;
+const flickerEl=document.getElementById("flicker");
+function setFX(key){ const c=FX[key]||{}; MODES=c.fx||[]; FIRE=c.fire||null;
+  if(FIRE){ flickerEl.style.setProperty("--fx",FIRE[0]*100+"%"); flickerEl.style.setProperty("--fy",FIRE[1]*100+"%"); } else flickerEl.style.opacity=0; }
 function sz(){W=cv.width=innerWidth*devicePixelRatio; H=cv.height=innerHeight*devicePixelRatio;}
-function mkP(){return{x:Math.random()*W, y:H+Math.random()*40*devicePixelRatio, r:(.6+Math.random()*1.9)*devicePixelRatio,
-  s:(.3+Math.random()*.9)*devicePixelRatio, d:(Math.random()-.5)*.4*devicePixelRatio, a:.15+Math.random()*.55, h:18+Math.random()*26};}
+const R=()=>Math.random(), DP=()=>devicePixelRatio;
+function spawn(m){
+  if(m==="embers"){ const x=FIRE? (FIRE[0]+(R()-.5)*.25)*W : R()*W, y=FIRE? FIRE[1]*H+R()*40 : H+R()*40;
+    return {m,x,y,r:(.6+R()*1.8)*DP(),vx:(R()-.5)*.4*DP(),vy:-(.35+R()*.9)*DP(),a:.2+R()*.55,da:.0018,h:18+R()*26}; }
+  if(m==="dust"){ return {m,x:-10,y:(.25+R()*.75)*H,r:(.4+R()*1.3)*DP(),vx:(.25+R()*.6)*DP(),vy:(R()-.55)*.12*DP(),a:.08+R()*.18,da:.0004,h:32}; }
+  if(m==="shimmer"){ return {m,x:R()*W,y:(.62+R()*.36)*H,r:(6+R()*16)*DP(),vx:(R()-.5)*.15*DP(),vy:0,a:0,peak:.18+R()*.3,t:0,life:60+R()*90,h:180}; }
+  return {m,x:(focusOf(curArt)[0]+(R()-.5)*.6)*W,y:H*(.55+R()*.45),r:(1+R()*2.4)*DP(),vx:(R()-.5)*.15*DP(),vy:-(.15+R()*.35)*DP(),a:.15+R()*.4,da:.0012,h:R()<.5?45:172};
+}
+let flick=0;
 function loop(){
   cx.clearRect(0,0,W,H);
-  if(parts.length<70 && Math.random()<.5) parts.push(mkP());
-  for(let i=parts.length-1;i>=0;i--){const p=parts[i]; p.y-=p.s; p.x+=p.d+Math.sin(p.y*.01)*.3; p.a-=.0016;
-    if(p.y<-10||p.a<=0){parts.splice(i,1);continue;}
-    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fillStyle=`hsla(${p.h},90%,60%,${p.a})`;
-    cx.shadowBlur=8*devicePixelRatio; cx.shadowColor=`hsla(${p.h},90%,55%,${p.a})`; cx.fill();}
+  const cap={embers:60,dust:45,shimmer:26,glow:34};
+  for(const m of MODES){ const n=parts.filter(p=>p.m===m).length; if(n<cap[m] && R()<.5) parts.push(spawn(m)); }
+  for(let i=parts.length-1;i>=0;i--){ const p=parts[i];
+    if(!MODES.includes(p.m)) p.a-=.01;
+    if(p.m==="shimmer"){ p.t++; p.a=p.peak*Math.sin(Math.PI*Math.min(1,p.t/p.life)); p.x+=p.vx; if(p.t>p.life){parts.splice(i,1);continue;}
+      cx.beginPath(); cx.ellipse(p.x,p.y,p.r,p.r*.12,0,0,7); cx.fillStyle=`hsla(45,90%,88%,${p.a})`; cx.shadowBlur=6*DP(); cx.shadowColor=`hsla(45,90%,80%,${p.a})`; cx.fill(); continue; }
+    p.x+=p.vx+Math.sin(p.y*.01)*.25; p.y+=p.vy; p.a-=p.da;
+    if(p.y<-10||p.x>W+10||p.a<=0){parts.splice(i,1);continue;}
+    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7);
+    const col = p.m==="dust" ? `hsla(32,45%,75%,${p.a})` : p.m==="glow" ? `hsla(${p.h},85%,70%,${p.a})` : `hsla(${p.h},90%,60%,${p.a})`;
+    cx.fillStyle=col; cx.shadowBlur=(p.m==="dust"?0:9)*DP(); cx.shadowColor=col; cx.fill(); }
+  if(FIRE){ flick += (R()-.5)*.25; flick*=.9; flickerEl.style.opacity=(.55+flick+Math.sin(performance.now()/180)*.08).toFixed(3); }
   requestAnimationFrame(loop);
 }
+/* film grain, generated once */
+(function(){ const g=document.createElement("canvas"); g.width=g.height=160; const c=g.getContext("2d"), im=c.createImageData(160,160);
+  for(let i=0;i<im.data.length;i+=4){ const v=Math.random()*255; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; }
+  c.putImageData(im,0,0); document.getElementById("grain").style.backgroundImage=`url(${g.toDataURL()})`; })();
+/* a faint heartbeat while Kavasha chooses */
+let heartT=null;
+function thump(t0,g){ const ctx=getCtx(); if(!ctx) return; const o=ctx.createOscillator(), v=ctx.createGain();
+  o.frequency.setValueAtTime(62,t0); o.frequency.exponentialRampToValueAtTime(38,t0+.18);
+  v.gain.setValueAtTime(.0001,t0); v.gain.exponentialRampToValueAtTime(g,t0+.012); v.gain.exponentialRampToValueAtTime(.0001,t0+.28);
+  o.connect(v); v.connect(ctx.destination); o.start(t0); o.stop(t0+.3); }
+function startHeart(){ stopHeart(); if(!MUSIC.isOn()) return; const beat=()=>{ const ctx=getCtx(); if(!ctx||!MUSIC.isOn()) return; const t=ctx.currentTime+.02;
+  thump(t,.22); thump(t+.26,.14); }; beat(); heartT=setInterval(beat,1150); }
+function stopHeart(){ if(heartT){ clearInterval(heartT); heartT=null; } }
 if(!reduce){ sz(); addEventListener("resize",sz); loop(); } else { cv.style.display="none"; }
 
 /* ---------- music: scene loops, crossfaded; one switch for score + voice + v1's bells ---------- */
@@ -671,6 +764,7 @@ HTML = (TMPL.replace("__ENGINECSS__", engine_css)
             .replace("__HOME__", json.dumps(HOME, ensure_ascii=False))
             .replace("__SCENES__", json.dumps(SCENES, ensure_ascii=False))
             .replace("__SCREENS__", json.dumps(SCREENS))
+            .replace("__FX__", json.dumps(ART_FX))
             .replace("__MUS__", json.dumps(MUS))
             .replace("__VO__", json.dumps(VO))
             .replace("__BUILD__", __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%d %H:%M UTC")))
