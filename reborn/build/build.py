@@ -399,6 +399,15 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
 #start .go{margin-top:2.2em;font-family:"Cinzel",serif;font-size:13px;letter-spacing:.22em;color:var(--mute);animation:pulse 2.2s ease-in-out infinite}
 #start .build{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.12em;color:var(--mute);opacity:.45}
 #start .build a{color:var(--mute)}
+#startopts{display:none;flex-direction:column;align-items:center;gap:12px;margin-top:2em;width:min(320px,86vw)}
+#startopts.on{display:flex}
+#startopts button{width:100%;font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.08em;border-radius:999px;padding:14px 18px;cursor:pointer;border:none}
+#startopts .resume{background:linear-gradient(180deg,#6fd0de,#3f9fb0);color:#06201f;box-shadow:0 8px 26px -10px rgba(110,210,222,.9)}
+#startopts .fresh{background:linear-gradient(180deg,#f3cf72,#d9a441);color:#1a0c07}
+#startopts .small{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;font-size:14px;color:var(--mute);margin-top:-4px}
+#startopts .wipe{background:none;color:var(--mute);font-weight:500;font-size:12px;text-decoration:underline;padding:6px}
+#startopts .wipe.armed{color:#ff9a63}
+body.hasopts #start .go{display:none}
 #start.hide{opacity:0;pointer-events:none;transition:opacity 1s ease}
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:.75}}
 @media (prefers-reduced-motion:reduce){body.cine #cam{animation:none}#grain{animation:none}.lid{display:none}.art.live{animation:none}.bub.rise{animation:none;opacity:1;transform:none}#embers{display:none}.ln.cursor::after{animation:none}#start .go{animation:none}}
@@ -428,6 +437,7 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
   <h1>KAVASHA</h1>
   <div class="sb">The thirst that would not die</div>
   <div class="go">&#9654;&ensp;TAP TO BEGIN</div>
+  <div id="startopts"></div>
   <div class="build">build __BUILD__ &middot; <a href="privacy.html" onclick="event.stopPropagation()">privacy</a></div>
 </div>
 
@@ -839,12 +849,37 @@ document.getElementById("sound").addEventListener("click",ev=>{ev.stopPropagatio
 /* ---------- start gate (one tap unlocks audio on phones), then v1 boots ---------- */
 const startEl=document.getElementById("start");
 preload("cast");
-function begin(){
+let begun=false;
+function begin(mode){
+  if(begun) return; begun=true; document.body.classList.remove("hasopts");
   startEl.classList.add("hide"); setTimeout(()=>startEl.remove(),1100);
   MUSIC.init(); getCtx(); soundOn=true;          // v1's ghanti/conch ring through the same switch
+  const r=loadResume();
+  if(mode==="resume" && r){ homeTold=true; seenIntro=true; initAudio(); startLifeClock(); trail=r.trail||[]; go(r.fork); return; }
   boot();                                        // v1's own router: title, or the shared-web page
 }
-startEl.addEventListener("click",begin,{once:true});
+startEl.addEventListener("click",()=>begin());
+/* the first screen offers Continue / Begin from the start / Start over, when there is something to continue */
+(function startOptions(){
+  const r=loadResume(), progress=foundCount()>0, box=document.getElementById("startopts");
+  if(!r && !progress) return;
+  const title=id=>STORY[id].scene.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());
+  let html="";
+  if(r) html+=`<button class="resume">&#8635;&ensp;CONTINUE YOUR WALK</button><div class="small">${title(r.fork)} · ${foundCount()} of ${TOTAL} Kavashas found</div>`;
+  html+=`<button class="fresh">&#9654;&ensp;${r?"BEGIN FROM THE START":"BEGIN"}</button>`;
+  if(!r) html+=`<div class="small">${foundCount()} of ${TOTAL} Kavashas found · life ${STATE.lives||1}</div>`;
+  html+=`<button class="wipe">Start over completely</button>`;
+  box.innerHTML=html; box.classList.add("on"); document.body.classList.add("hasopts");
+  const stop=f=>ev=>{ ev.stopPropagation(); f(); };
+  if(r) box.querySelector(".resume").onclick=stop(()=>begin("resume"));
+  box.querySelector(".fresh").onclick=stop(()=>{ clearResume(); begin(); });
+  const w=box.querySelector(".wipe"); let armed=null;
+  w.onclick=stop(()=>{
+    if(!armed){ w.classList.add("armed"); w.textContent="Tap again to erase all your lit strands, crowns and lives";
+      armed=setTimeout(()=>{ armed=null; w.classList.remove("armed"); w.textContent="Start over completely"; },5000); return; }
+    clearTimeout(armed); clearResume(); try{ localStorage.removeItem(KEY); sessionStorage.removeItem("reborn_hint"); }catch(e){}
+    STATE=loadState(); setHint(null); refreshMeta(); begin(); });
+})();
 </script></body></html>'''
 
 if "function renderFork(" not in engine_js or "function boot(" not in engine_js:
