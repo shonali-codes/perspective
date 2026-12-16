@@ -72,14 +72,18 @@ PRESENT = {
 # Cinematic direction per painting: f = where Kavasha's eyes go (x, y as fractions of the picture);
 # fire = a light source that flickers; fx = living details: embers, dust, shimmer (water), glow (the divine).
 ART_FX = {
-  "cast":     {"f": [.72, .38], "fire": [.52, .63], "fx": ["embers"]},
-  "circle":   {"f": [.62, .44], "fire": [.60, .68], "fx": ["embers", "dust"]},
-  "begged":   {"f": [.48, .30], "fx": ["dust"]},       "exile": {"f": [.48, .30], "fx": ["dust"]},
-  "resigned": {"f": [.45, .56], "fx": ["dust"]},       "fallen": {"f": [.45, .62], "fx": ["dust"]},
+  "cast":     {"f": [.56, .30], "path": [[.45, .22], [.58, .30], [.22, .45], [.60, .70]], "fire": [.60, .74], "fx": ["embers"]},
+  "exile":    {"f": [.30, .42], "path": [[.55, .55], [.30, .42], [.60, .30]], "fire": [.24, .47], "fx": ["dust"]},
+  "begged":   {"f": [.33, .55], "path": [[.45, .35], [.33, .55], [.55, .62]], "fire": [.64, .55], "fx": ["dust", "embers"]},
+  "resigned": {"f": [.47, .62], "path": [[.60, .35], [.47, .62]], "fire": [.73, .40], "fx": ["dust"]},
+  "circle":   {"f": [.40, .40], "path": [[.55, .30], [.40, .40], [.62, .62]], "fire": [.64, .63], "fx": ["embers"]},
+  "fallen":   {"f": [.38, .55], "path": [[.50, .25], [.38, .55], [.55, .72]], "fx": ["dust"]},
   "refusal":  {"f": [.70, .28], "fire": [.30, .70], "fx": ["embers"]},
-  "rage":     {"f": [.50, .27], "fx": ["embers"]},     "wrath": {"f": [.50, .27], "fx": ["embers"]},
-  "hidden":   {"f": [.50, .36], "fx": ["dust"]},       "veiled": {"f": [.50, .36], "fx": ["dust"]},
-  "throne":   {"f": [.52, .28], "fire": [.05, .32], "fx": ["dust"]},
+  "rage":     {"f": [.52, .24], "path": [[.50, .45], [.52, .24], [.82, .66]], "fire": [.85, .66], "fx": ["embers"]},
+  "wrath":    {"f": [.50, .27], "fx": ["embers"]},
+  "hidden":   {"f": [.45, .36], "path": [[.50, .20], [.45, .36], [.70, .40]], "fire": [.13, .22], "fx": ["dust"]},
+  "veiled":   {"f": [.50, .36], "fx": ["dust"]},
+  "throne":   {"f": [.62, .28], "path": [[.50, .70], [.62, .28], [.20, .30]], "fire": [.37, .26], "fx": ["embers"]},
   "victory":  {"f": [.62, .27], "fire": [.48, .62], "fx": ["embers"]},
   "march":    {"f": [.36, .62], "fx": ["dust"]},
   "lenders":  {"f": [.50, .47], "fire": [.80, .42], "fx": ["dust", "embers"]},
@@ -90,8 +94,9 @@ ART_FX = {
   "recognition": {"f": [.70, .52], "fire": [.30, .55], "fx": ["embers"]},
   "crack":    {"f": [.30, .45], "fire": [.72, .55], "fx": ["glow"]},
   "worship":  {"f": [.60, .38], "fire": [.40, .62], "fx": ["embers", "glow"]},
-  "split":    {"f": [.30, .45], "fx": ["glow"]},
-  "river":    {"f": [.50, .30], "fx": ["shimmer", "glow"]}, "free": {"f": [.50, .30], "fx": ["shimmer", "glow"]},
+  "split":    {"f": [.50, .28], "path": [[.30, .45], [.70, .45], [.50, .28]], "fx": ["glow"]},
+  "river":    {"f": [.40, .45], "path": [[.60, .25], [.40, .45], [.70, .70]], "fx": ["shimmer", "glow"]},
+  "free":     {"f": [.40, .38], "path": [[.70, .45], [.40, .38]], "fx": ["shimmer", "glow"]},
   "cosmos":   {"f": [.50, .14], "fx": ["glow"]},
 }
 # v1's own screens (title, web, stage faces, crowns, meet/checkout): painting + mood behind them
@@ -118,15 +123,17 @@ GLOW = {"fury":"b-em", "veil":"b-veil", "river":"b-ri", "lament":"b-la", "suspen
 # the home page, narrated: the legend over the paintings, then the invitation to find every path
 HOME = [
   {"art":img("cast"), "mood":"lament", "lines":[
-    {"t":"They called him the son of a slave.", "vo":vo("i0")},
-    {"t":"Kavaṣa Ailūṣa — no Brahmin, they said. A gambler. Unclean.", "vo":vo("i1")},
-    {"t":"On the banks of the Sarasvatī, the seers turned their backs,", "vo":vo("i2")},
-    {"t":"and drove him from the fire they would not share.", "vo":vo("i3")}]},
+    {"t":"On the banks of the Sarasvatī, the seers sat around their sacred fire.", "vo":vo("o0")},
+    {"t":"Among them sat a boy — Kavaṣa Ailūṣa. Thirsty. Hoping.", "vo":vo("o1")},
+    {"t":"“A slave-woman's son,” they said. “A gambler. No Brahmin. We will not eat with you.”", "vo":vo("o2"), "cls":"accuse"}]},
   {"art":img("exile"), "mood":"lament", "lines":[
-    {"t":"Into the desert they sent him, to die of thirst.", "vo":vo("i4")}]},
+    {"t":"And they drove him into the desert, so that thirst would take him —", "vo":vo("o3")},
+    {"t":"and he would never drink the Sarasvatī's water again.", "vo":vo("o4")}]},
   {"art":img("river"), "mood":"river", "lines":[
-    {"t":"In the old telling, dying of thirst, he turned inward — and saw the hymn to the Waters.", "vo":vo("h0")},
-    {"t":"And the Sarasvatī changed her course to answer him.", "vo":vo("h1")}]},
+    {"t":"Alone, dying of thirst, he did not beg. He did not curse.", "vo":vo("o5")},
+    {"t":"He turned inward. And there, he saw a hymn — a hymn to the Waters.", "vo":vo("o6")},
+    {"t":"And the Sarasvatī left her course, and ran across the desert to find him.", "vo":vo("o7")},
+    {"t":"She circled him, and the dry sand turned green around his knees.", "vo":vo("o8")}]},
   {"art":img("cosmos"), "mood":"veil", "lines":[
     {"t":"But every other path he could have taken from that moment still waits in the sand.", "vo":vo("h2")},
     {"t":"You are Kavasha. Walk one life — then come back, and ask: what if I had chosen otherwise?", "vo":vo("h3")},
@@ -321,6 +328,21 @@ body.cine #panel{display:none}
 #veil .veil-reinc .r-line{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px}
 #veil .cta{font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:13px 20px}
 
+/* the hymn, floating */
+#hymn{position:fixed;left:0;right:0;top:20%;z-index:21;text-align:center;pointer-events:none;opacity:0;padding:0 18px}
+#hymn .sa{font-family:"Tiro Devanagari Sanskrit",serif;font-size:clamp(24px,6.6vw,38px);line-height:1.6;color:#ffe2a0;
+  text-shadow:0 0 18px rgba(255,200,110,.85),0 0 42px rgba(255,170,80,.45),0 2px 8px #000}
+#hymn .sa span{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(14px);transition:opacity 1.2s ease,filter 1.2s ease,transform 1.6s ease}
+#hymn .sa span.on{opacity:1;filter:blur(0);transform:none}
+#hymn .tr{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(14px,3.8vw,18px);color:#f3ead6;opacity:.8;margin-top:.6em;text-shadow:0 1px 8px #000}
+#hymn .src{font-family:"Cinzel",serif;font-size:11px;letter-spacing:.12em;color:#e8b863;opacity:.7;margin-top:.5em}
+#hymn.on{animation:hymnfloat 13s ease-in-out forwards}
+@keyframes hymnfloat{0%{opacity:0;transform:translateY(30px)}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+/* leaving a panel for a scene: a slow fade, not a cut */
+#panel{transition:opacity .9s ease}
+#panel.leaving{opacity:0}
+#panel .wrap{animation:panelin .9s ease both}
+@keyframes panelin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* skip (home narration) */
 #skip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:32;display:none;
   font-family:"Cinzel",serif;font-size:13px;letter-spacing:.1em;color:var(--ink);background:rgba(11,7,5,.55);border:1px solid rgba(232,184,99,.4);
@@ -387,6 +409,7 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
 <div id="fork"><div id="qwrap"><div class="role">YOU ARE KAVASHA</div><div id="qtext"></div></div><div id="bubbles"></div></div>
 <div id="panel"><div class="wrap" id="app"></div></div>
 <button id="skip">SKIP &#8250;</button>
+<div id="hymn"><div class="sa"></div><div class="tr">pra devatrā brahmaṇe gātur etu · apo acchā manaso na prayukti</div><div class="src">Ṛgveda 10.30 · the hymn to the Waters, seen by Kavaṣa Ailūṣa</div></div>
 <button id="hintbtn" aria-label="hint">&#10022; HINT</button>
 <div id="hintsheet"><div class="card"><button class="x" aria-label="close">&#10005;</button>
   <h4>&#10022; A HINT FROM THE WEB</h4><p class="lead"></p><div class="out"></div>
@@ -415,24 +438,35 @@ function preloadNext(id){ const n=STORY[id]; if(n && n.choices) n.choices.forEac
 let layerTop=document.getElementById("artA"), layerBot=document.getElementById("artB"), curArt=null;
 /* the camera is Kavasha's eyes: start wide, drift toward what he is looking at, move in at the choice */
 function focusOf(key){ return (FX[key]&&FX[key].f)||[.5,.42]; }
-function camTo(el, scale, ms, easing){
+function shotT(pt, s){                              // frame point pt at scale s, never showing an edge
+  const lim=(s-1)/2*100, cl=v=>Math.max(-lim,Math.min(lim,v));
+  return `translate(${cl(-(pt[0]-.5)*s*100).toFixed(2)}%, ${cl(-(pt[1]-.5)*s*100).toFixed(2)}%) scale(${s})`;
+}
+let camPt=[.5,.45], camS=1.04;
+function camTo(el, scale, ms, easing, pt){
+  if(pt) camPt=pt; camS=scale;
   if(reduce){ el.style.transform=""; return; }
   const cur=getComputedStyle(el).transform; el.getAnimations().forEach(a=>a.cancel());
-  el.animate([{transform:cur==="none"?"scale(1.04)":cur},{transform:`scale(${scale})`}],{duration:ms,easing:easing||"ease-in-out",fill:"forwards"});
+  el.animate([{transform:cur==="none"?shotT(camPt,1.04):cur},{transform:shotT(camPt,scale)}],{duration:ms,easing:easing||"ease-in-out",fill:"forwards"});
+}
+function pathOf(key){ const c=FX[key]||{}; return c.path || [[.5,.42], focusOf(key)]; }
+function camShot(i){                                 // one camera move per narrated line: pan to the next point, push a little closer
+  if(!curArt) return; const P=pathOf(curArt), pt=P[Math.min(i,P.length-1)];
+  camTo(layerTop, 1.12+Math.min(i,4)*0.045, 7000, "cubic-bezier(.45,.05,.3,1)", pt);
 }
 function showArt(key, wide){
   if(!key) return;
   if(key===curArt){ return; }
   curArt=key; preload(key);
   [layerTop,layerBot]=[layerBot,layerTop];
-  const f=focusOf(key); layerTop.style.transformOrigin=`${f[0]*100}% ${f[1]*100}%`;
+  const P=pathOf(key); camPt=P[0]; layerTop.style.transformOrigin="50% 50%";
   layerTop.style.backgroundImage=`url(${IMG[key]})`;
-  layerTop.getAnimations().forEach(a=>a.cancel()); layerTop.style.transform="scale(1.04)";
+  layerTop.getAnimations().forEach(a=>a.cancel()); layerTop.style.transform=shotT(camPt,1.05);
   layerTop.classList.add("show"); layerBot.classList.remove("show");
-  camTo(layerTop, wide?1.10:1.20, wide?30000:18000, "cubic-bezier(.25,.1,.25,1)");
+  camTo(layerTop, wide?1.10:1.16, wide?30000:9000, "cubic-bezier(.25,.1,.25,1)", camPt);
   setFX(key);
 }
-function lookInward(){ camTo(layerTop, 1.36, 2800, "cubic-bezier(.45,0,.2,1)"); }
+function lookInward(){ camTo(layerTop, 1.38, 2800, "cubic-bezier(.45,0,.2,1)", focusOf(curArt)); }
 const lidsOn=()=>document.body.classList.add("blink"), lidsOff=()=>document.body.classList.remove("blink");
 async function blinkClose(){ if(reduce) return; lidsOn(); await pause(300); }
 function blinkOpen(){ setTimeout(lidsOff, 140); }
@@ -479,10 +513,10 @@ function typeLine(obj, q){
   });
 }
 async function playBeats(beats, q){
-  const tok=runToken;
+  const tok=runToken; let lineNo=0;
   for(const b of beats){
     clearLines(); await pause(500); if(tok!==runToken) return false;
-    for(const ln of b){ await typeLine(ln,q); if(tok!==runToken) return false; await pause(800); if(tok!==runToken) return false; }
+    for(const ln of b){ camShot(lineNo++); if(/\bhymn\b/i.test(ln.t)) floatHymn(); await typeLine(ln,q); if(tok!==runToken) return false; await pause(800); if(tok!==runToken) return false; }
     await pause(300);
   }
   const cur=linesEl.querySelector(".cursor"); if(cur) cur.classList.remove("cursor");
@@ -498,7 +532,7 @@ setInterval(()=>{ if(timeUp && document.body.classList.contains("cine") && (typi
 const forkEl=document.getElementById("fork"), qwrap=document.getElementById("qwrap"), qEl=document.getElementById("qtext"), bubWrap=document.getElementById("bubbles");
 let phase="", seenIntro=false;
 function refreshMeta(){ document.getElementById("meta").textContent=`LIFE ${STATE.lives||1} · WEB ${String(foundCount()).padStart(2,"0")}/${TOTAL}`; }
-function resetCinema(){ runToken++; stopVO(); typing=false; forkEl.classList.remove("on"); qwrap.classList.remove("in"); bubWrap.innerHTML="";
+function resetCinema(){ const hy=document.getElementById("hymn"); if(hy) hy.classList.remove("on"); runToken++; stopVO(); typing=false; forkEl.classList.remove("on"); qwrap.classList.remove("in"); bubWrap.innerHTML="";
   document.getElementById("caption").style.opacity=1; gradeEl.classList.remove("inward"); clearLines(); setLabel(""); }
 function cinema(){ resetCinema(); blinkOpen(); stopHeart(); document.body.classList.add("cine"); gradeEl.classList.remove("panel"); refreshMeta(); window.scrollTo(0,0); }
 function panel(art, mood){ resetCinema(); blinkOpen(); stopHeart(); document.body.classList.remove("cine"); gradeEl.classList.add("panel"); showArt(art, true); MUSIC.scene(mood); }
@@ -631,8 +665,14 @@ renderCrown = function(t){ panel(...SCREENS.crown); V1.renderCrown(t);
   if(t==="king"){ const r=webReading(); const narr=document.querySelector("#app p.narr"); if(r) placeAfter(narr, r); } };
 
 /* ---------- the fork: v1's screen state, Reborn's cinematic scene ---------- */
+async function leavePanel(){
+  if(document.body.classList.contains("cine")) return;
+  const p=document.getElementById("panel"); p.classList.add("leaving"); gradeEl.classList.remove("panel");
+  await pause(900); p.classList.remove("leaving");
+}
 renderFork = async function(id){
   const n=STORY[id], sc=SCENES[id];
+  await leavePanel();
   lastKind="story"; lastView=id; onFork=true; currentFork=id; audioForScreen(); updateVeil();   // as v1's renderFork
   cinema(); const tok=runToken;
   phase="story"; preloadNext(id); showArt(sc.art); MUSIC.scene(sc.mood); setLabel(n.scene);
@@ -663,6 +703,7 @@ renderFork = async function(id){
 
 /* ---------- the verdict: narrated ending, then v1's own result screen (which records the path) ---------- */
 renderLeaf = async function(id){
+  await leavePanel();
   const sc=SCENES[id]; onFork=false; hideVeil();
   cinema(); const tok=runToken; phase="leaf";
   showArt(sc.art); MUSIC.scene(sc.mood); setLabel(kmeta(id).nm);
@@ -677,6 +718,16 @@ renderLeaf = async function(id){
   else if(threadMissed && STATE.found[HINT]){ setHint(null); }
 };
 
+/* ---------- the hymn ---------- */
+const HYMN="प्र देवत्रा ब्रह्मणे गातुरेतु अपो अच्छा मनसो न प्रयुक्ति । महीं मित्रस्य वरुणस्य धासिं पृथुज्रयसे रीरधा सुवृक्तिम् ॥";
+let hymnT=null;
+function floatHymn(){
+  const h=document.getElementById("hymn"), sa=h.querySelector(".sa");
+  sa.innerHTML=HYMN.split(" ").map(w=>`<span>${w}</span>`).join(" ");
+  h.classList.remove("on"); void h.offsetWidth; h.classList.add("on");
+  [...sa.children].forEach((w,i)=>setTimeout(()=>w.classList.add("on"), 500+i*380));
+  clearTimeout(hymnT); hymnT=setTimeout(()=>h.classList.remove("on"),13500);
+}
 /* ---------- living paintings: embers, dust, water shimmer, divine glow, flickering firelight ---------- */
 const cv=document.getElementById("embers"), cx=cv.getContext("2d"); let W,H,parts=[], MODES=["embers"], FIRE=null;
 const flickerEl=document.getElementById("flicker");
