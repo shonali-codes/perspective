@@ -358,6 +358,14 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
 #start .go{margin-top:2.2em;font-family:"Cinzel",serif;font-size:13px;letter-spacing:.22em;color:var(--mute);animation:pulse 2.2s ease-in-out infinite}
 #start .build{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.12em;color:var(--mute);opacity:.45}
 #start .build a{color:var(--mute)}
+/* the spider drops on its silk */
+#drop{position:absolute;top:0;left:80%;width:0;height:0;pointer-events:none;transform-origin:0 0}
+#drop .silk{position:absolute;left:0;top:0;width:1px;height:1px;background:linear-gradient(rgba(243,207,114,.15),rgba(243,207,114,.75));transform-origin:0 0;transform:scaleY(0)}
+#drop .dspider{position:absolute;left:-34px;top:0;width:68px;height:68px;opacity:0;filter:drop-shadow(0 0 10px rgba(217,164,65,.55))}
+#drop .dspider svg{width:100%;height:100%;transform:rotate(180deg)}
+#drop .dspider .legsA,#drop .dspider .legsB{transform-box:fill-box;transform-origin:50% 50%;animation:legstep 1.6s ease-in-out infinite}
+#drop .dspider .legsB{animation-delay:-.8s}
+@media (prefers-reduced-motion:reduce){#drop{display:none}}
 #startopts{display:none;flex-direction:column;align-items:center;gap:12px;margin-top:2em;width:min(320px,86vw)}
 #startopts.on{display:flex}
 #startopts button{width:100%;font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.08em;border-radius:999px;padding:14px 18px;cursor:pointer;border:none}
@@ -397,7 +405,8 @@ body.hasopts #start .go{display:none}
   <div class="sb">The thirst that would not die</div>
   <div class="go">&#9654;&ensp;TAP TO BEGIN</div>
   <div id="startopts"></div>
-  <div class="build">build 2026-12-16 20:06 UTC &middot; <a href="privacy.html" onclick="event.stopPropagation()">privacy</a></div>
+  <div id="drop"><div class="silk"></div><div class="dspider"></div></div>
+  <div class="build">build 2026-12-16 20:26 UTC &middot; <a href="privacy.html" onclick="event.stopPropagation()">privacy</a></div>
 </div>
 
 <script>
@@ -1753,7 +1762,34 @@ function begin(mode){
   if(mode==="resume" && r){ homeTold=true; seenIntro=true; initAudio(); startLifeClock(); trail=r.trail||[]; go(r.fork); return; }
   boot();                                        // v1's own router: title, or the shared-web page
 }
-startEl.addEventListener("click",()=>begin());
+startEl.addEventListener("click",()=>{ if(!document.body.classList.contains("hasopts")) begin(); });   // with choices on screen, only the buttons act
+/* the spider: drops on a single silk thread, bounces as the silk catches, sways, climbs a little, drops again */
+(function dropSpider(){
+  if(reduce) return;
+  const wrap=document.getElementById("drop"), silk=wrap.querySelector(".silk"), sp=wrap.querySelector(".dspider");
+  sp.innerHTML=SPIDER_SVG;
+  const H=()=>innerHeight;
+  let Y=-90;                                                   // one value drives spider and silk together
+  const put=y=>{ Y=y; sp.style.transform=`translateY(${y-6}px)`; silk.style.transform=`scaleY(${Math.max(0,y)})`; };
+  const E={fall:t=>t*t*t, out:t=>1-Math.pow(1-t,3), io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  const to=(y,ms,ease)=>new Promise(res=>{ const y0=Y, t0=performance.now(), f=E[ease]||E.io;
+    (function st(now){ const k=Math.min(1,(now-t0)/ms); put(y0+(y-y0)*f(k)); if(k<1) requestAnimationFrame(st); else res(); })(t0); });
+  async function life(){
+    await pause(1300); if(!document.body.contains(wrap)) return;
+    const low=Math.round(H()*0.21);
+    put(-90); sp.style.opacity=1;
+    await to(low+18, 950, "fall");                                // the fall
+    await to(low-10, 260, "out"); await to(low+5, 240, "io"); await to(low, 300, "out");   // silk catches
+    wrap.animate([{transform:"rotate(-2.2deg)"},{transform:"rotate(2.2deg)"}],{duration:3200,iterations:Infinity,direction:"alternate",easing:"ease-in-out"});
+    while(document.body.contains(wrap)){
+      await pause(5500+Math.random()*3000);
+      await to(low-70, 1800, "io");                                  // climbs up its thread
+      await pause(900);
+      await to(low+12, 520, "fall"); await to(low, 380, "out");      // drops again
+    }
+  }
+  life();
+})();
 /* the first screen offers Continue / Begin from the start / Start over, when there is something to continue */
 (function startOptions(){
   const r=loadResume(), progress=foundCount()>0, box=document.getElementById("startopts");
