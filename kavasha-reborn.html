@@ -308,6 +308,14 @@ body.cine #panel{display:none}
   border-radius:999px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(3px)}
 body.cine #skip.on{display:block}
 /* hint: a corner button, opened only by the player */
+#againbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:33;display:none;
+  font-family:"Cinzel",serif;font-size:12px;letter-spacing:.1em;color:var(--bone);background:rgba(11,7,5,.6);border:1px solid rgba(243,234,214,.35);
+  border-radius:999px;padding:9px 15px;cursor:pointer;backdrop-filter:blur(3px)}
+#againbtn.on{display:block}
+body:not(.cine) #againbtn{display:none}
+#panel .cta.resume{background:linear-gradient(180deg,#6fd0de,#3f9fb0);color:#06201f}
+#panel .wipe{display:block;margin:18px auto 0;background:none;border:none;color:var(--muted);font-family:"Cinzel",serif;font-size:12px;letter-spacing:.06em;cursor:pointer;text-decoration:underline}
+#panel .wipe.armed{color:#ff9a63}
 #hintbtn{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:33;display:none;
   font-family:"Cinzel",serif;font-size:12px;letter-spacing:.12em;color:#f3cf72;background:rgba(11,7,5,.6);border:1px solid rgba(243,207,114,.55);
   border-radius:999px;padding:9px 15px;cursor:pointer;backdrop-filter:blur(3px);box-shadow:0 0 18px -6px rgba(243,207,114,.7)}
@@ -370,6 +378,7 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
 <button id="skip">SKIP &#8250;</button>
 <div id="hymn"><div class="sa"></div><div class="tr">pra devatr&#257; brahma&#7751;e g&#257;tur etu &#183; apo acch&#257; manaso na prayukti</div><div class="src">&#7770;gveda 10.30 &#183; the hymn to the Waters, seen by Kava&#7779;a Ail&#363;&#7779;a</div></div>
 <button id="hintbtn" aria-label="hint">&#10022; HINT</button>
+<button id="againbtn" aria-label="hear it again">&#8634; HEAR IT AGAIN</button>
 <div id="hintsheet"><div class="card"><button class="x" aria-label="close">&#10005;</button>
   <h4>&#10022; A HINT FROM THE WEB</h4><p class="lead"></p><div class="out"></div>
   <button class="hb" data-a="show">&#10022; Show me a hidden Kavasha</button></div></div>
@@ -378,7 +387,7 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
   <h1>KAVASHA</h1>
   <div class="sb">The thirst that would not die</div>
   <div class="go">&#9654;&ensp;TAP TO BEGIN</div>
-  <div class="build">build 2026-12-16 19:38 UTC &middot; <a href="privacy.html" onclick="event.stopPropagation()">privacy</a></div>
+  <div class="build">build 2026-12-16 19:58 UTC &middot; <a href="privacy.html" onclick="event.stopPropagation()">privacy</a></div>
 </div>
 
 <script>
@@ -1429,7 +1438,7 @@ let phase="", seenIntro=false;
 function refreshMeta(){ document.getElementById("meta").textContent=`LIFE ${STATE.lives||1} \u00b7 WEB ${String(foundCount()).padStart(2,"0")}/${TOTAL}`; }
 function resetCinema(){ const hy=document.getElementById("hymn"); if(hy) hy.classList.remove("on"); runToken++; stopVO(); typing=false; forkEl.classList.remove("on"); qwrap.classList.remove("in"); bubWrap.innerHTML="";
   document.getElementById("caption").style.opacity=1; gradeEl.classList.remove("inward"); clearLines(); setLabel(""); }
-function cinema(){ resetCinema(); blinkOpen(); stopHeart(); document.body.classList.add("cine"); gradeEl.classList.remove("panel"); refreshMeta(); window.scrollTo(0,0); }
+function cinema(){ if(typeof againBtn!=="undefined") againBtn.classList.remove("on"); resetCinema(); blinkOpen(); stopHeart(); document.body.classList.add("cine"); gradeEl.classList.remove("panel"); refreshMeta(); window.scrollTo(0,0); }
 function panel(art, mood){ resetCinema(); blinkOpen(); stopHeart(); document.body.classList.remove("cine"); gradeEl.classList.add("panel"); showArt(art, true); MUSIC.scene(mood); }
 document.getElementById("hud").addEventListener("click",ev=>{ ev.stopPropagation(); go("web"); });
 
@@ -1452,7 +1461,18 @@ renderTitle = async function(){
   panel(...SCREENS.title); V1.renderTitle();
   const row=[...document.querySelectorAll("#app .center")].find(e=>e.textContent.includes("Step into the sand"));
   if(row){ const b=document.createElement("span"); b.className="cta ghost"; b.textContent="\u25b6 Hear the story";
-    b.onclick=()=>{ homeTold=false; renderTitle(); }; row.appendChild(b); }
+    b.onclick=()=>{ homeTold=false; renderTitle(); }; row.appendChild(b);
+    const r=loadResume();
+    if(r){ const c=document.createElement("span"); c.className="cta resume"; c.textContent="\u21bb Continue your walk \u2014 "+STORY[r.fork].scene.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());
+      c.onclick=()=>{ initAudio(); startLifeClock(); trail=r.trail||[]; seenIntro=true; go(r.fork); }; row.insertBefore(c,row.firstChild);
+      const st=[...row.children].find(e=>e.textContent.includes("Step into the sand")); if(st) st.textContent="Begin a new walk"; }
+    if(foundCount() || r){ const w=document.createElement("button"); w.className="wipe"; w.textContent="Start over completely";
+      let armed=null;
+      w.onclick=()=>{ if(!armed){ w.classList.add("armed"); w.textContent="Tap again to erase all your lit strands, crowns and lives";
+          armed=setTimeout(()=>{ armed=null; w.classList.remove("armed"); w.textContent="Start over completely"; },5000); return; }
+        clearTimeout(armed); clearResume(); try{ localStorage.removeItem(KEY); sessionStorage.removeItem("reborn_hint"); }catch(e){}
+        STATE=loadState(); setHint(null); refreshMeta(); homeTold=false; renderTitle(); };
+      row.parentNode.insertBefore(w,row.nextSibling); } }
 };
 renderStageCompare = function(s){ panel(...SCREENS.stage); V1.renderStageCompare(s); };
 renderMeet         = function(c){ panel(...SCREENS.meet);  V1.renderMeet(c); };
@@ -1565,18 +1585,39 @@ async function leavePanel(){
   const p=document.getElementById("panel"); p.classList.add("leaving"); gradeEl.classList.remove("panel");
   await pause(900); p.classList.remove("leaving");
 }
+/* resume: where this player last stood (Reborn-only; v1's progress state is untouched) */
+const RKEY="reborn_resume";
+function saveResume(id){ try{ localStorage.setItem(RKEY, JSON.stringify({fork:id, trail:trail.slice()})); }catch(e){} }
+function loadResume(){ try{ const r=JSON.parse(localStorage.getItem(RKEY)); if(r && STORY[r.fork] && STORY[r.fork].type==="fork") return r; }catch(e){} return null; }
+function clearResume(){ try{ localStorage.removeItem(RKEY); }catch(e){} }
+/* hear it again: once per scene, replays that scene's narration, the life clock waits */
+const againBtn=document.getElementById("againbtn"); let againUsed=false, againFn=null;
+againBtn.addEventListener("click",ev=>{ ev.stopPropagation(); if(againFn && !againUsed){ againUsed=true; againBtn.classList.remove("on"); againFn(); } });
 renderFork = async function(id){
   const n=STORY[id], sc=SCENES[id];
-  await leavePanel();
+  await leavePanel(); saveResume(id); againUsed=false; againFn=null; againBtn.classList.remove("on");
   lastKind="story"; lastView=id; onFork=true; currentFork=id; audioForScreen(); updateVeil();   // as v1's renderFork
   cinema(); const tok=runToken;
   phase="story"; preloadNext(id); showArt(sc.art); MUSIC.scene(sc.mood); setLabel(n.scene);
   if(!await playBeats(sc.beats,false)) return;
   await pause(500); if(tok!==runToken) return;
-  phase="fork"; document.getElementById("caption").style.opacity=0; gradeEl.classList.add("inward"); forkEl.classList.add("on");
-  lookInward(); startHeart();
-  if(sc.q){ qEl.textContent=sc.q.t; qwrap.style.display=""; setTimeout(()=>qwrap.classList.add("in"),120); playVO(sc.q.vo); }
-  else qwrap.style.display="none";
+  const openFork=()=>{
+    phase="fork"; document.getElementById("caption").style.opacity=0; gradeEl.classList.add("inward"); forkEl.classList.add("on");
+    lookInward(); startHeart();
+    if(sc.q){ qEl.textContent=sc.q.t; qwrap.style.display=""; setTimeout(()=>qwrap.classList.add("in"),120); playVO(sc.q.vo); }
+    else qwrap.style.display="none";
+    if(!againUsed && sc.beats.length) againBtn.classList.add("on");
+  };
+  openFork();
+  againFn=async()=>{
+    if(phase!=="fork" || tok!==runToken) return;
+    phase="replay"; onFork=false; stopVO(); stopHeart(); forkEl.classList.remove("on"); qwrap.classList.remove("in");
+    gradeEl.classList.remove("inward"); document.getElementById("caption").style.opacity=1; showArt(sc.art);
+    camTo(layerTop, 1.12, 1500, "ease-out", pathOf(sc.art)[0]);
+    if(!await playBeats(sc.beats,false)) return;
+    await pause(400); if(tok!==runToken) return;
+    onFork=true; openFork();
+  };
   const order = n.choices.map((c,i)=>i); const shown = n.choices.length>1 ? shuffle(order) : order;   // v1 shuffles too
   const thread = n.choices.length>1 ? threadChoice(id) : -1;
   shown.forEach((ci,idx)=>{ const c=n.choices[ci];
@@ -1585,7 +1626,7 @@ renderFork = async function(id){
     bubWrap.appendChild(b);
     setTimeout(()=>{ if(tok===runToken) b.classList.add("rise"); }, (sc.q?1400:500) + idx*560);
     b.addEventListener("click",async ev=>{ ev.stopPropagation();
-      if(phase!=="fork" || tok!==runToken || timeUp) return; phase="chosen";
+      if(phase!=="fork" || tok!==runToken || timeUp) return; phase="chosen"; againBtn.classList.remove("on");
       [...bubWrap.children].forEach(x=>{ if(x!==b){x.classList.remove("rise"); x.classList.add("gone");} });
       b.classList.remove("rise"); b.classList.add("chosen"); qwrap.classList.remove("in"); stopVO();
       stopHeart(); await pause(900); if(tok!==runToken) return;
@@ -1598,7 +1639,7 @@ renderFork = async function(id){
 
 /* ---------- the verdict: narrated ending, then v1's own result screen (which records the path) ---------- */
 renderLeaf = async function(id){
-  await leavePanel();
+  await leavePanel(); clearResume(); againBtn.classList.remove("on");
   const sc=SCENES[id]; onFork=false; hideVeil();
   cinema(); const tok=runToken; phase="leaf";
   showArt(sc.art); MUSIC.scene(sc.mood); setLabel(kmeta(id).nm);
