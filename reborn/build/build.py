@@ -52,7 +52,7 @@ def rel(path):  # URL relative to the page at the repo root, fingerprinted so ph
 PRESENT = {
   "fork1":("cast","suspense"),
   "f_accept":("begged","lament"), "b_freeze":("resigned","lament"), "b_fawn":("circle","lament"),
-  "f_resist":("wrath","fury"), "b_fight":("rage","fury"), "b_flight":("hidden","veil"), "b_strike":("wrath","fury"),
+  "f_resist":("refusal","fury"), "b_fight":("rage","fury"), "b_flight":("hidden","veil"), "b_strike":("march","fury"),
   "f_win":("throne","fury"), "b_vengeful":("throne","fury"), "b_merciful":("throne","veil"), "b_humbled":("fallen","lament"),
   "f_unite":("exile","suspense"), "b_tyrant":("throne","fury"), "b_coll":("exile","suspense"), "rk_lenders":("rage","suspense"),
   "b_hunters":("river","river"), "f_return":("free","river"),
@@ -62,7 +62,7 @@ PRESENT = {
   # verdicts
   "freeze":("resigned","lament"), "vengeful":("throne","fury"), "bitter_rubble":("fallen","lament"),
   "tyrant":("throne","fury"), "hunted_own":("rage","fury"), "fight":("rage","fury"), "bypass":("split","veil"),
-  "fawn":("circle","lament"), "flight":("veiled","veil"), "merciful":("throne","veil"),
+  "fawn":("circle","lament"), "flight":("hidden","veil"), "merciful":("throne","veil"),
   "straight":("river","river"), "stay":("free","river"), "humbled":("river","river"),
   "lc_freeze":("free","river"), "lc_fawn":("river","river"), "lc_fight":("free","river"),
   "lc_flight":("river","river"), "lc_bypass":("free","river"),
@@ -72,26 +72,31 @@ PRESENT = {
 # Cinematic direction per painting: f = where Kavasha's eyes go (x, y as fractions of the picture);
 # fire = a light source that flickers; fx = living details: embers, dust, shimmer (water), glow (the divine).
 ART_FX = {
-  "cast":     {"f": [.72, .38], "fire": [.52, .63], "fx": ["embers"]},
-  "circle":   {"f": [.62, .44], "fire": [.60, .68], "fx": ["embers", "dust"]},
-  "begged":   {"f": [.48, .30], "fx": ["dust"]},       "exile": {"f": [.48, .30], "fx": ["dust"]},
-  "resigned": {"f": [.45, .56], "fx": ["dust"]},       "fallen": {"f": [.45, .62], "fx": ["dust"]},
-  "refusal":  {"f": [.70, .28], "fire": [.30, .70], "fx": ["embers"]},
-  "rage":     {"f": [.50, .27], "fx": ["embers"]},     "wrath": {"f": [.50, .27], "fx": ["embers"]},
-  "hidden":   {"f": [.50, .36], "fx": ["dust"]},       "veiled": {"f": [.50, .36], "fx": ["dust"]},
-  "throne":   {"f": [.52, .28], "fire": [.05, .32], "fx": ["dust"]},
-  "victory":  {"f": [.62, .27], "fire": [.48, .62], "fx": ["embers"]},
-  "march":    {"f": [.36, .62], "fx": ["dust"]},
-  "lenders":  {"f": [.50, .47], "fire": [.80, .42], "fx": ["dust", "embers"]},
-  "following":{"f": [.66, .46], "fx": ["shimmer", "dust"]},
-  "forbidden":{"f": [.45, .48], "fire": [.30, .32], "fx": ["shimmer"]},
-  "staffs":   {"f": [.48, .48], "fire": [.40, .73], "fx": ["embers"]},
-  "theboy":   {"f": [.76, .70], "fire": [.50, .52], "fx": ["embers"]},
-  "recognition": {"f": [.70, .52], "fire": [.30, .55], "fx": ["embers"]},
-  "crack":    {"f": [.30, .45], "fire": [.72, .55], "fx": ["glow"]},
-  "worship":  {"f": [.60, .38], "fire": [.40, .62], "fx": ["embers", "glow"]},
-  "split":    {"f": [.30, .45], "fx": ["glow"]},
-  "river":    {"f": [.50, .30], "fx": ["shimmer", "glow"]}, "free": {"f": [.50, .30], "fx": ["shimmer", "glow"]},
+  "cast":     {"f": [.56, .30], "path": [[.45, .22], [.58, .30], [.22, .45], [.60, .70]], "fire": [.60, .74], "fx": ["embers"]},
+  "exile":    {"f": [.30, .42], "path": [[.55, .55], [.30, .42], [.60, .30]], "fire": [.24, .47], "fx": ["dust"]},
+  "begged":   {"f": [.33, .55], "path": [[.45, .35], [.33, .55], [.55, .62]], "fire": [.64, .55], "fx": ["dust", "embers"]},
+  "resigned": {"f": [.47, .62], "path": [[.60, .35], [.47, .62]], "fire": [.73, .40], "fx": ["dust"]},
+  "circle":   {"f": [.40, .40], "path": [[.55, .30], [.40, .40], [.62, .62]], "fire": [.64, .63], "fx": ["embers"]},
+  "fallen":   {"f": [.38, .55], "path": [[.50, .25], [.38, .55], [.55, .72]], "fx": ["dust"]},
+  "refusal": {"f": [.42, .38], "path": [[.70, .45], [.42, .38]], "fire": [.82, .70], "fx": ["embers"]},
+  "rage":     {"f": [.52, .24], "path": [[.50, .45], [.52, .24], [.82, .66]], "fire": [.85, .66], "fx": ["embers"]},
+  "wrath":    {"f": [.50, .27], "fx": ["embers"]},
+  "hidden":   {"f": [.45, .36], "path": [[.50, .20], [.45, .36], [.70, .40]], "fire": [.13, .22], "fx": ["dust"]},
+  "veiled":   {"f": [.50, .36], "fx": ["dust"]},
+  "throne":   {"f": [.62, .28], "path": [[.50, .70], [.62, .28], [.20, .30]], "fire": [.37, .26], "fx": ["embers"]},
+  "victory": {"f": [.55, .22], "path": [[.40, .55], [.55, .22], [.12, .38]], "fire": [.60, .73], "fx": ["embers"]},
+  "march": {"f": [.70, .53], "path": [[.40, .20], [.70, .53]], "fx": ["dust"]},
+  "lenders": {"f": [.48, .33], "path": [[.50, .20], [.48, .33]], "fire": [.65, .38], "fx": ["dust", "embers"]},
+  "following": {"f": [.18, .38], "path": [[.65, .30], [.18, .38]], "fx": ["shimmer", "dust"]},
+  "forbidden": {"f": [.20, .42], "path": [[.75, .30], [.20, .42]], "fire": [.78, .34], "fx": ["shimmer"]},
+  "staffs": {"f": [.40, .37], "path": [[.50, .20], [.40, .37]], "fire": [.88, .70], "fx": ["embers"]},
+  "theboy": {"f": [.30, .25], "path": [[.30, .25], [.72, .58]], "fire": [.55, .70], "fx": ["embers"]},
+  "recognition": {"f": [.45, .33], "path": [[.50, .15], [.45, .33], [.75, .32]], "fire": [.07, .37], "fx": ["embers"]},
+  "crack": {"f": [.65, .28], "path": [[.35, .30], [.65, .28], [.62, .42]], "fire": [.25, .38], "fx": ["glow"]},
+  "worship": {"f": [.75, .30], "path": [[.75, .30], [.20, .30]], "fire": [.45, .62], "fx": ["embers", "glow"]},
+  "split":    {"f": [.50, .28], "path": [[.30, .45], [.70, .45], [.50, .28]], "fx": ["glow"]},
+  "river":    {"f": [.40, .45], "path": [[.60, .25], [.40, .45], [.70, .70]], "fx": ["shimmer", "glow"]},
+  "free":     {"f": [.40, .38], "path": [[.70, .45], [.40, .38]], "fx": ["shimmer", "glow"]},
   "cosmos":   {"f": [.50, .14], "fx": ["glow"]},
 }
 # v1's own screens (title, web, stage faces, crowns, meet/checkout): painting + mood behind them
@@ -118,15 +123,17 @@ GLOW = {"fury":"b-em", "veil":"b-veil", "river":"b-ri", "lament":"b-la", "suspen
 # the home page, narrated: the legend over the paintings, then the invitation to find every path
 HOME = [
   {"art":img("cast"), "mood":"lament", "lines":[
-    {"t":"They called him the son of a slave.", "vo":vo("i0")},
-    {"t":"Kavaṣa Ailūṣa — no Brahmin, they said. A gambler. Unclean.", "vo":vo("i1")},
-    {"t":"On the banks of the Sarasvatī, the seers turned their backs,", "vo":vo("i2")},
-    {"t":"and drove him from the fire they would not share.", "vo":vo("i3")}]},
+    {"t":"On the banks of the Sarasvatī, the seers sat around their sacred fire.", "vo":vo("o0")},
+    {"t":"Among them sat a boy — Kavaṣa Ailūṣa. Thirsty. Hoping.", "vo":vo("o1")},
+    {"t":"“A slave-woman's son,” they said. “A gambler. No Brahmin. We will not eat with you.”", "vo":vo("o2"), "cls":"accuse"}]},
   {"art":img("exile"), "mood":"lament", "lines":[
-    {"t":"Into the desert they sent him, to die of thirst.", "vo":vo("i4")}]},
+    {"t":"And they drove him into the desert, so that thirst would take him —", "vo":vo("o3")},
+    {"t":"and he would never drink the Sarasvatī's water again.", "vo":vo("o4")}]},
   {"art":img("river"), "mood":"river", "lines":[
-    {"t":"In the old telling, dying of thirst, he turned inward — and saw the hymn to the Waters.", "vo":vo("h0")},
-    {"t":"And the Sarasvatī changed her course to answer him.", "vo":vo("h1")}]},
+    {"t":"Alone, dying of thirst, he did not beg. He did not curse.", "vo":vo("o5")},
+    {"t":"He turned inward. And there, he saw a hymn — a hymn to the Waters.", "vo":vo("o6")},
+    {"t":"And the Sarasvatī left her course, and ran across the desert to find him.", "vo":vo("o7")},
+    {"t":"She circled him, and the dry sand turned green around his knees.", "vo":vo("o8")}]},
   {"art":img("cosmos"), "mood":"veil", "lines":[
     {"t":"But every other path he could have taken from that moment still waits in the sand.", "vo":vo("h2")},
     {"t":"You are Kavasha. Walk one life — then come back, and ask: what if I had chosen otherwise?", "vo":vo("h3")},
@@ -321,12 +328,35 @@ body.cine #panel{display:none}
 #veil .veil-reinc .r-line{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px}
 #veil .cta{font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:13px 20px}
 
+/* the hymn, floating */
+#hymn{position:fixed;left:0;right:0;top:20%;z-index:21;text-align:center;pointer-events:none;opacity:0;padding:0 18px}
+#hymn .sa{font-family:"Tiro Devanagari Sanskrit",serif;font-size:clamp(24px,6.6vw,38px);line-height:1.6;color:#ffe2a0;
+  text-shadow:0 0 18px rgba(255,200,110,.85),0 0 42px rgba(255,170,80,.45),0 2px 8px #000}
+#hymn .sa span{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(14px);transition:opacity 1.2s ease,filter 1.2s ease,transform 1.6s ease}
+#hymn .sa span.on{opacity:1;filter:blur(0);transform:none}
+#hymn .tr{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(14px,3.8vw,18px);color:#f3ead6;opacity:.8;margin-top:.6em;text-shadow:0 1px 8px #000}
+#hymn .src{font-family:"Cinzel",serif;font-size:11px;letter-spacing:.12em;color:#e8b863;opacity:.7;margin-top:.5em}
+#hymn.on{animation:hymnfloat 13s ease-in-out forwards}
+@keyframes hymnfloat{0%{opacity:0;transform:translateY(30px)}12%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+/* leaving a panel for a scene: a slow fade, not a cut */
+#panel{transition:opacity .9s ease}
+#panel.leaving{opacity:0}
+#panel .wrap{animation:panelin .9s ease both}
+@keyframes panelin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* skip (home narration) */
 #skip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:32;display:none;
   font-family:"Cinzel",serif;font-size:13px;letter-spacing:.1em;color:var(--ink);background:rgba(11,7,5,.55);border:1px solid rgba(232,184,99,.4);
   border-radius:999px;padding:10px 18px;cursor:pointer;backdrop-filter:blur(3px)}
 body.cine #skip.on{display:block}
 /* hint: a corner button, opened only by the player */
+#againbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:33;display:none;
+  font-family:"Cinzel",serif;font-size:12px;letter-spacing:.1em;color:var(--bone);background:rgba(11,7,5,.6);border:1px solid rgba(243,234,214,.35);
+  border-radius:999px;padding:9px 15px;cursor:pointer;backdrop-filter:blur(3px)}
+#againbtn.on{display:block}
+body:not(.cine) #againbtn{display:none}
+#panel .cta.resume{background:linear-gradient(180deg,#6fd0de,#3f9fb0);color:#06201f}
+#panel .wipe{display:block;margin:18px auto 0;background:none;border:none;color:var(--muted);font-family:"Cinzel",serif;font-size:12px;letter-spacing:.06em;cursor:pointer;text-decoration:underline}
+#panel .wipe.armed{color:#ff9a63}
 #hintbtn{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:33;display:none;
   font-family:"Cinzel",serif;font-size:12px;letter-spacing:.12em;color:#f3cf72;background:rgba(11,7,5,.6);border:1px solid rgba(243,207,114,.55);
   border-radius:999px;padding:9px 15px;cursor:pointer;backdrop-filter:blur(3px);box-shadow:0 0 18px -6px rgba(243,207,114,.7)}
@@ -369,6 +399,23 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
 #start .go{margin-top:2.2em;font-family:"Cinzel",serif;font-size:13px;letter-spacing:.22em;color:var(--mute);animation:pulse 2.2s ease-in-out infinite}
 #start .build{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.12em;color:var(--mute);opacity:.45}
 #start .build a{color:var(--mute)}
+/* the spider drops on its silk */
+#drop{position:absolute;top:0;left:80%;width:0;height:0;pointer-events:none;transform-origin:0 0}
+#drop .silk{position:absolute;left:0;top:0;width:1px;height:1px;background:linear-gradient(rgba(243,207,114,.15),rgba(243,207,114,.75));transform-origin:0 0;transform:scaleY(0)}
+#drop .dspider{position:absolute;left:-34px;top:0;width:68px;height:68px;opacity:0;filter:drop-shadow(0 0 10px rgba(217,164,65,.55))}
+#drop .dspider svg{width:100%;height:100%;transform:rotate(180deg)}
+#drop .dspider .legsA,#drop .dspider .legsB{transform-box:fill-box;transform-origin:50% 50%;animation:legstep 1.6s ease-in-out infinite}
+#drop .dspider .legsB{animation-delay:-.8s}
+@media (prefers-reduced-motion:reduce){#drop{display:none}}
+#startopts{display:none;flex-direction:column;align-items:center;gap:12px;margin-top:2em;width:min(320px,86vw)}
+#startopts.on{display:flex}
+#startopts button{width:100%;font-family:"Cinzel",serif;font-weight:600;font-size:13px;letter-spacing:.08em;border-radius:999px;padding:14px 18px;cursor:pointer;border:none}
+#startopts .resume{background:linear-gradient(180deg,#6fd0de,#3f9fb0);color:#06201f;box-shadow:0 8px 26px -10px rgba(110,210,222,.9)}
+#startopts .fresh{background:linear-gradient(180deg,#f3cf72,#d9a441);color:#1a0c07}
+#startopts .small{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;font-size:14px;color:var(--mute);margin-top:-4px}
+#startopts .wipe{background:none;color:var(--mute);font-weight:500;font-size:12px;text-decoration:underline;padding:6px}
+#startopts .wipe.armed{color:#ff9a63}
+body.hasopts #start .go{display:none}
 #start.hide{opacity:0;pointer-events:none;transition:opacity 1s ease}
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:.75}}
 @media (prefers-reduced-motion:reduce){body.cine #cam{animation:none}#grain{animation:none}.lid{display:none}.art.live{animation:none}.bub.rise{animation:none;opacity:1;transform:none}#embers{display:none}.ln.cursor::after{animation:none}#start .go{animation:none}}
@@ -387,7 +434,9 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
 <div id="fork"><div id="qwrap"><div class="role">YOU ARE KAVASHA</div><div id="qtext"></div></div><div id="bubbles"></div></div>
 <div id="panel"><div class="wrap" id="app"></div></div>
 <button id="skip">SKIP &#8250;</button>
+<div id="hymn"><div class="sa"></div><div class="tr">pra devatrā brahmaṇe gātur etu · apo acchā manaso na prayukti</div><div class="src">Ṛgveda 10.30 · the hymn to the Waters, seen by Kavaṣa Ailūṣa</div></div>
 <button id="hintbtn" aria-label="hint">&#10022; HINT</button>
+<button id="againbtn" aria-label="hear it again">&#8634; HEAR IT AGAIN</button>
 <div id="hintsheet"><div class="card"><button class="x" aria-label="close">&#10005;</button>
   <h4>&#10022; A HINT FROM THE WEB</h4><p class="lead"></p><div class="out"></div>
   <button class="hb" data-a="show">&#10022; Show me a hidden Kavasha</button></div></div>
@@ -396,6 +445,8 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
   <h1>KAVASHA</h1>
   <div class="sb">The thirst that would not die</div>
   <div class="go">&#9654;&ensp;TAP TO BEGIN</div>
+  <div id="startopts"></div>
+  <div id="drop"><div class="silk"></div><div class="dspider"></div></div>
   <div class="build">build __BUILD__ &middot; <a href="privacy.html" onclick="event.stopPropagation()">privacy</a></div>
 </div>
 
@@ -415,24 +466,35 @@ function preloadNext(id){ const n=STORY[id]; if(n && n.choices) n.choices.forEac
 let layerTop=document.getElementById("artA"), layerBot=document.getElementById("artB"), curArt=null;
 /* the camera is Kavasha's eyes: start wide, drift toward what he is looking at, move in at the choice */
 function focusOf(key){ return (FX[key]&&FX[key].f)||[.5,.42]; }
-function camTo(el, scale, ms, easing){
+function shotT(pt, s){                              // frame point pt at scale s, never showing an edge
+  const lim=(s-1)/2*100, cl=v=>Math.max(-lim,Math.min(lim,v));
+  return `translate(${cl(-(pt[0]-.5)*s*100).toFixed(2)}%, ${cl(-(pt[1]-.5)*s*100).toFixed(2)}%) scale(${s})`;
+}
+let camPt=[.5,.45], camS=1.04;
+function camTo(el, scale, ms, easing, pt){
+  if(pt) camPt=pt; camS=scale;
   if(reduce){ el.style.transform=""; return; }
   const cur=getComputedStyle(el).transform; el.getAnimations().forEach(a=>a.cancel());
-  el.animate([{transform:cur==="none"?"scale(1.04)":cur},{transform:`scale(${scale})`}],{duration:ms,easing:easing||"ease-in-out",fill:"forwards"});
+  el.animate([{transform:cur==="none"?shotT(camPt,1.04):cur},{transform:shotT(camPt,scale)}],{duration:ms,easing:easing||"ease-in-out",fill:"forwards"});
+}
+function pathOf(key){ const c=FX[key]||{}; return c.path || [[.5,.42], focusOf(key)]; }
+function camShot(i){                                 // one camera move per narrated line: pan to the next point, push a little closer
+  if(!curArt) return; const P=pathOf(curArt), pt=P[Math.min(i,P.length-1)];
+  camTo(layerTop, 1.12+Math.min(i,4)*0.045, 7000, "cubic-bezier(.45,.05,.3,1)", pt);
 }
 function showArt(key, wide){
   if(!key) return;
   if(key===curArt){ return; }
   curArt=key; preload(key);
   [layerTop,layerBot]=[layerBot,layerTop];
-  const f=focusOf(key); layerTop.style.transformOrigin=`${f[0]*100}% ${f[1]*100}%`;
+  const P=pathOf(key); camPt=P[0]; layerTop.style.transformOrigin="50% 50%";
   layerTop.style.backgroundImage=`url(${IMG[key]})`;
-  layerTop.getAnimations().forEach(a=>a.cancel()); layerTop.style.transform="scale(1.04)";
+  layerTop.getAnimations().forEach(a=>a.cancel()); layerTop.style.transform=shotT(camPt,1.05);
   layerTop.classList.add("show"); layerBot.classList.remove("show");
-  camTo(layerTop, wide?1.10:1.20, wide?30000:18000, "cubic-bezier(.25,.1,.25,1)");
+  camTo(layerTop, wide?1.10:1.16, wide?30000:9000, "cubic-bezier(.25,.1,.25,1)", camPt);
   setFX(key);
 }
-function lookInward(){ camTo(layerTop, 1.36, 2800, "cubic-bezier(.45,0,.2,1)"); }
+function lookInward(){ camTo(layerTop, 1.38, 2800, "cubic-bezier(.45,0,.2,1)", focusOf(curArt)); }
 const lidsOn=()=>document.body.classList.add("blink"), lidsOff=()=>document.body.classList.remove("blink");
 async function blinkClose(){ if(reduce) return; lidsOn(); await pause(300); }
 function blinkOpen(){ setTimeout(lidsOff, 140); }
@@ -479,10 +541,10 @@ function typeLine(obj, q){
   });
 }
 async function playBeats(beats, q){
-  const tok=runToken;
+  const tok=runToken; let lineNo=0;
   for(const b of beats){
     clearLines(); await pause(500); if(tok!==runToken) return false;
-    for(const ln of b){ await typeLine(ln,q); if(tok!==runToken) return false; await pause(800); if(tok!==runToken) return false; }
+    for(const ln of b){ camShot(lineNo++); if(/\bhymn\b/i.test(ln.t)) floatHymn(); await typeLine(ln,q); if(tok!==runToken) return false; await pause(800); if(tok!==runToken) return false; }
     await pause(300);
   }
   const cur=linesEl.querySelector(".cursor"); if(cur) cur.classList.remove("cursor");
@@ -498,9 +560,9 @@ setInterval(()=>{ if(timeUp && document.body.classList.contains("cine") && (typi
 const forkEl=document.getElementById("fork"), qwrap=document.getElementById("qwrap"), qEl=document.getElementById("qtext"), bubWrap=document.getElementById("bubbles");
 let phase="", seenIntro=false;
 function refreshMeta(){ document.getElementById("meta").textContent=`LIFE ${STATE.lives||1} · WEB ${String(foundCount()).padStart(2,"0")}/${TOTAL}`; }
-function resetCinema(){ runToken++; stopVO(); typing=false; forkEl.classList.remove("on"); qwrap.classList.remove("in"); bubWrap.innerHTML="";
+function resetCinema(){ const hy=document.getElementById("hymn"); if(hy) hy.classList.remove("on"); runToken++; stopVO(); typing=false; forkEl.classList.remove("on"); qwrap.classList.remove("in"); bubWrap.innerHTML="";
   document.getElementById("caption").style.opacity=1; gradeEl.classList.remove("inward"); clearLines(); setLabel(""); }
-function cinema(){ resetCinema(); blinkOpen(); stopHeart(); document.body.classList.add("cine"); gradeEl.classList.remove("panel"); refreshMeta(); window.scrollTo(0,0); }
+function cinema(){ if(typeof againBtn!=="undefined") againBtn.classList.remove("on"); resetCinema(); blinkOpen(); stopHeart(); document.body.classList.add("cine"); gradeEl.classList.remove("panel"); refreshMeta(); window.scrollTo(0,0); }
 function panel(art, mood){ resetCinema(); blinkOpen(); stopHeart(); document.body.classList.remove("cine"); gradeEl.classList.add("panel"); showArt(art, true); MUSIC.scene(mood); }
 document.getElementById("hud").addEventListener("click",ev=>{ ev.stopPropagation(); go("web"); });
 
@@ -523,7 +585,18 @@ renderTitle = async function(){
   panel(...SCREENS.title); V1.renderTitle();
   const row=[...document.querySelectorAll("#app .center")].find(e=>e.textContent.includes("Step into the sand"));
   if(row){ const b=document.createElement("span"); b.className="cta ghost"; b.textContent="▶ Hear the story";
-    b.onclick=()=>{ homeTold=false; renderTitle(); }; row.appendChild(b); }
+    b.onclick=()=>{ homeTold=false; renderTitle(); }; row.appendChild(b);
+    const r=loadResume();
+    if(r){ const c=document.createElement("span"); c.className="cta resume"; c.textContent="↻ Continue your walk — "+STORY[r.fork].scene.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());
+      c.onclick=()=>{ initAudio(); startLifeClock(); trail=r.trail||[]; seenIntro=true; go(r.fork); }; row.insertBefore(c,row.firstChild);
+      const st=[...row.children].find(e=>e.textContent.includes("Step into the sand")); if(st) st.textContent="Begin a new walk"; }
+    if(foundCount() || r){ const w=document.createElement("button"); w.className="wipe"; w.textContent="Start over completely";
+      let armed=null;
+      w.onclick=()=>{ if(!armed){ w.classList.add("armed"); w.textContent="Tap again to erase all your lit strands, crowns and lives";
+          armed=setTimeout(()=>{ armed=null; w.classList.remove("armed"); w.textContent="Start over completely"; },5000); return; }
+        clearTimeout(armed); clearResume(); try{ localStorage.removeItem(KEY); sessionStorage.removeItem("reborn_hint"); }catch(e){}
+        STATE=loadState(); setHint(null); refreshMeta(); homeTold=false; renderTitle(); };
+      row.parentNode.insertBefore(w,row.nextSibling); } }
 };
 renderStageCompare = function(s){ panel(...SCREENS.stage); V1.renderStageCompare(s); };
 renderMeet         = function(c){ panel(...SCREENS.meet);  V1.renderMeet(c); };
@@ -631,17 +704,44 @@ renderCrown = function(t){ panel(...SCREENS.crown); V1.renderCrown(t);
   if(t==="king"){ const r=webReading(); const narr=document.querySelector("#app p.narr"); if(r) placeAfter(narr, r); } };
 
 /* ---------- the fork: v1's screen state, Reborn's cinematic scene ---------- */
+async function leavePanel(){
+  if(document.body.classList.contains("cine")) return;
+  const p=document.getElementById("panel"); p.classList.add("leaving"); gradeEl.classList.remove("panel");
+  await pause(900); p.classList.remove("leaving");
+}
+/* resume: where this player last stood (Reborn-only; v1's progress state is untouched) */
+const RKEY="reborn_resume";
+function saveResume(id){ try{ localStorage.setItem(RKEY, JSON.stringify({fork:id, trail:trail.slice()})); }catch(e){} }
+function loadResume(){ try{ const r=JSON.parse(localStorage.getItem(RKEY)); if(r && STORY[r.fork] && STORY[r.fork].type==="fork") return r; }catch(e){} return null; }
+function clearResume(){ try{ localStorage.removeItem(RKEY); }catch(e){} }
+/* hear it again: once per scene, replays that scene's narration, the life clock waits */
+const againBtn=document.getElementById("againbtn"); let againUsed=false, againFn=null;
+againBtn.addEventListener("click",ev=>{ ev.stopPropagation(); if(againFn && !againUsed){ againUsed=true; againBtn.classList.remove("on"); againFn(); } });
 renderFork = async function(id){
   const n=STORY[id], sc=SCENES[id];
+  await leavePanel(); saveResume(id); againUsed=false; againFn=null; againBtn.classList.remove("on");
   lastKind="story"; lastView=id; onFork=true; currentFork=id; audioForScreen(); updateVeil();   // as v1's renderFork
   cinema(); const tok=runToken;
   phase="story"; preloadNext(id); showArt(sc.art); MUSIC.scene(sc.mood); setLabel(n.scene);
   if(!await playBeats(sc.beats,false)) return;
   await pause(500); if(tok!==runToken) return;
-  phase="fork"; document.getElementById("caption").style.opacity=0; gradeEl.classList.add("inward"); forkEl.classList.add("on");
-  lookInward(); startHeart();
-  if(sc.q){ qEl.textContent=sc.q.t; qwrap.style.display=""; setTimeout(()=>qwrap.classList.add("in"),120); playVO(sc.q.vo); }
-  else qwrap.style.display="none";
+  const openFork=()=>{
+    phase="fork"; document.getElementById("caption").style.opacity=0; gradeEl.classList.add("inward"); forkEl.classList.add("on");
+    lookInward(); startHeart();
+    if(sc.q){ qEl.textContent=sc.q.t; qwrap.style.display=""; setTimeout(()=>qwrap.classList.add("in"),120); playVO(sc.q.vo); }
+    else qwrap.style.display="none";
+    if(!againUsed && sc.beats.length) againBtn.classList.add("on");
+  };
+  openFork();
+  againFn=async()=>{
+    if(phase!=="fork" || tok!==runToken) return;
+    phase="replay"; onFork=false; stopVO(); stopHeart(); forkEl.classList.remove("on"); qwrap.classList.remove("in");
+    gradeEl.classList.remove("inward"); document.getElementById("caption").style.opacity=1; showArt(sc.art);
+    camTo(layerTop, 1.12, 1500, "ease-out", pathOf(sc.art)[0]);
+    if(!await playBeats(sc.beats,false)) return;
+    await pause(400); if(tok!==runToken) return;
+    onFork=true; openFork();
+  };
   const order = n.choices.map((c,i)=>i); const shown = n.choices.length>1 ? shuffle(order) : order;   // v1 shuffles too
   const thread = n.choices.length>1 ? threadChoice(id) : -1;
   shown.forEach((ci,idx)=>{ const c=n.choices[ci];
@@ -650,7 +750,7 @@ renderFork = async function(id){
     bubWrap.appendChild(b);
     setTimeout(()=>{ if(tok===runToken) b.classList.add("rise"); }, (sc.q?1400:500) + idx*560);
     b.addEventListener("click",async ev=>{ ev.stopPropagation();
-      if(phase!=="fork" || tok!==runToken || timeUp) return; phase="chosen";
+      if(phase!=="fork" || tok!==runToken || timeUp) return; phase="chosen"; againBtn.classList.remove("on");
       [...bubWrap.children].forEach(x=>{ if(x!==b){x.classList.remove("rise"); x.classList.add("gone");} });
       b.classList.remove("rise"); b.classList.add("chosen"); qwrap.classList.remove("in"); stopVO();
       stopHeart(); await pause(900); if(tok!==runToken) return;
@@ -663,6 +763,7 @@ renderFork = async function(id){
 
 /* ---------- the verdict: narrated ending, then v1's own result screen (which records the path) ---------- */
 renderLeaf = async function(id){
+  await leavePanel(); clearResume(); againBtn.classList.remove("on");
   const sc=SCENES[id]; onFork=false; hideVeil();
   cinema(); const tok=runToken; phase="leaf";
   showArt(sc.art); MUSIC.scene(sc.mood); setLabel(kmeta(id).nm);
@@ -677,6 +778,16 @@ renderLeaf = async function(id){
   else if(threadMissed && STATE.found[HINT]){ setHint(null); }
 };
 
+/* ---------- the hymn ---------- */
+const HYMN="प्र देवत्रा ब्रह्मणे गातुरेतु अपो अच्छा मनसो न प्रयुक्ति । महीं मित्रस्य वरुणस्य धासिं पृथुज्रयसे रीरधा सुवृक्तिम् ॥";
+let hymnT=null;
+function floatHymn(){
+  const h=document.getElementById("hymn"), sa=h.querySelector(".sa");
+  sa.innerHTML=HYMN.split(" ").map(w=>`<span>${w}</span>`).join(" ");
+  h.classList.remove("on"); void h.offsetWidth; h.classList.add("on");
+  [...sa.children].forEach((w,i)=>setTimeout(()=>w.classList.add("on"), 500+i*380));
+  clearTimeout(hymnT); hymnT=setTimeout(()=>h.classList.remove("on"),13500);
+}
 /* ---------- living paintings: embers, dust, water shimmer, divine glow, flickering firelight ---------- */
 const cv=document.getElementById("embers"), cx=cv.getContext("2d"); let W,H,parts=[], MODES=["embers"], FIRE=null;
 const flickerEl=document.getElementById("flicker");
@@ -730,7 +841,8 @@ const MUSIC=(function(){
   function fade(a,to,ms,cb){ if(!a) return; const from=a.volume, t0=performance.now();
     (function st(now){ const k=Math.min(1,(now-t0)/ms); a.volume=Math.max(0,Math.min(1,from+(to-from)*k));
       if(k<1) requestAnimationFrame(st); else if(cb) cb(); })(t0); }
-  function level(m){ return (on.v? TARGET[m]:0) * (ducked?0.35:1); }
+  let gate=false;
+  function level(m){ return (on.v? TARGET[m]:0) * (ducked?0.35:1) * (gate?0.5:1); }
   return {
     init(){ if(ready) return; ready=true; for(const m in MUS){ const a=new Audio(MUS[m]); a.loop=true; a.volume=0; a.preload="auto"; el[m]=a; } },
     scene(m){ if(!ready || !el[m]) return; const prev=cur; cur=m; const a=el[m];
@@ -738,7 +850,8 @@ const MUSIC=(function(){
       if(prev&&prev!==m){ const p=el[prev]; fade(p,0,1300,()=>{try{p.pause();}catch(e){}}); } },
     duck(on_){ ducked=on_; if(cur) fade(el[cur], level(cur), 350); },
     toggle(){ on.v=!on.v; soundOn=on.v; if(cur) fade(el[cur], level(cur), 300); if(!on.v) stopVO(); return on.v; },
-    isOn(){ return on.v; }
+    isOn(){ return on.v; },
+    gate(g){ gate=g; if(cur) fade(el[cur], level(cur), g?3500:1500); }
   };
 })();
 document.getElementById("sound").addEventListener("click",ev=>{ev.stopPropagation();
@@ -747,12 +860,76 @@ document.getElementById("sound").addEventListener("click",ev=>{ev.stopPropagatio
 /* ---------- start gate (one tap unlocks audio on phones), then v1 boots ---------- */
 const startEl=document.getElementById("start");
 preload("cast");
-function begin(){
+let begun=false;
+function begin(mode){
+  if(begun) return; begun=true; document.body.classList.remove("hasopts"); MUSIC.gate(false);
   startEl.classList.add("hide"); setTimeout(()=>startEl.remove(),1100);
   MUSIC.init(); getCtx(); soundOn=true;          // v1's ghanti/conch ring through the same switch
+  const r=loadResume();
+  if(mode==="resume" && r){ homeTold=true; seenIntro=true; initAudio(); startLifeClock(); trail=r.trail||[]; go(r.fork); return; }
   boot();                                        // v1's own router: title, or the shared-web page
 }
-startEl.addEventListener("click",begin,{once:true});
+startEl.addEventListener("click",()=>{ if(!document.body.classList.contains("hasopts")) begin(); });
+MUSIC.init(); MUSIC.gate(true); MUSIC.scene("lament"); try{ getCtx(); }catch(e){}
+document.addEventListener("pointerdown",()=>{ if(!begun){ try{ getCtx(); }catch(e){} MUSIC.scene("lament"); } },{once:true});   // with choices on screen, only the buttons act
+/* the spider: drops on a single silk thread, bounces as the silk catches, sways, climbs a little, drops again */
+(function dropSpider(){
+  if(reduce) return;
+  const wrap=document.getElementById("drop"), silk=wrap.querySelector(".silk"), sp=wrap.querySelector(".dspider");
+  sp.innerHTML=SPIDER_SVG;
+  const H=()=>innerHeight;
+  function shimmer(){ if(!MUSIC.isOn()) return; const ctx=getCtx(); if(!ctx||ctx.state!=="running") return;
+    const t=ctx.currentTime, m=ctx.createGain(); m.connect(ctx.destination);
+    m.gain.setValueAtTime(.0001,t); m.gain.exponentialRampToValueAtTime(.035,t+.04); m.gain.exponentialRampToValueAtTime(.0001,t+1.1);
+    [2637,3136,3951].forEach((f,i)=>{ const o=ctx.createOscillator(); o.type="sine"; o.frequency.setValueAtTime(f,t+i*.05);
+      o.frequency.exponentialRampToValueAtTime(f*.7,t+1.0); o.connect(m); o.start(t+i*.05); o.stop(t+1.15); }); }
+  function tick(g){ if(!MUSIC.isOn()) return; const ctx=getCtx(); if(!ctx||ctx.state!=="running") return;
+    const t=ctx.currentTime, n=Math.floor(ctx.sampleRate*.05), buf=ctx.createBuffer(1,n,ctx.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(n*.12));
+    const src=ctx.createBufferSource(), bp=ctx.createBiquadFilter(), v=ctx.createGain(); src.buffer=buf; bp.type="bandpass"; bp.frequency.value=2400; bp.Q.value=4;
+    v.gain.value=g||.12; src.connect(bp); bp.connect(v); v.connect(ctx.destination); src.start(t); }
+  let Y=-90;                                                   // one value drives spider and silk together
+  const put=y=>{ Y=y; sp.style.transform=`translateY(${y-6}px)`; silk.style.transform=`scaleY(${Math.max(0,y)})`; };
+  const E={fall:t=>t*t*t, out:t=>1-Math.pow(1-t,3), io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  const to=(y,ms,ease)=>new Promise(res=>{ const y0=Y, t0=performance.now(), f=E[ease]||E.io;
+    (function st(now){ const k=Math.min(1,(now-t0)/ms); put(y0+(y-y0)*f(k)); if(k<1) requestAnimationFrame(st); else res(); })(t0); });
+  async function life(){
+    await pause(1300); if(!document.body.contains(wrap)) return;
+    const low=Math.round(H()*0.21);
+    put(-90); sp.style.opacity=1;
+    shimmer(); await to(low+18, 950, "fall");                     // the fall
+    tick(.14); await to(low-10, 260, "out"); await to(low+5, 240, "io"); await to(low, 300, "out");   // silk catches
+    wrap.animate([{transform:"rotate(-2.2deg)"},{transform:"rotate(2.2deg)"}],{duration:3200,iterations:Infinity,direction:"alternate",easing:"ease-in-out"});
+    while(document.body.contains(wrap)){
+      await pause(5500+Math.random()*3000);
+      await to(low-70, 1800, "io");                                  // climbs up its thread
+      await pause(900);
+      shimmer(); await to(low+12, 520, "fall"); tick(.08); await to(low, 380, "out");      // drops again
+    }
+  }
+  life();
+})();
+/* the first screen offers Continue / Begin from the start / Start over, when there is something to continue */
+(function startOptions(){
+  const r=loadResume(), progress=foundCount()>0, box=document.getElementById("startopts");
+  if(!r && !progress) return;
+  const title=id=>STORY[id].scene.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());
+  let html="";
+  if(r) html+=`<button class="resume">&#8635;&ensp;CONTINUE YOUR WALK</button><div class="small">${title(r.fork)} · ${foundCount()} of ${TOTAL} Kavashas found</div>`;
+  html+=`<button class="fresh">&#9654;&ensp;${r?"BEGIN FROM THE START":"BEGIN"}</button>`;
+  if(!r) html+=`<div class="small">${foundCount()} of ${TOTAL} Kavashas found · life ${STATE.lives||1}</div>`;
+  html+=`<button class="wipe">Start over completely</button>`;
+  box.innerHTML=html; box.classList.add("on"); document.body.classList.add("hasopts");
+  const stop=f=>ev=>{ ev.stopPropagation(); f(); };
+  if(r) box.querySelector(".resume").onclick=stop(()=>begin("resume"));
+  box.querySelector(".fresh").onclick=stop(()=>{ clearResume(); begin(); });
+  const w=box.querySelector(".wipe"); let armed=null;
+  w.onclick=stop(()=>{
+    if(!armed){ w.classList.add("armed"); w.textContent="Tap again to erase all your lit strands, crowns and lives";
+      armed=setTimeout(()=>{ armed=null; w.classList.remove("armed"); w.textContent="Start over completely"; },5000); return; }
+    clearTimeout(armed); clearResume(); try{ localStorage.removeItem(KEY); sessionStorage.removeItem("reborn_hint"); }catch(e){}
+    STATE=loadState(); setHint(null); refreshMeta(); begin(); });
+})();
 </script></body></html>'''
 
 if "function renderFork(" not in engine_js or "function boot(" not in engine_js:
