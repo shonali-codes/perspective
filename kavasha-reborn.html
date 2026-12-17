@@ -406,7 +406,7 @@ body.hasopts #start .go{display:none}
   <div class="go">&#9654;&ensp;TAP TO BEGIN</div>
   <div id="startopts"></div>
   <div id="drop"><div class="silk"></div><div class="dspider"></div></div>
-  <div class="build">build 2026-12-16 20:26 UTC &middot; <a href="privacy.html" onclick="event.stopPropagation()">privacy</a></div>
+  <div class="build">build 2026-12-17 04:07 UTC &middot; <a href="privacy.html" onclick="event.stopPropagation()">privacy</a></div>
 </div>
 
 <script>
@@ -1736,7 +1736,8 @@ const MUSIC=(function(){
   function fade(a,to,ms,cb){ if(!a) return; const from=a.volume, t0=performance.now();
     (function st(now){ const k=Math.min(1,(now-t0)/ms); a.volume=Math.max(0,Math.min(1,from+(to-from)*k));
       if(k<1) requestAnimationFrame(st); else if(cb) cb(); })(t0); }
-  function level(m){ return (on.v? TARGET[m]:0) * (ducked?0.35:1); }
+  let gate=false;
+  function level(m){ return (on.v? TARGET[m]:0) * (ducked?0.35:1) * (gate?0.5:1); }
   return {
     init(){ if(ready) return; ready=true; for(const m in MUS){ const a=new Audio(MUS[m]); a.loop=true; a.volume=0; a.preload="auto"; el[m]=a; } },
     scene(m){ if(!ready || !el[m]) return; const prev=cur; cur=m; const a=el[m];
@@ -1744,7 +1745,8 @@ const MUSIC=(function(){
       if(prev&&prev!==m){ const p=el[prev]; fade(p,0,1300,()=>{try{p.pause();}catch(e){}}); } },
     duck(on_){ ducked=on_; if(cur) fade(el[cur], level(cur), 350); },
     toggle(){ on.v=!on.v; soundOn=on.v; if(cur) fade(el[cur], level(cur), 300); if(!on.v) stopVO(); return on.v; },
-    isOn(){ return on.v; }
+    isOn(){ return on.v; },
+    gate(g){ gate=g; if(cur) fade(el[cur], level(cur), g?3500:1500); }
   };
 })();
 document.getElementById("sound").addEventListener("click",ev=>{ev.stopPropagation();
@@ -1755,20 +1757,32 @@ const startEl=document.getElementById("start");
 preload("cast");
 let begun=false;
 function begin(mode){
-  if(begun) return; begun=true; document.body.classList.remove("hasopts");
+  if(begun) return; begun=true; document.body.classList.remove("hasopts"); MUSIC.gate(false);
   startEl.classList.add("hide"); setTimeout(()=>startEl.remove(),1100);
   MUSIC.init(); getCtx(); soundOn=true;          // v1's ghanti/conch ring through the same switch
   const r=loadResume();
   if(mode==="resume" && r){ homeTold=true; seenIntro=true; initAudio(); startLifeClock(); trail=r.trail||[]; go(r.fork); return; }
   boot();                                        // v1's own router: title, or the shared-web page
 }
-startEl.addEventListener("click",()=>{ if(!document.body.classList.contains("hasopts")) begin(); });   // with choices on screen, only the buttons act
+startEl.addEventListener("click",()=>{ if(!document.body.classList.contains("hasopts")) begin(); });
+MUSIC.init(); MUSIC.gate(true); MUSIC.scene("lament"); try{ getCtx(); }catch(e){}
+document.addEventListener("pointerdown",()=>{ if(!begun){ try{ getCtx(); }catch(e){} MUSIC.scene("lament"); } },{once:true});   // with choices on screen, only the buttons act
 /* the spider: drops on a single silk thread, bounces as the silk catches, sways, climbs a little, drops again */
 (function dropSpider(){
   if(reduce) return;
   const wrap=document.getElementById("drop"), silk=wrap.querySelector(".silk"), sp=wrap.querySelector(".dspider");
   sp.innerHTML=SPIDER_SVG;
   const H=()=>innerHeight;
+  function shimmer(){ if(!MUSIC.isOn()) return; const ctx=getCtx(); if(!ctx||ctx.state!=="running") return;
+    const t=ctx.currentTime, m=ctx.createGain(); m.connect(ctx.destination);
+    m.gain.setValueAtTime(.0001,t); m.gain.exponentialRampToValueAtTime(.035,t+.04); m.gain.exponentialRampToValueAtTime(.0001,t+1.1);
+    [2637,3136,3951].forEach((f,i)=>{ const o=ctx.createOscillator(); o.type="sine"; o.frequency.setValueAtTime(f,t+i*.05);
+      o.frequency.exponentialRampToValueAtTime(f*.7,t+1.0); o.connect(m); o.start(t+i*.05); o.stop(t+1.15); }); }
+  function tick(g){ if(!MUSIC.isOn()) return; const ctx=getCtx(); if(!ctx||ctx.state!=="running") return;
+    const t=ctx.currentTime, n=Math.floor(ctx.sampleRate*.05), buf=ctx.createBuffer(1,n,ctx.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(n*.12));
+    const src=ctx.createBufferSource(), bp=ctx.createBiquadFilter(), v=ctx.createGain(); src.buffer=buf; bp.type="bandpass"; bp.frequency.value=2400; bp.Q.value=4;
+    v.gain.value=g||.12; src.connect(bp); bp.connect(v); v.connect(ctx.destination); src.start(t); }
   let Y=-90;                                                   // one value drives spider and silk together
   const put=y=>{ Y=y; sp.style.transform=`translateY(${y-6}px)`; silk.style.transform=`scaleY(${Math.max(0,y)})`; };
   const E={fall:t=>t*t*t, out:t=>1-Math.pow(1-t,3), io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
@@ -1778,14 +1792,14 @@ startEl.addEventListener("click",()=>{ if(!document.body.classList.contains("has
     await pause(1300); if(!document.body.contains(wrap)) return;
     const low=Math.round(H()*0.21);
     put(-90); sp.style.opacity=1;
-    await to(low+18, 950, "fall");                                // the fall
-    await to(low-10, 260, "out"); await to(low+5, 240, "io"); await to(low, 300, "out");   // silk catches
+    shimmer(); await to(low+18, 950, "fall");                     // the fall
+    tick(.14); await to(low-10, 260, "out"); await to(low+5, 240, "io"); await to(low, 300, "out");   // silk catches
     wrap.animate([{transform:"rotate(-2.2deg)"},{transform:"rotate(2.2deg)"}],{duration:3200,iterations:Infinity,direction:"alternate",easing:"ease-in-out"});
     while(document.body.contains(wrap)){
       await pause(5500+Math.random()*3000);
       await to(low-70, 1800, "io");                                  // climbs up its thread
       await pause(900);
-      await to(low+12, 520, "fall"); await to(low, 380, "out");      // drops again
+      shimmer(); await to(low+12, 520, "fall"); tick(.08); await to(low, 380, "out");      // drops again
     }
   }
   life();
