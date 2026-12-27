@@ -348,19 +348,16 @@ body.cine #panel{display:none}
   font-family:"Cinzel",serif;font-size:11px;letter-spacing:.2em;color:var(--ink);opacity:0;transition:opacity .6s;text-shadow:0 1px 8px #000}
 #taphint.on{opacity:.6;animation:tapbreath 2.6s ease-in-out infinite}
 @keyframes tapbreath{0%,100%{opacity:.35}50%{opacity:.7}}
-#lifeline{position:fixed;left:0;right:0;top:0;height:3px;z-index:34;pointer-events:none;transform-origin:left center;opacity:0;transition:opacity .6s, background .8s;
-  background:linear-gradient(90deg,rgba(232,184,99,.25),#f3cf72);box-shadow:0 0 10px rgba(243,207,114,.7)}
-#lifeline.on{opacity:.9}
-#lifeline.low{background:linear-gradient(90deg,rgba(255,110,60,.35),#ff7a3c);box-shadow:0 0 12px rgba(255,122,60,.9);animation:lifepulse 1.15s ease-in-out infinite}
-@keyframes lifepulse{0%,100%{opacity:.95}50%{opacity:.45}}
-#lifetip{position:fixed;left:50%;top:calc(9px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(40vw,210px);z-index:34;pointer-events:none;
+#veil.closing .veil-web{animation:webclose 2.6s ease-in-out infinite;transform-origin:50% 46%}
+@keyframes webclose{0%,100%{transform:scale(1.06)}50%{transform:scale(1)}}
+#lifetip{position:fixed;left:50%;top:calc(9px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(40vw,210px);z-index:46;pointer-events:none;
   text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;line-height:1.25;color:var(--bone);text-shadow:0 1px 8px #000,0 0 2px #000;
   opacity:0;transition:opacity .8s}
 #lifetip.on{opacity:.95}
 #lines .ln.seen{font-style:italic;opacity:.8}
 #panel .topbar .count.pulse, #app .topbar .count.pulse{animation:countpulse 1.4s ease-in-out 3}
 @keyframes countpulse{0%,100%{text-shadow:none}50%{text-shadow:0 0 14px #6fd0de,0 0 4px #6fd0de;color:#bff3f8}}
-@media (prefers-reduced-motion:reduce){#taphint.on,#lifeline.low{animation:none}}
+@media (prefers-reduced-motion:reduce){#taphint.on,#veil.closing .veil-web{animation:none}}
 /* skip (home narration) */
 #skip{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:32;display:none;
   font-family:"Cinzel",serif;font-size:13px;letter-spacing:.1em;color:var(--ink);background:rgba(11,7,5,.55);border:1px solid rgba(232,184,99,.4);
@@ -457,7 +454,7 @@ body.hasopts #start .go{display:none}
 <button class="sound" id="sound" aria-label="sound">&#9834;</button>
 <div id="scenelabel"></div>
 <div id="caption"><div id="lines"></div></div>
-<div id="taphint">tap to move on &rsaquo;</div><div id="lifeline"></div><div id="lifetip">The gold line is your life. It burns down as you walk; choose before it runs out.</div>
+<div id="taphint">tap to move on &rsaquo;</div><div id="lifetip">The web is slowly closing over this moment. Choose before it covers you.</div>
 <div id="fork"><div id="qwrap"><div class="role">YOU ARE KAVASHA</div><div id="qtext"></div></div><div id="bubbles"></div></div>
 <div id="panel"><div class="wrap" id="app"></div></div>
 <button id="skip">SKIP &#8250;</button>
@@ -904,15 +901,21 @@ function loop(){
 (function(){ const g=document.createElement("canvas"); g.width=g.height=160; const c=g.getContext("2d"), im=c.createImageData(160,160);
   for(let i=0;i<im.data.length;i+=4){ const v=Math.random()*255; im.data[i]=im.data[i+1]=im.data[i+2]=v; im.data[i+3]=255; }
   c.putImageData(im,0,0); document.getElementById("grain").style.backgroundImage=`url(${g.toDataURL()})`; })();
-/* 1.1.0 the life line: v1's life clock made visible while Kavasha chooses */
-const lifeLine=document.getElementById("lifeline"), lifeTip=document.getElementById("lifetip"); let tipShown=false;
+/* 1.1.0 the web made legible: v1's veil, with its threads visible from early in a life (the darkening keeps v1's pace) */
+const lifeTip=document.getElementById("lifetip"); let tipShown=false;
 try{ tipShown=!!localStorage.getItem("reborn_lifetip"); }catch(e){}
-setInterval(()=>{ const show=onFork && !timeUp && document.body.classList.contains("cine") && phase==="fork";
-  const left=Math.max(0,1-lifeElapsed/LIFE_MAX);
-  lifeLine.style.transform=`scaleX(${left.toFixed(4)})`; lifeLine.classList.toggle("on",show); lifeLine.classList.toggle("low",show && left<0.3);
-  if(show && !tipShown){ tipShown=true; try{ localStorage.setItem("reborn_lifetip","1"); }catch(e){}
-    lifeTip.classList.add("on"); setTimeout(()=>lifeTip.classList.remove("on"),6500); }
-}, 250);
+updateVeil=function(){
+  const v=ensureVeil();
+  if(!onFork){ v.style.display="none"; v.style.pointerEvents="none"; v.classList.remove("closing"); return; }
+  v.style.display="block";
+  const p=Math.min(1, lifeElapsed/LIFE_MAX), ep=Math.pow(p,1.8), wp=Math.pow(p,1.15);
+  const web=v.querySelector(".veil-web"), dark=v.querySelector(".veil-dark"), reinc=v.querySelector(".veil-reinc");
+  if(timeUp){ v.style.pointerEvents="auto"; reinc.style.display="flex"; web.style.opacity="0.95"; dark.style.opacity="0.92"; v.classList.remove("closing"); }
+  else { v.style.pointerEvents="none"; reinc.style.display="none"; web.style.opacity=(wp*0.9).toFixed(3); dark.style.opacity=(ep*0.82).toFixed(3);
+    v.classList.toggle("closing", p>0.7);
+    if(!tipShown && p>=0.15 && phase==="fork" && document.body.classList.contains("cine")){ tipShown=true;
+      try{ localStorage.setItem("reborn_lifetip","1"); }catch(e){} lifeTip.classList.add("on"); setTimeout(()=>lifeTip.classList.remove("on"),7000); } }
+};
 /* 1.1.0 a soft chime when a choice is made */
 function chime(){ if(!MUSIC.isOn()) return; const ctx=getCtx(); if(!ctx||ctx.state!=="running") return;
   const t=ctx.currentTime, m=ctx.createGain(); m.connect(ctx.destination);
