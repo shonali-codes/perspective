@@ -391,6 +391,14 @@ body.hintable #caption{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px
 #panel .reading .seq{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 14px}
 #panel .reading .seq i{width:14px;height:14px;border-radius:50%;display:inline-block}
 @media (prefers-reduced-motion:reduce){.bub.thread{animation:none;opacity:1;transform:none}}
+/* 1.0.9: roads walked to their ends; the way on after a life; returning to a life */
+.bub.walked{border-color:rgba(232,184,99,.55);opacity:.92}
+.bub.walked::before{content:"✦ walked to its ends";display:block;margin:-4px 0 5px;font-family:"Cinzel",serif;font-style:normal;
+  font-size:10.5px;letter-spacing:.14em;color:rgba(232,184,99,.85);text-shadow:0 1px 8px #000;white-space:nowrap}
+#panel .nextlife{margin:6px 0 18px;padding:14px 12px 16px;text-align:center;border-top:1px solid rgba(232,184,99,.25);border-bottom:1px solid rgba(232,184,99,.25)}
+#panel .nextlife .lead{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--bone);margin:0 0 6px}
+#panel .nextlife .ask{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--gold-bright);margin:0 0 12px}
+#panel .nextlife .cta{margin:4px}
 /* start gate */
 #start{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;
   background:radial-gradient(120% 90% at 50% 30%, #241528 0%, #140d0b 55%, #0b0705 100%);cursor:pointer;text-align:center;padding:0 24px}
@@ -678,6 +686,15 @@ function webReading(){
     : repeats<=10 ? `You re-walked a known road ${repeats} time${repeats>1?"s":""} across ${attempts} walks. You mostly moved toward what you had not yet seen — a deliberate eye.`
     : repeats<=30 ? `You re-walked known roads ${repeats} times across ${attempts} walks. Habit pulled you back to familiar answers — as it does for all of us — and you kept stepping out of it.`
     : `You re-walked known roads ${repeats} times across ${attempts} walks. Your favourite answers kept calling you back — that is honest, it is how a life is lived — and still you found every one. Discernment, for you, is patience.`;
+  const vis=STATE.visits||{}, back=order.slice().sort((a,b)=>(vis[b.id]||1)-(vis[a.id]||1))[0], nBack=vis[back.id]||1;
+  const nmT=t=>t.toLowerCase().replace(/(^|[\s·&])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+  const PATTERN={
+    zero:`Handing your worth away is the door you keep reaching for. Notice it in a real day: the moment you agree with a verdict only to make the hurt stop.`,
+    false:`A reaction that looks like strength is the door you keep reaching for. Notice it in a real day: the moment anger, or a calm you do not feel, answers for you.`,
+    borrowed:`Borrowed worth is the door you keep reaching for: a seat, a crowd, someone's approval. Notice it in a real day: the moment you need to be seen in order to feel whole.`,
+    owned:`And it is an owned road. When you return, you return to the river. Keep choosing it when the stakes are real.`};
+  const BACK = nBack<2 ? `You never walked into the same life twice. Each walk, you chose a new road on purpose.`
+    : `${TIMES(nBack).replace(/^./,c=>c.toUpperCase())} you walked into <b>${nmT(back.nm)}</b>. ${PATTERN[STORY[back.id].own]}`;
   const TIME = lives<=1 ? `Time never ran out on you — you chose before the web could close.`
     : `Time ran out on you ${lives-1} time${lives>2?"s":""}, and each time you came back. The web rewards the one who returns.`;
   const CLIMB = climb>0.6 ? `Your web climbs: your early lives sat lower, your later ones higher. You practised your way upward.`
@@ -690,6 +707,7 @@ function webReading(){
     <p><span class="k">YOUR FIRST INSTINCT</span>${FIRST[first.stage]}</p>
     <p><span class="k">OWNERSHIP</span>${OWN}</p>
     <p><span class="k">DISCERNMENT</span>The first height you could see whole was ${DISC}. ${REP}</p>
+    <p><span class="k">THE ROAD YOU RETURNED TO</span>${BACK}</p>
     <p><span class="k">HOW YOU CLIMBED</span>${CLIMB} ${TIME}</p>
     <p class="note">A mirror, not a verdict. Walk again with this in mind — choose the way you would in a real day, and watch which Kavasha you become. Discernment and ownership are practised, not owned once.</p>
     <div class="center"><span class="cta teal" onclick="startRun()">Walk again, awake →</span></div>`;
@@ -745,7 +763,8 @@ renderFork = async function(id){
   const order = n.choices.map((c,i)=>i); const shown = n.choices.length>1 ? shuffle(order) : order;   // v1 shuffles too
   const thread = n.choices.length>1 ? threadChoice(id) : -1;
   shown.forEach((ci,idx)=>{ const c=n.choices[ci];
-    const b=document.createElement("div"); b.className="bub "+sc.glow[ci]+(ci===thread?" thread":""); b.dataset.ci=ci;
+    const walked = ci!==thread && !c.silent && n.choices.length>1 && REACH[c.to] && [...REACH[c.to]].every(x=>STATE.found[x]);
+    const b=document.createElement("div"); b.className="bub "+sc.glow[ci]+(ci===thread?" thread":"")+(walked?" walked":""); b.dataset.ci=ci;
     b.textContent = c.silent ? c.t : "“"+c.t+"”";
     bubWrap.appendChild(b);
     setTimeout(()=>{ if(tok===runToken) b.classList.add("rise"); }, (sc.q?1400:500) + idx*560);
@@ -771,12 +790,34 @@ renderLeaf = async function(id){
   if(tok!==runToken && !ok) return;
   await pause(700); if(tok!==runToken) return;
   const wasThread = HINT===id, threadMissed = HINT && HINT!==id;
+  STATE.visits=STATE.visits||{};                                   // 1.0.9: how often each life was walked into
+  Object.keys(STATE.found).forEach(k=>{ if(!STATE.visits[k]) STATE.visits[k]=1; });
+  STATE.visits[id]=(STATE.visits[id]||0)+1;                         // v1's renderLeaf saves STATE right after
   panel(sc.art, sc.mood); V1.renderLeaf(id); refreshMeta();
+  addNextLife(id);
   const strand=[...document.querySelectorAll("#app > .fadein > p.center")][0];
   if(wasThread){ setHint(null); const p=document.createElement("p"); p.className="center"; p.style.color="#f3cf72";
     p.textContent="✦ The golden thread led you here ✦"; placeAfter(strand, p); }
   else if(threadMissed && STATE.found[HINT]){ setHint(null); }
 };
+
+/* 1.0.9: the way on after a life, right under its ending (v1's own buttons stay at the bottom) */
+const TIMES=n=>["","once","twice","three times","four times","five times","six times","seven times","eight times","nine times","ten times"][n]||n+" times";
+function addNextLife(id){
+  const ending=document.querySelector("#app .leafcard .ending"); if(!ending) return;
+  const n=(STATE.visits||{})[id]||1, owned=STORY[id].own==="owned", all=foundCount()>=TOTAL;
+  const d=document.createElement("div"); d.className="nextlife";
+  const lead = n>1 ? `You have walked into this life ${TIMES(n)}.`
+    : all ? `Every life is found. Walk again, and see which one you return to.`
+    : `Begin again. Choose differently, and another of the ${TOTAL} lives will find you.`;
+  const ask = n>1 ? (owned ? `Perhaps this is the road your heart already knows.` : `What keeps bringing you back here?`) : "";
+  d.innerHTML=`<p class="lead">${lead}</p>${ask?`<p class="ask">${ask}</p>`:""}<span class="cta teal" data-a="walk">Walk another life →</span>`;
+  d.querySelector('[data-a="walk"]').onclick=ev=>{ ev.stopPropagation(); startRun(); };
+  const crown=document.querySelector("#app .crownban");
+  if(crown){ const c=document.createElement("span"); c.className="cta"; c.textContent="✦ A crown waits below ↓";
+    c.onclick=ev=>{ ev.stopPropagation(); crown.scrollIntoView({behavior:"smooth",block:"center"}); }; d.appendChild(c); }
+  placeAfter(ending, d);
+}
 
 /* ---------- the hymn ---------- */
 const HYMN="प्र देवत्रा ब्रह्मणे गातुरेतु अपो अच्छा मनसो न प्रयुक्ति । महीं मित्रस्य वरुणस्य धासिं पृथुज्रयसे रीरधा सुवृक्तिम् ॥";
